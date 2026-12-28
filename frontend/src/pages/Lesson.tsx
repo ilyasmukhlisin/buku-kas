@@ -22,6 +22,7 @@ import {
   type SetupOption,
 } from "@/data/roadmap"
 import { useLearn } from "@/context/LearnContext"
+import { formatLongDate } from "@/lib/format"
 import { cn } from "@/lib/utils"
 import { JournalTableView } from "@/components/JournalTableView"
 import { MissionJournalPractice } from "@/components/MissionJournalPractice"
@@ -221,16 +222,9 @@ export function LessonPage() {
           </span>
 
           {lesson.date ? (
-            <span className="inline-flex items-center gap-1.5 tabular-nums">
+            <span className="inline-flex items-center gap-1.5">
               <Calendar className="size-3.5" aria-hidden="true" />
-              {lesson.date}
-            </span>
-          ) : null}
-
-          {cafeName ? (
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-500/12 px-2.5 py-0.5 font-medium text-amber-900 dark:text-amber-300">
-              <Coffee className="size-3" aria-hidden="true" />
-              {cafeName}
+              {formatLongDate(lesson.date)}
             </span>
           ) : null}
 

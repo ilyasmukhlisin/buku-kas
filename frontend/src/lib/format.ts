@@ -11,6 +11,13 @@ const dateFormat = new Intl.DateTimeFormat("id-ID", {
   year: "numeric",
 })
 
+const longDateFormat = new Intl.DateTimeFormat("id-ID", {
+  weekday: "long",
+  day: "numeric",
+  month: "long",
+  year: "numeric",
+})
+
 const monthFormat = new Intl.DateTimeFormat("id-ID", {
   month: "long",
   year: "numeric",
@@ -21,10 +28,17 @@ export function formatMoney(value: number | string | null | undefined): string {
 }
 
 export function formatDate(iso: string | null | undefined): string {
-  if (!iso) return "—"
+  if (!iso) return "-"
   const date = new Date(iso.length === 10 ? `${iso}T00:00:00` : iso)
-  if (Number.isNaN(date.getTime())) return "—"
+  if (Number.isNaN(date.getTime())) return "-"
   return dateFormat.format(date)
+}
+
+export function formatLongDate(iso: string | null | undefined): string {
+  if (!iso) return "-"
+  const date = new Date(iso.length === 10 ? `${iso}T00:00:00` : iso)
+  if (Number.isNaN(date.getTime())) return "-"
+  return longDateFormat.format(date)
 }
 
 export function formatMonth(iso: string): string {
