@@ -10,6 +10,7 @@ import {
   Coffee,
   Loader2,
   Lock,
+  NotebookPen,
 } from "lucide-react"
 import { toast } from "sonner"
 import {
@@ -56,6 +57,7 @@ export function LessonPage() {
   } = useLearn()
 
   const [cafeModalOpen, setCafeModalOpen] = useState(false)
+  const [journalAlertOpen, setJournalAlertOpen] = useState(false)
   const [cafeInput, setCafeInput] = useState("")
   const [cafeError, setCafeError] = useState<string | null>(null)
   const [selectedOption, setSelectedOption] = useState<SetupOption | null>(null)
@@ -66,6 +68,7 @@ export function LessonPage() {
     setSelectedOption(null)
     setJustRecorded(false)
     setCafeModalOpen(false)
+    setJournalAlertOpen(false)
     setCafeError(null)
   }, [slug])
 
@@ -151,12 +154,19 @@ export function LessonPage() {
     }
   }
 
+  const needsJournal = Boolean(lesson.exercise) && !isCompleted && !justRecorded
+
   async function markCompleteAndGoNext() {
     if (!next) return
 
     if (lesson.setup?.nameStep && !cafeName?.trim()) {
       setCafeError(null)
       setCafeModalOpen(true)
+      return
+    }
+
+    if (needsJournal) {
+      setJournalAlertOpen(true)
       return
     }
 
@@ -392,6 +402,10 @@ export function LessonPage() {
               type="button"
               className="min-h-14 rounded-xl"
               onClick={async () => {
+                if (needsJournal) {
+                  setJournalAlertOpen(true)
+                  return
+                }
                 if (!isCompleted && !progressError) {
                   await toggleLesson(lesson.slug, true)
                 }
@@ -417,6 +431,36 @@ export function LessonPage() {
           </Button>
         </div>
       </footer>
+
+      {/* Journal required alert modal */}
+      <Dialog open={journalAlertOpen} onOpenChange={setJournalAlertOpen}>
+        <DialogContent className="sm:max-w-md">
+          <DialogHeader>
+            <DialogTitle className="flex items-center gap-2">
+              <NotebookPen className="size-4 text-amber-600 dark:text-amber-400" aria-hidden="true" />
+              Selesaikan jurnal dulu
+            </DialogTitle>
+            <DialogDescription>
+              Latihan catat jurnal di materi ini belum tercatat dengan benar. Lengkapi formulir jurnal lalu tekan{" "}
+              <strong className="font-medium text-foreground">Cek &amp; catat jurnal</strong> sebelum lanjut ke materi
+              berikutnya.
+            </DialogDescription>
+          </DialogHeader>
+
+          <DialogFooter>
+            <Button
+              type="button"
+              className="min-h-10"
+              onClick={() => {
+                setJournalAlertOpen(false)
+                document.getElementById("mission-practice")?.scrollIntoView({ behavior: "smooth", block: "center" })
+              }}
+            >
+              Kerjakan jurnal
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
 
       {/* Warkop naming modal triggered when advancing from story intro */}
       <Dialog open={cafeModalOpen} onOpenChange={setCafeModalOpen}>
