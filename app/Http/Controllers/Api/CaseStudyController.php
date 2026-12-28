@@ -131,11 +131,12 @@ class CaseStudyController extends Controller
 
             $year = date('Y', strtotime($data['date']));
             $count = $user->journalEntries()
-                ->where('number', 'like', "JU/{$year}/%")
+                ->whereNotNull('lesson_slug')
+                ->where('number', 'like', "LR/{$year}/%")
                 ->count();
 
             $entry = $user->journalEntries()->create([
-                'number' => sprintf('JU/%s/%04d', $year, $count + 1),
+                'number' => sprintf('LR/%s/%04d', $year, $count + 1),
                 'date' => $data['date'],
                 'reference' => null,
                 'description' => $data['description'] ?? null,

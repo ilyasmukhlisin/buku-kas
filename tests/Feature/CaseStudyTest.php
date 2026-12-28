@@ -91,5 +91,24 @@ class CaseStudyTest extends TestCase
             'completed' => true,
         ]);
         $this->assertDatabaseCount('journal_entries', 1);
+
+        // Learn entry appears in learn scope, not in app scope
+        $this->getJson('/api/journal-entries?scope=learn')
+            ->assertOk()
+            ->assertJsonCount(1, 'entries');
+
+        $this->getJson('/api/journal-entries?scope=app')
+            ->assertOk()
+            ->assertJsonCount(0, 'entries');
+
+        $this->getJson('/api/dashboard?scope=learn')
+            ->assertOk()
+            ->assertJsonPath('entry_count', 1)
+            ->assertJsonPath('cash_bank', 50000000);
+
+        $this->getJson('/api/dashboard?scope=app')
+            ->assertOk()
+            ->assertJsonPath('entry_count', 0)
+            ->assertJsonPath('cash_bank', 0);
     }
 }

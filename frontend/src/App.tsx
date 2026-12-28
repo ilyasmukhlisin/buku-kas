@@ -15,6 +15,10 @@ import { SettingsPage } from "@/pages/Settings"
 import { RoadmapPage } from "@/pages/Roadmap"
 import { LessonPage } from "@/pages/Lesson"
 import { LandingPage } from "@/pages/Landing"
+import { LearnDashboardPage } from "@/pages/learn/LearnDashboard"
+import { LearnAccountsPage } from "@/pages/learn/LearnAccounts"
+import { LearnJournalPage } from "@/pages/learn/LearnJournal"
+import { LearnReportsPage } from "@/pages/learn/LearnReports"
 
 function FullScreenLoader() {
   return (
@@ -64,6 +68,10 @@ export default function App() {
 
             <Route path="/learn" element={<LearnShell />}>
               <Route index element={<RoadmapPage />} />
+              <Route path="ringkasan" element={<LearnDashboardPage />} />
+              <Route path="akun" element={<LearnAccountsPage />} />
+              <Route path="jurnal" element={<LearnJournalPage />} />
+              <Route path="laporan" element={<LearnReportsPage />} />
               <Route path=":slug" element={<LessonPage />} />
             </Route>
           </Route>

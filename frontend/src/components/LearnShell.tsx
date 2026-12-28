@@ -1,12 +1,31 @@
 import { useEffect, useState } from "react"
 import { Link, Outlet, useLocation, useParams } from "react-router-dom"
-import { ArrowLeft, BookOpen, Check, Coffee, Lock, Menu } from "lucide-react"
+import {
+  ArrowLeft,
+  BarChart3,
+  BookOpen,
+  Check,
+  Coffee,
+  LayoutDashboard,
+  Lock,
+  Menu,
+  NotebookPen,
+  WalletCards,
+} from "lucide-react"
 import { ALL_LESSONS, ROADMAP, interpolateCafe, isLessonDone, isLessonUnlocked } from "@/data/roadmap"
 import { LearnProvider, useLearn } from "@/context/LearnContext"
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet"
 import logo from "@/assets/logo.png"
+
+const LEARN_NAV = [
+  { to: "/learn", label: "Roadmap Belajar", icon: BookOpen, exact: true },
+  { to: "/learn/ringkasan", label: "Ringkasan Warkop", icon: LayoutDashboard, exact: false },
+  { to: "/learn/akun", label: "Akun Warkop", icon: WalletCards, exact: false },
+  { to: "/learn/jurnal", label: "Jurnal Warkop", icon: NotebookPen, exact: false },
+  { to: "/learn/laporan", label: "Laporan Warkop", icon: BarChart3, exact: false },
+]
 
 function ReadingProgressBar() {
   const { slug } = useParams()
@@ -58,17 +77,16 @@ function CurriculumSidebar({ onNavigate }: { onNavigate?: () => void }) {
   const percent = total > 0 ? Math.round((done / total) * 100) : 0
 
   return (
-    <div className="flex h-full flex-col">
-      {/* Top branding + overall progress */}
+    <div className="flex h-full flex-col bg-emerald-950/[0.015] dark:bg-emerald-950/15">
+      {/* Top branding + learning studio badge + overall progress */}
       <div className="space-y-3 border-b p-4">
         <div className="flex items-center justify-between gap-2">
           <Link to="/learn" onClick={onNavigate} className="flex items-center gap-2 font-semibold tracking-tight">
             <img src={logo} alt="" width={24} height={24} className="size-6 rounded-md object-contain" />
-            <span className="text-sm">Mim Akunting</span>
+            <span className="text-sm">Mim Belajar</span>
           </Link>
-          <span className="inline-flex items-center gap-1 rounded-full bg-muted px-2.5 py-0.5 text-[11px] font-medium text-foreground/75">
-            <BookOpen className="size-3" aria-hidden="true" />
-            Belajar
+          <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/15 px-2.5 py-0.5 text-[11px] font-medium text-emerald-800 dark:text-emerald-300">
+            Studio Warkop
           </span>
         </div>
 
@@ -94,23 +112,35 @@ function CurriculumSidebar({ onNavigate }: { onNavigate?: () => void }) {
         </div>
       </div>
 
-      {/* Curriculum list with minimal scrollbar (no arrows) */}
-      <nav aria-label="Daftar materi belajar" className="scrollbar-minimal flex-1 overflow-y-auto p-3">
-        <Link
-          to="/learn"
-          onClick={onNavigate}
-          className={cn(
-            "mb-4 flex min-h-10 items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium transition-colors",
-            pathname === "/learn"
-              ? "bg-primary/10 text-primary"
-              : "text-foreground/75 hover:bg-muted/70 hover:text-foreground",
-          )}
-        >
-          <BookOpen className="size-4 shrink-0" aria-hidden="true" />
-          Ringkasan Roadmap
-        </Link>
+      {/* Scrollable workspace nav + curriculum */}
+      <nav aria-label="Navigasi studio belajar" className="scrollbar-minimal flex-1 overflow-y-auto p-3">
+        <div className="space-y-1">
+          <p className="px-2.5 pb-1 text-[11px] font-semibold uppercase tracking-wider text-foreground/60">
+            Pembukuan Warkop
+          </p>
+          {LEARN_NAV.map((item) => {
+            const Icon = item.icon
+            const active = item.exact ? pathname === item.to : pathname.startsWith(item.to)
+            return (
+              <Link
+                key={item.to}
+                to={item.to}
+                onClick={onNavigate}
+                className={cn(
+                  "flex min-h-10 items-center gap-2.5 rounded-lg px-2.5 py-2 text-xs font-medium transition-colors",
+                  active
+                    ? "bg-emerald-700 text-white shadow-xs dark:bg-emerald-600"
+                    : "text-foreground/80 hover:bg-muted/70 hover:text-foreground",
+                )}
+              >
+                <Icon className="size-4 shrink-0" aria-hidden="true" />
+                <span>{item.label}</span>
+              </Link>
+            )
+          })}
+        </div>
 
-        <div className="space-y-5">
+        <div className="mt-6 space-y-5 border-t pt-5">
           {ROADMAP.map((stage) => {
             const stageDone = stage.lessons.filter((l) => isLessonDone(l, completed, cafeName)).length
 
@@ -193,12 +223,12 @@ function CurriculumSidebar({ onNavigate }: { onNavigate?: () => void }) {
         </div>
       </nav>
 
-      {/* Bottom back button */}
+      {/* Bottom switch to /app */}
       <div className="border-t p-3">
         <Button variant="outline" className="min-h-10 w-full justify-start" asChild>
           <Link to="/app" onClick={onNavigate}>
             <ArrowLeft className="size-4" aria-hidden="true" />
-            Kembali ke Aplikasi
+            Buka Aplikasi (/app)
           </Link>
         </Button>
       </div>
@@ -218,7 +248,7 @@ function LearnShellInner() {
     <div className="min-h-svh bg-muted/20">
       <ReadingProgressBar />
 
-      {/* Desktop curriculum sidebar */}
+      {/* Desktop studio sidebar */}
       <aside className="fixed inset-y-0 left-0 z-30 hidden w-72 border-r bg-background lg:block">
         <CurriculumSidebar />
       </aside>
@@ -227,19 +257,19 @@ function LearnShellInner() {
       <header className="sticky top-0 z-20 flex h-14 items-center justify-between border-b bg-background/95 px-4 backdrop-blur lg:hidden">
         <Link to="/learn" className="flex items-center gap-2 font-semibold tracking-tight">
           <img src={logo} alt="" width={24} height={24} className="size-6 rounded-md object-contain" />
-          <span className="text-sm">Belajar Akuntansi</span>
+          <span className="text-sm">Mim Belajar</span>
         </Link>
 
         <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
           <SheetTrigger asChild>
             <Button variant="outline" className="min-h-10">
               <Menu className="size-4" aria-hidden="true" />
-              Materi
+              Menu Belajar
             </Button>
           </SheetTrigger>
           <SheetContent side="left" className="w-80 p-0">
             <SheetHeader className="sr-only">
-              <SheetTitle>Daftar materi belajar</SheetTitle>
+              <SheetTitle>Menu Studio Belajar</SheetTitle>
             </SheetHeader>
             <CurriculumSidebar onNavigate={() => setMobileOpen(false)} />
           </SheetContent>

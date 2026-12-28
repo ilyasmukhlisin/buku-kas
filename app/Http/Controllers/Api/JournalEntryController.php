@@ -15,7 +15,14 @@ class JournalEntryController extends Controller
 {
     public function index(Request $request): JsonResponse
     {
+        $scope = $request->query('scope') === 'learn' ? 'learn' : 'app';
+
         $entries = $request->user()->journalEntries()
+            ->when(
+                $scope === 'learn',
+                fn ($q) => $q->whereNotNull('lesson_slug'),
+                fn ($q) => $q->whereNull('lesson_slug'),
+            )
             ->with('lines.account')
             ->orderByDesc('date')
             ->orderByDesc('id')
@@ -40,6 +47,7 @@ class JournalEntryController extends Controller
         $entry = DB::transaction(function () use ($request, $data, $lines) {
             $year = date('Y', strtotime($data['date']));
             $count = $request->user()->journalEntries()
+                ->whereNull('lesson_slug')
                 ->where('number', 'like', "JU/{$year}/%")
                 ->count();
 

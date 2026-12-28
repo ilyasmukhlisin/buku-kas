@@ -476,7 +476,7 @@ export function MissionJournalPractice({
 
           {recordedInfo ? (
             <Button variant="link" size="sm" asChild className="ml-auto">
-              <Link to="/app/jurnal">Lihat di Jurnal Umum</Link>
+              <Link to="/learn/jurnal">Lihat di Jurnal Warkop</Link>
             </Button>
           ) : null}
         </div>
