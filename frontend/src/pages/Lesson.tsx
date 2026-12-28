@@ -2,7 +2,10 @@ import { Link, useParams } from "react-router-dom"
 import { ArrowLeft, ChevronLeft, ChevronRight, NotebookPen } from "lucide-react"
 import { ALL_LESSONS, findLesson, type LessonExample } from "@/data/roadmap"
 import { formatMoney } from "@/lib/format"
+import { useLessonProgress } from "@/lib/useLessonProgress"
+import { InlineAlert } from "@/components/InlineAlert"
 import { Button } from "@/components/ui/button"
+import { Switch } from "@/components/ui/switch"
 import { Table, TableBody, TableCell, TableFooter, TableHead, TableHeader, TableRow } from "@/components/ui/table"
 
 function ExampleTable({ example }: { example: LessonExample }) {
@@ -51,6 +54,7 @@ function ExampleTable({ example }: { example: LessonExample }) {
 export function LessonPage() {
   const { slug } = useParams()
   const item = slug ? findLesson(slug) : undefined
+  const { completed, loading: progressLoading, error: progressError, saving, saveError, toggle } = useLessonProgress()
 
   if (!item) {
     return (
@@ -84,6 +88,25 @@ export function LessonPage() {
       <p className="text-sm text-muted-foreground">{stage.title}</p>
       <h1 className="mt-1 text-2xl font-semibold tracking-tight sm:text-3xl">{lesson.title}</h1>
       <p className="mt-2 text-muted-foreground">{lesson.summary}</p>
+
+      {!progressError ? (
+        <div className="mt-5 flex items-center justify-between gap-3 rounded-xl bg-muted/50 px-4 py-3">
+          <label htmlFor="lesson-completed" className="text-sm font-medium">
+            Tandai selesai
+          </label>
+          <Switch
+            id="lesson-completed"
+            checked={completed.has(lesson.slug)}
+            disabled={progressLoading || saving === lesson.slug}
+            onCheckedChange={(checked) => toggle(lesson.slug, checked)}
+          />
+        </div>
+      ) : null}
+      {saveError ? (
+        <div className="mt-3">
+          <InlineAlert message={saveError} />
+        </div>
+      ) : null}
 
       <div className="mt-8 space-y-8">
         {lesson.sections.map((section) => (
