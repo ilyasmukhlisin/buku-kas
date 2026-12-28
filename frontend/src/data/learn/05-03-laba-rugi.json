@@ -37,7 +37,7 @@
         },
         {
           "code": "131000",
-          "account": "Perlengkapan Kafe",
+          "account": "Perlengkapan",
           "debit": null,
           "credit": 700000
         }
@@ -65,14 +65,14 @@
       },
       {
         "code": "131000",
-        "account": "Perlengkapan Kafe",
+        "account": "Perlengkapan",
         "credit": 1400000
       }
     ]
   },
   "hints": [
     {
-      "text": "Sama seperti penjualan tunai sebelumnya: Kas di debit, Penjualan Kafe di kredit, HPP di debit, dan Perlengkapan Kafe di kredit.",
+      "text": "Sama seperti penjualan tunai sebelumnya: Kas di debit, Penjualan Kafe di kredit, HPP di debit, dan Perlengkapan di kredit.",
       "table": {
         "caption": "Empat akun yang terlibat",
         "lines": [
@@ -96,7 +96,7 @@
           },
           {
             "code": "131000",
-            "account": "Perlengkapan Kafe",
+            "account": "Perlengkapan",
             "debit": null,
             "credit": "xxx"
           }
@@ -105,7 +105,7 @@
       }
     },
     {
-      "text": "Kas di debit Rp 3.500.000 dan Penjualan Kafe di kredit Rp 3.500.000. HPP di debit Rp 1.400.000 dan Perlengkapan Kafe di kredit Rp 1.400.000. Tanggal 14 Februari 2027 berarti 2027-02-14."
+      "text": "Kas di debit Rp 3.500.000 dan Penjualan Kafe di kredit Rp 3.500.000. HPP di debit Rp 1.400.000 dan Perlengkapan di kredit Rp 1.400.000. Tanggal 14 Februari 2027 berarti 2027-02-14."
     }
   ],
   "revealNote": "Total debit Rp 4.900.000 dan total kredit Rp 4.900.000.",

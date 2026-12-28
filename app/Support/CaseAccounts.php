@@ -30,9 +30,9 @@ class CaseAccounts
      * @var array<int, array{code: string, name: string, type: string}>
      */
     public const CAFE = [
-        ['code' => '131000', 'name' => 'Perlengkapan Kafe', 'type' => 'asset_current'],
+        ['code' => '131000', 'name' => 'Perlengkapan', 'type' => 'asset_current'],
         ['code' => '141000', 'name' => 'Asuransi Dibayar di Muka', 'type' => 'asset_prepayments'],
-        ['code' => '151000', 'name' => 'Peralatan Kafe', 'type' => 'asset_fixed'],
+        ['code' => '151000', 'name' => 'Peralatan', 'type' => 'asset_fixed'],
         ['code' => '152000', 'name' => 'Akumulasi Penyusutan Peralatan', 'type' => 'asset_non_current'],
         ['code' => '330000', 'name' => 'Prive', 'type' => 'equity'],
         ['code' => '411000', 'name' => 'Penjualan Kafe', 'type' => 'income'],

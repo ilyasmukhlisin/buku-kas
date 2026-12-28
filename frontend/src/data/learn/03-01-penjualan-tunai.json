@@ -11,7 +11,7 @@
     },
     {
       "type": "paragraph",
-      "text": "Dalam satu jurnal, catat penjualan (kas bertambah, pendapatan bertambah) dan catat pemakaian bahan baku (HPP bertambah sebagai beban, Perlengkapan Kafe berkurang sebagai aset). Jurnal ini punya empat baris. Kamu bisa menambah baris di form."
+      "text": "Dalam satu jurnal, catat penjualan (kas bertambah, pendapatan bertambah) dan catat pemakaian bahan baku (HPP bertambah sebagai beban, Perlengkapan berkurang sebagai aset). Jurnal ini punya empat baris. Kamu bisa menambah baris di form."
     },
     {
       "type": "journalTable",
@@ -37,7 +37,7 @@
         },
         {
           "code": "131000",
-          "account": "Perlengkapan Kafe",
+          "account": "Perlengkapan",
           "debit": null,
           "credit": 400000
         }
@@ -65,7 +65,7 @@
       },
       {
         "code": "131000",
-        "account": "Perlengkapan Kafe",
+        "account": "Perlengkapan",
         "credit": 1600000
       }
     ]
@@ -96,7 +96,7 @@
           },
           {
             "code": "131000",
-            "account": "Perlengkapan Kafe",
+            "account": "Perlengkapan",
             "debit": null,
             "credit": "xxx"
           }
@@ -105,7 +105,7 @@
       }
     },
     {
-      "text": "Kas di debit Rp 4.000.000 dan Penjualan Kafe di kredit Rp 4.000.000. Lalu HPP di debit Rp 1.600.000 dan Perlengkapan Kafe di kredit Rp 1.600.000. Tanggal 15 Januari 2027 berarti 2027-01-15."
+      "text": "Kas di debit Rp 4.000.000 dan Penjualan Kafe di kredit Rp 4.000.000. Lalu HPP di debit Rp 1.600.000 dan Perlengkapan di kredit Rp 1.600.000. Tanggal 15 Januari 2027 berarti 2027-01-15."
     }
   ],
   "revealNote": "Total debit Rp 5.600.000 dan total kredit Rp 5.600.000. Penjualan dan HPP tercatat dalam satu jurnal.",

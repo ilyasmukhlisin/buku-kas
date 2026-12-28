@@ -85,6 +85,7 @@ export function MissionJournalPractice({
   const [hintStep, setHintStep] = useState(1)
   const [hintOpen, setHintOpen] = useState(false)
   const [answerOpen, setAnswerOpen] = useState(false)
+  const [hasChecked, setHasChecked] = useState(false)
   const [feedback, setFeedback] = useState<string | null>(null)
   const [submitting, setSubmitting] = useState(false)
   const [recordedInfo, setRecordedInfo] = useState<{ number: string; already: boolean } | null>(null)
@@ -97,6 +98,7 @@ export function MissionJournalPractice({
     setHintStep(1)
     setHintOpen(false)
     setAnswerOpen(false)
+    setHasChecked(false)
     setFeedback(null)
     setRecordedInfo(null)
   }, [slug, expectedDate])
@@ -105,10 +107,10 @@ export function MissionJournalPractice({
     let cancelled = false
     setLoadingAccounts(true)
     api
-      .get<Account[] | { data: Account[] }>("/api/accounts")
+      .get<{ accounts: Account[] }>("/api/accounts?scope=learn")
       .then((res) => {
         if (cancelled) return
-        const list = Array.isArray(res) ? res : res.data ?? []
+        const list = Array.isArray(res?.accounts) ? res.accounts : []
         setAccounts([...list].sort((a, b) => a.code.localeCompare(b.code)))
       })
       .catch(() => {
@@ -205,6 +207,7 @@ export function MissionJournalPractice({
   async function handleSubmit(event: React.FormEvent) {
     event.preventDefault()
     setFeedback(null)
+    setHasChecked(true)
 
     if (!date) {
       setFeedback("Isi tanggal transaksi terlebih dahulu.")
@@ -467,10 +470,12 @@ export function MissionJournalPractice({
               </Button>
             ) : null}
 
-            <Button type="button" variant="ghost" className="min-h-10" onClick={() => setAnswerOpen(true)}>
-              <Eye className="size-4" aria-hidden="true" />
-              Lihat jawaban
-            </Button>
+            {hasChecked || isCompleted ? (
+              <Button type="button" variant="ghost" className="min-h-10" onClick={() => setAnswerOpen(true)}>
+                <Eye className="size-4" aria-hidden="true" />
+                Lihat jawaban
+              </Button>
+            ) : null}
 
             {recordedInfo ? (
               <Button variant="link" size="sm" asChild>
