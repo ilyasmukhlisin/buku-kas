@@ -136,6 +136,12 @@ routes/
 php artisan test
 ```
 
+## Contributing
+
+Contributions are welcome, but every change must be reviewed by the repository owner before it reaches `main`. The branch is protected: pull requests need an approving review from the code owner, new pushes dismiss old approvals, and merges use squash merge only.
+
+Read [CONTRIBUTING.md](CONTRIBUTING.md) for the full steps, conventions, and checks to run before opening a pull request.
+
 ## Credits
 
 Built by Ilyas Mukhlisin.
