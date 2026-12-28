@@ -300,7 +300,7 @@ export function MissionJournalPractice({
   }
 
   return (
-    <section className="rounded-2xl border bg-card p-5 shadow-xs sm:p-6">
+    <section id="mission-practice" className="rounded-2xl border bg-card p-5 shadow-xs sm:p-6">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
           <h2 className="text-lg font-semibold tracking-tight">Latihan catat jurnal</h2>
