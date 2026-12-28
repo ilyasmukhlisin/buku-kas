@@ -2,6 +2,7 @@ import { useEffect, useState } from "react"
 import { Link, useNavigate, useParams } from "react-router-dom"
 import {
   ArrowLeft,
+  Calendar,
   CheckCircle2,
   ChevronLeft,
   ChevronRight,
@@ -196,32 +197,50 @@ export function LessonPage() {
 
   return (
     <article className="mx-auto max-w-3xl pb-10">
-      <header className="space-y-3">
-        <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-foreground/70">
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="font-semibold uppercase tracking-wider">
-              Bab {stage.number}: {stage.title}
-            </span>
-            {cafeName ? (
-              <span className="inline-flex items-center gap-1 rounded-full bg-amber-500/12 px-2.5 py-0.5 font-medium text-amber-900 dark:text-amber-300">
-                <Coffee className="size-3" aria-hidden="true" />
-                {cafeName}
-              </span>
-            ) : null}
-          </div>
-
-          <div className="flex items-center gap-3 tabular-nums">
-            <span className="inline-flex items-center gap-1">
-              <Clock className="size-3.5" aria-hidden="true" />~{minutes} mnt baca
-            </span>
-            <span>
-              Materi {index + 1} dari {ALL_LESSONS.length}
-            </span>
-          </div>
+      <header className="border-b pb-7">
+        <div className="flex flex-wrap items-center justify-between gap-2 text-sm text-foreground/65">
+          <span className="font-medium">
+            Bab {stage.number}: {stage.title}
+          </span>
+          <span className="tabular-nums text-xs">
+            Materi {index + 1} dari {ALL_LESSONS.length}
+          </span>
         </div>
 
-        <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">{fmt(lesson.title)}</h1>
-        <p className="text-base text-foreground/75">{fmt(lesson.summary)}</p>
+        <h1 className="mt-3 text-3xl font-semibold leading-[1.18] tracking-tight text-balance sm:text-4xl">
+          {fmt(lesson.title)}
+        </h1>
+
+        <p className="mt-3 max-w-2xl text-base leading-relaxed text-foreground/75 sm:text-lg">
+          {fmt(lesson.summary)}
+        </p>
+
+        <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-foreground/70">
+          <span className="inline-flex items-center gap-1.5 tabular-nums">
+            <Clock className="size-3.5" aria-hidden="true" />~{minutes} mnt baca
+          </span>
+
+          {lesson.date ? (
+            <span className="inline-flex items-center gap-1.5 tabular-nums">
+              <Calendar className="size-3.5" aria-hidden="true" />
+              {lesson.date}
+            </span>
+          ) : null}
+
+          {cafeName ? (
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-500/12 px-2.5 py-0.5 font-medium text-amber-900 dark:text-amber-300">
+              <Coffee className="size-3" aria-hidden="true" />
+              {cafeName}
+            </span>
+          ) : null}
+
+          {isCompleted ? (
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/15 px-2.5 py-0.5 font-medium text-emerald-800 dark:text-emerald-300">
+              <CheckCircle2 className="animate-check-pop size-3" aria-hidden="true" />
+              Selesai
+            </span>
+          ) : null}
+        </div>
       </header>
 
       <div className="mt-8 space-y-8">
