@@ -1,9 +1,9 @@
 {
     "$schema": "https://getcomposer.org/schema.json",
-    "name": "laravel/laravel",
+    "name": "ilyasmukhlisin/mim-akunting",
     "type": "project",
-    "description": "The skeleton application for the Laravel framework.",
-    "keywords": ["laravel", "framework"],
+    "description": "Mim Akunting: manual accounting web app for learning double-entry bookkeeping.",
+    "keywords": ["laravel", "accounting", "bookkeeping"],
     "license": "MIT",
     "require": {
         "php": "^8.3",

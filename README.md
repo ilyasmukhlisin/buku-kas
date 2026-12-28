@@ -1,8 +1,8 @@
-# Buku Kas
+# Mim Akunting
 
 A manual accounting web app for learning double-entry bookkeeping. Record journal entries with debits and credits, read financial reports that stay balanced, and follow a beginner roadmap from the accounting equation to financial statements.
 
-If this project helps you learn accounting, give the repo a star on [GitHub](https://github.com/ilyasmukhlisin/buku-kas).
+If this project helps you learn accounting, give the repo a star on [GitHub](https://github.com/ilyasmukhlisin/mim-akunting).
 
 ## Features
 
@@ -39,8 +39,8 @@ Lesson content lives in `frontend/src/data/roadmap.ts`. Valid lesson slugs for t
 Requirements: PHP 8.3+, Composer, Node.js 20.19+ and npm.
 
 ```bash
-git clone https://github.com/ilyasmukhlisin/buku-kas.git
-cd buku-kas
+git clone https://github.com/ilyasmukhlisin/mim-akunting.git
+cd mim-akunting
 
 composer install
 cp .env.example .env
@@ -77,8 +77,8 @@ The production build (`cd frontend && npm run build`) runs TypeScript checks, wr
 ### Configuration notes
 
 - The default database is `database/database.sqlite`. Change `DB_CONNECTION` in `.env` to use another database.
-- API auth uses Sanctum bearer tokens. The SPA stores the token in `localStorage` under `buku-kas-token`.
-- Optional: set `APP_NAME="Buku Kas"` in `.env`.
+- API auth uses Sanctum bearer tokens. The SPA stores the token in `localStorage` under `mim-akunting-token`.
+- `.env.example` sets `APP_NAME` to `Mim Akunting`.
 
 ## API overview
 
@@ -140,7 +140,7 @@ php artisan test
 
 Built by Ilyas Mukhlisin.
 
-- GitHub: [ilyasmukhlisin/buku-kas](https://github.com/ilyasmukhlisin/buku-kas) — star the repo if you find it useful
+- GitHub: [ilyasmukhlisin/mim-akunting](https://github.com/ilyasmukhlisin/mim-akunting) — star the repo if you find it useful
 - Instagram: [@ilyas.mukhlisin](https://www.instagram.com/ilyas.mukhlisin)
 - LinkedIn: [ilyasmukhlisin](https://www.linkedin.com/in/ilyasmukhlisin)
 - TikTok: [@ilyasmukhlisin](https://www.tiktok.com/@ilyasmukhlisin)
