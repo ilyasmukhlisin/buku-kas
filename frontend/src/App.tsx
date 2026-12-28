@@ -13,6 +13,7 @@ import { ReportsPage } from "@/pages/Reports"
 import { SettingsPage } from "@/pages/Settings"
 import { RoadmapPage } from "@/pages/Roadmap"
 import { LessonPage } from "@/pages/Lesson"
+import { LandingPage } from "@/pages/Landing"
 
 function FullScreenLoader() {
   return (
@@ -33,17 +34,17 @@ function RequireAuth() {
 function GuestOnly() {
   const { user, ready } = useAuth()
   if (!ready) return <FullScreenLoader />
-  if (user) return <Navigate to="/" replace />
+  if (user) return <Navigate to="/ringkasan" replace />
   return <Outlet />
 }
 
 export default function App() {
-  const basename = import.meta.env.DEV ? "" : "/spa"
-
   return (
-    <BrowserRouter basename={basename || "/"}>
+    <BrowserRouter>
       <AuthProvider>
         <Routes>
+          <Route path="/" element={<LandingPage />} />
+
           <Route element={<GuestOnly />}>
             <Route path="/login" element={<LoginPage />} />
             <Route path="/register" element={<RegisterPage />} />
@@ -51,7 +52,7 @@ export default function App() {
 
           <Route element={<RequireAuth />}>
             <Route element={<AppShell />}>
-              <Route index element={<DashboardPage />} />
+              <Route path="ringkasan" element={<DashboardPage />} />
               <Route path="akun" element={<AccountsPage />} />
               <Route path="jurnal" element={<JournalListPage />} />
               <Route path="jurnal/baru" element={<JournalFormRoute />} />
