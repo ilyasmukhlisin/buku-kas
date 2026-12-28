@@ -1,6 +1,6 @@
 import { useState } from "react"
 import { Link, NavLink, Outlet } from "react-router-dom"
-import { BookOpen, ChartColumn, LayoutDashboard, LogOut, Menu, NotebookPen, Settings } from "lucide-react"
+import { BookOpen, ChartColumn, GraduationCap, LayoutDashboard, LogOut, Menu, NotebookPen, Settings } from "lucide-react"
 import { useAuth } from "@/context/AuthContext"
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
@@ -10,6 +10,7 @@ const NAV_ITEMS = [
   { to: "/", label: "Ringkasan", icon: LayoutDashboard, end: true },
   { to: "/akun", label: "Akun", icon: BookOpen, end: false },
   { to: "/jurnal", label: "Jurnal", icon: NotebookPen, end: false },
+  { to: "/belajar", label: "Belajar", icon: GraduationCap, end: false },
   { to: "/laporan", label: "Laporan", icon: ChartColumn, end: false },
   { to: "/pengaturan", label: "Pengaturan", icon: Settings, end: false },
 ]

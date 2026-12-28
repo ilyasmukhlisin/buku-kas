@@ -11,6 +11,8 @@ import { JournalListPage } from "@/pages/JournalList"
 import { JournalFormRoute } from "@/pages/JournalForm"
 import { ReportsPage } from "@/pages/Reports"
 import { SettingsPage } from "@/pages/Settings"
+import { RoadmapPage } from "@/pages/Roadmap"
+import { LessonPage } from "@/pages/Lesson"
 
 function FullScreenLoader() {
   return (
@@ -54,6 +56,8 @@ export default function App() {
               <Route path="jurnal" element={<JournalListPage />} />
               <Route path="jurnal/baru" element={<JournalFormRoute />} />
               <Route path="jurnal/:id/ubah" element={<JournalFormRoute />} />
+              <Route path="belajar" element={<RoadmapPage />} />
+              <Route path="belajar/:slug" element={<LessonPage />} />
               <Route path="laporan" element={<ReportsPage />} />
               <Route path="pengaturan" element={<SettingsPage />} />
             </Route>
