@@ -4,6 +4,7 @@ import { Table, TableBody, TableCell, TableFooter, TableHead, TableHeader, Table
 
 interface JournalTableViewProps {
   caption?: string
+  note?: string
   lines: JournalTableLine[]
   showTotals?: boolean
 }
@@ -22,7 +23,7 @@ function formatCellValue(value?: number | "xxx" | null) {
   return <span className="text-muted-foreground/60">—</span>
 }
 
-export function JournalTableView({ caption, lines, showTotals = true }: JournalTableViewProps) {
+export function JournalTableView({ caption, note, lines, showTotals = true }: JournalTableViewProps) {
   const hasMaskedValues = lines.some((line) => line.debit === "xxx" || line.credit === "xxx")
   const totalDebit = lines.reduce((sum, line) => sum + (typeof line.debit === "number" ? line.debit : 0), 0)
   const totalCredit = lines.reduce((sum, line) => sum + (typeof line.credit === "number" ? line.credit : 0), 0)
@@ -63,6 +64,14 @@ export function JournalTableView({ caption, lines, showTotals = true }: JournalT
                 </TableRow>
               )
             })}
+            {note ? (
+              <TableRow className="hover:bg-transparent">
+                <TableCell className="hidden sm:table-cell" />
+                <TableCell colSpan={3} className="pt-2 pb-3 text-xs italic text-muted-foreground">
+                  {note}
+                </TableCell>
+              </TableRow>
+            ) : null}
           </TableBody>
           {showTotals && !hasMaskedValues ? (
             <TableFooter>

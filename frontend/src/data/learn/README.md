@@ -36,6 +36,7 @@ Cukup tambah atau ubah file JSON lalu reload — tidak perlu mengedit file kode 
     {
       "type": "journalTable",
       "caption": "Contoh jurnal: ...",
+      "note": "(Keterangan singkat jurnal)",
       "lines": [
         { "code": "110000", "account": "Kas dan Bank", "debit": 10000000, "credit": null },
         { "code": "310000", "account": "Modal Disetor", "debit": null, "credit": 10000000 }
@@ -44,6 +45,7 @@ Cukup tambah atau ubah file JSON lalu reload — tidak perlu mengedit file kode 
   ],
   "exercise": {
     "prompt": "Instruksi latihan jurnal...",
+    "notePlaceholder": "(Contoh: Setoran modal awal {cafe})",
     "lines": [
       { "code": "110000", "account": "Kas dan Bank", "debit": 50000000 },
       { "code": "310000", "account": "Modal Disetor", "credit": 50000000 }

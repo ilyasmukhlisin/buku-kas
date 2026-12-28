@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react"
 import { Link } from "react-router-dom"
-import { CheckCircle2, Eye, EyeOff, Lightbulb, Loader2, Plus, RotateCcw, Trash2 } from "lucide-react"
+import { CheckCircle2, Eye, Lightbulb, Loader2, Plus, RotateCcw, Trash2 } from "lucide-react"
 import { toast } from "sonner"
 import type { ExerciseLine, MissionExercise, MissionHint } from "@/data/roadmap"
 import { api } from "@/lib/api"
@@ -9,6 +9,14 @@ import type { Account } from "@/lib/types"
 import { JournalTableView } from "@/components/JournalTableView"
 import { InlineAlert } from "@/components/InlineAlert"
 import { Button } from "@/components/ui/button"
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 
@@ -63,20 +71,24 @@ export function MissionJournalPractice({
   const [accounts, setAccounts] = useState<Account[]>([])
   const [loadingAccounts, setLoadingAccounts] = useState(true)
   const [date, setDate] = useState(expectedDate ?? "")
+  const [note, setNote] = useState("")
   const [lines, setLines] = useState<DraftLine[]>([createEmptyLine(1), createEmptyLine(2)])
   const [nextId, setNextId] = useState(3)
-  const [hintCount, setHintCount] = useState(0)
-  const [showAnswer, setShowAnswer] = useState(false)
+  const [hintStep, setHintStep] = useState(1)
+  const [hintOpen, setHintOpen] = useState(false)
+  const [answerOpen, setAnswerOpen] = useState(false)
   const [feedback, setFeedback] = useState<string | null>(null)
   const [submitting, setSubmitting] = useState(false)
   const [recordedInfo, setRecordedInfo] = useState<{ number: string; already: boolean } | null>(null)
 
   useEffect(() => {
     setDate(expectedDate ?? "")
+    setNote("")
     setLines([createEmptyLine(1), createEmptyLine(2)])
     setNextId(3)
-    setHintCount(0)
-    setShowAnswer(false)
+    setHintStep(1)
+    setHintOpen(false)
+    setAnswerOpen(false)
     setFeedback(null)
     setRecordedInfo(null)
   }, [slug, expectedDate])
@@ -157,10 +169,13 @@ export function MissionJournalPractice({
     )
     setNextId(exercise.lines.length + 1)
     setFeedback(null)
+    setAnswerOpen(false)
+    toast.info("Jawaban sudah diisikan ke formulir. Silakan cek lalu catat.")
   }
 
   function resetForm() {
     setDate(expectedDate ?? "")
+    setNote("")
     setLines([createEmptyLine(1), createEmptyLine(2)])
     setNextId(3)
     setFeedback(null)
@@ -225,18 +240,19 @@ export function MissionJournalPractice({
     })
 
     if (!isExactMatch) {
-      setFeedback("Akun atau posisi/nominal debit-kredit belum tepat. Coba buka petunjuk kalau masih bingung.")
+      setFeedback("Akun atau posisi/nominal debit-kredit belum tepat. Coba klik tombol Petunjuk kalau masih bingung.")
       return
     }
 
     setSubmitting(true)
     try {
+      const finalDescription = note.trim() || description
       const result = await api.post<{
         entry: { number: string }
         already_recorded: boolean
       }>(`/api/case/missions/${slug}/journal`, {
         date,
-        description,
+        description: finalDescription,
         lines: filled.map((line) => ({
           code: line.code,
           debit: parseAmount(line.debit),
@@ -372,6 +388,21 @@ export function MissionJournalPractice({
               </div>
             </div>
           ))}
+
+          {/* Optional memo / keterangan row underneath the journal accounts */}
+          <div className="pt-1 sm:pr-11">
+            <Label htmlFor="mission-note" className="text-xs text-muted-foreground">
+              Keterangan jurnal <span className="font-normal opacity-75">(opsional)</span>
+            </Label>
+            <Input
+              id="mission-note"
+              value={note}
+              onChange={(e) => setNote(e.target.value)}
+              placeholder={exercise.notePlaceholder ?? `(Contoh: ${description})`}
+              maxLength={255}
+              className="mt-1 italic"
+            />
+          </div>
         </div>
 
         <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl bg-muted/40 px-4 py-3 text-sm">
@@ -411,16 +442,16 @@ export function MissionJournalPractice({
             Cek &amp; catat jurnal
           </Button>
 
-          {hints.length > 0 && hintCount < hints.length ? (
-            <Button type="button" variant="outline" onClick={() => setHintCount((c) => Math.min(c + 1, hints.length))}>
+          {hints.length > 0 ? (
+            <Button type="button" variant="outline" onClick={() => setHintOpen(true)}>
               <Lightbulb className="size-4" />
-              {hintCount === 0 ? "Butuh petunjuk?" : `Petunjuk berikutnya (${hintCount}/${hints.length})`}
+              Petunjuk
             </Button>
           ) : null}
 
-          <Button type="button" variant="ghost" onClick={() => setShowAnswer((v) => !v)}>
-            {showAnswer ? <EyeOff className="size-4" /> : <Eye className="size-4" />}
-            {showAnswer ? "Sembunyikan jawaban" : "Lihat jawaban"}
+          <Button type="button" variant="ghost" onClick={() => setAnswerOpen(true)}>
+            <Eye className="size-4" />
+            Lihat jawaban
           </Button>
 
           {recordedInfo ? (
@@ -431,43 +462,84 @@ export function MissionJournalPractice({
         </div>
       </form>
 
-      {hintCount > 0 ? (
-        <div className="mt-5 space-y-3 border-t pt-5">
-          {hints.slice(0, hintCount).map((hint, index) => (
-            <div key={index} className="space-y-3 rounded-xl bg-amber-500/5 p-4 ring-1 ring-amber-500/20">
-              <p className="flex items-start gap-2 text-sm leading-relaxed">
-                <Lightbulb className="mt-0.5 size-4 shrink-0 text-amber-600 dark:text-amber-400" />
-                <span>
-                  <strong className="font-semibold">Petunjuk {index + 1}:</strong> {hint.text}
-                </span>
-              </p>
-              {hint.table ? (
-                <JournalTableView caption={hint.table.caption} lines={hint.table.lines} showTotals={false} />
-              ) : null}
-            </div>
-          ))}
-        </div>
-      ) : null}
+      {/* Hint Dialog */}
+      <Dialog open={hintOpen} onOpenChange={setHintOpen}>
+        <DialogContent className="sm:max-w-lg">
+          <DialogHeader>
+            <DialogTitle className="flex items-center gap-2">
+              <Lightbulb className="size-4 text-amber-600 dark:text-amber-400" />
+              Petunjuk pengerjaan
+            </DialogTitle>
+            <DialogDescription>
+              Lihat akun dan posisinya terlebih dahulu. Nominal sengaja disembunyikan sebagai <code>xxx</code> supaya
+              kamu bisa mencoba menghitung sendiri.
+            </DialogDescription>
+          </DialogHeader>
 
-      {showAnswer ? (
-        <div className="mt-5 space-y-3 border-t pt-5">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <h3 className="text-sm font-semibold">Jawaban yang benar</h3>
-            <Button type="button" variant="outline" size="sm" onClick={fillAnswer}>
+          <div className="space-y-3 py-1">
+            {hints.slice(0, hintStep).map((hint, index) => (
+              <div key={index} className="space-y-3 rounded-xl bg-amber-500/5 p-4 ring-1 ring-amber-500/20">
+                <p className="text-sm leading-relaxed">
+                  <strong className="font-semibold">Petunjuk {index + 1}:</strong> {hint.text}
+                </p>
+                {hint.table ? (
+                  <JournalTableView
+                    caption={hint.table.caption}
+                    note={hint.table.note}
+                    lines={hint.table.lines}
+                    showTotals={false}
+                  />
+                ) : null}
+              </div>
+            ))}
+          </div>
+
+          <DialogFooter>
+            {hintStep < hints.length ? (
+              <Button type="button" variant="outline" onClick={() => setHintStep((s) => Math.min(s + 1, hints.length))}>
+                Tampilkan petunjuk berikutnya ({hintStep}/{hints.length})
+              </Button>
+            ) : null}
+            <Button type="button" onClick={() => setHintOpen(false)}>
+              Tutup
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
+
+      {/* Answer Dialog */}
+      <Dialog open={answerOpen} onOpenChange={setAnswerOpen}>
+        <DialogContent className="sm:max-w-lg">
+          <DialogHeader>
+            <DialogTitle>Jawaban yang benar</DialogTitle>
+            <DialogDescription>
+              Periksa posisi akun, nominal debit/kredit, dan contoh keterangannya di bawah ini.
+            </DialogDescription>
+          </DialogHeader>
+
+          <div className="space-y-3 py-1">
+            <JournalTableView
+              note={exercise.notePlaceholder ?? `(${description})`}
+              lines={exercise.lines.map((line) => ({
+                code: line.code,
+                account: line.account,
+                debit: line.debit ?? null,
+                credit: line.credit ?? null,
+              }))}
+            />
+            {revealNote ? <p className="text-sm leading-relaxed text-muted-foreground">{revealNote}</p> : null}
+          </div>
+
+          <DialogFooter>
+            <Button type="button" variant="outline" onClick={fillAnswer}>
               Isi ke formulir
             </Button>
-          </div>
-          <JournalTableView
-            lines={exercise.lines.map((line) => ({
-              code: line.code,
-              account: line.account,
-              debit: line.debit ?? null,
-              credit: line.credit ?? null,
-            }))}
-          />
-          {revealNote ? <p className="text-sm text-muted-foreground">{revealNote}</p> : null}
-        </div>
-      ) : null}
+            <Button type="button" onClick={() => setAnswerOpen(false)}>
+              Tutup
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
     </section>
   )
 }

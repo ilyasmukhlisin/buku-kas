@@ -7,12 +7,13 @@ export interface JournalTableLine {
 
 export interface JournalTableData {
   caption?: string
+  note?: string
   lines: JournalTableLine[]
 }
 
 export type StoryBlock =
   | { type: "paragraph"; text: string }
-  | { type: "journalTable"; caption?: string; lines: JournalTableLine[] }
+  | { type: "journalTable"; caption?: string; note?: string; lines: JournalTableLine[] }
 
 export interface SetupOption {
   label: string
@@ -41,6 +42,7 @@ export interface ExerciseLine {
 
 export interface MissionExercise {
   prompt: string
+  notePlaceholder?: string
   lines: ExerciseLine[]
 }
 
@@ -148,6 +150,45 @@ export function findLesson(slug: string): { stage: Stage; lesson: Lesson } | und
 }
 
 export function interpolateCafe(text: string, cafeName?: string | null): string {
-  const name = cafeName?.trim() || "Kafemu"
+  const name = cafeName?.trim() || "Warkopmu"
   return text.replaceAll("{cafe}", name)
+}
+
+function countWords(text?: string | null): number {
+  if (!text) return 0
+  return text.trim().split(/\s+/).filter(Boolean).length
+}
+
+export function estimateReadingMinutes(lesson: Lesson): number {
+  let words = countWords(lesson.title) + countWords(lesson.summary)
+
+  for (const block of lesson.story ?? []) {
+    if (block.type === "paragraph") {
+      words += countWords(block.text)
+    } else if (block.type === "journalTable") {
+      words += countWords(block.caption) + countWords(block.note)
+      words += (block.lines?.length ?? 0) * 3
+    }
+  }
+
+  if (lesson.setup?.capitalQuestion) {
+    words += countWords(lesson.setup.capitalQuestion.question)
+    for (const opt of lesson.setup.capitalQuestion.options ?? []) {
+      words += countWords(opt.label) + countWords(opt.feedback)
+    }
+  }
+
+  if (lesson.exercise) {
+    words += countWords(lesson.exercise.prompt) + 40
+  }
+
+  for (const hint of lesson.hints ?? []) {
+    words += countWords(hint.text)
+  }
+
+  for (const line of lesson.after ?? []) {
+    words += countWords(line)
+  }
+
+  return Math.max(1, Math.ceil(words / 180))
 }

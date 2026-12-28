@@ -1,32 +1,29 @@
 {
   "slug": "persamaan-dasar",
-  "title": "Modal awal dari tabungan pribadi",
-  "summary": "Memberi nama kafe dan mencatat setoran modal pertama.",
-  "date": "2027-01-01",
-  "description": "Setoran modal awal {cafe}",
+  "title": "Mulai dari teras rumah dan Rp 150.000",
+  "summary": "Kenalan dengan cerita awal warkop kecil di depan rumah sebelum masuk ke pencatatan jurnal.",
   "setup": {
     "nameStep": {
-      "prompt": "Kamu akan membuka sebuah kafe. Mulai dengan memberi nama kafe impianmu.",
-      "placeholder": "Contoh: Kafe Senja"
+      "prompt": "Sebelum lanjut mencatat transaksi pertama, beri nama dulu untuk warkop kecilmu di depan rumah.",
+      "placeholder": "Contoh: Warkop Pojok Teras"
     },
-    "confirmQuestion": "Sudah benar, nama kafe {cafe}?",
     "capitalQuestion": {
-      "question": "Untuk membuka kafe, kamu memakai uang tabungan pribadimu. Uang pribadi yang disetorkan ke usaha disebut apa?",
+      "question": "Uang tabungan pribadimu sebesar Rp 150.000 yang kamu sisihkan untuk membuka warkop itu dalam akuntansi disebut apa?",
       "options": [
         {
           "label": "Setoran modal pemilik (ekuitas)",
           "correct": true,
-          "feedback": "Benar. Setoran modal menambah kas dan ekuitas usaha."
+          "feedback": "Tepat sekali. Uang pribadi yang disetor ke usaha menambah kas sekaligus menambah modal (ekuitas)."
         },
         {
           "label": "Prive",
           "correct": false,
-          "feedback": "Kurang tepat. Prive adalah pengambilan uang usaha untuk keperluan pribadi pemilik."
+          "feedback": "Belum tepat. Prive itu kebalikannya: saat kamu mengambil uang usaha untuk keperluan pribadi."
         },
         {
-          "label": "Beban",
+          "label": "Beban operasional",
           "correct": false,
-          "feedback": "Kurang tepat. Beban adalah biaya untuk menjalankan usaha, bukan sumber modal."
+          "feedback": "Kurang tepat. Beban adalah biaya rutin untuk menjalankan usaha seperti listrik atau beli gula."
         }
       ]
     }
@@ -34,50 +31,39 @@
   "story": [
     {
       "type": "paragraph",
-      "text": "Tanggal 1 Januari 2027, {cafe} resmi dibuka. Sebelum beroperasi, kamu menyetor tabungan pribadi Rp 50.000.000 ke rekening kafe sebagai modal awal."
+      "text": "Pagi itu di awal Januari 2027, kamu duduk di teras depan rumah sambil melihat jalan kampung yang cukup ramai dilewati tetangga dan pekerja berangkat pagi. Kepikiran satu ide sederhana: gimana kalau buka warkop kecil-kecilan dulu?"
     },
     {
       "type": "paragraph",
-      "text": "Persamaan dasar akuntansi: Aset = Liabilitas + Ekuitas. Uang yang masuk ke kas kafe menambah aset, dan sumbernya dari pemilik sehingga menambah ekuitas. Perhatikan contoh bentuk jurnal berikut."
+      "text": "Belum ada mesin espresso mahal, belum ada ruko sewaan. Modal yang kamu punya baru Rp 150.000 dari uang tabungan pribadi. Meja lipat sudah ada di rumah, gelas tinggal pakai yang bersih, dan termos air panas sudah siap."
+    },
+    {
+      "type": "paragraph",
+      "text": "Mulai hari itu, ada satu aturan penting supaya usahamu tidak campur aduk dengan uang jajan pribadi: setiap rupiah yang masuk atau keluar untuk warkop harus dicatat terpisah."
+    },
+    {
+      "type": "paragraph",
+      "text": "Dalam akuntansi, aturan dasarnya sederhana: Aset = Liabilitas + Ekuitas. Uang Rp 150.000 yang sekarang jadi kas warkop adalah aset, dan karena sumbernya dari kantongmu sendiri (bukan pinjaman), ia juga menjadi ekuitas alias modal awal."
     },
     {
       "type": "journalTable",
-      "caption": "Contoh bentuk jurnal: setoran modal Rp 10.000.000",
+      "caption": "Begini gambaran jurnal saat modal awal disetorkan",
+      "note": "(Setoran modal awal pemilik ke kas warkop)",
       "lines": [
-        { "code": "110000", "account": "Kas dan Bank", "debit": 10000000, "credit": null },
-        { "code": "310000", "account": "Modal Disetor", "debit": null, "credit": 10000000 }
+        { "code": "110000", "account": "Kas dan Bank", "debit": 150000, "credit": null },
+        { "code": "310000", "account": "Modal Disetor", "debit": null, "credit": 150000 }
       ]
     },
     {
       "type": "paragraph",
-      "text": "Nanti, kalau kamu mengambil uang usaha untuk keperluan pribadi, itu disebut prive dan mengurangi ekuitas. Sekarang catat modal awal kafemu."
-    }
-  ],
-  "exercise": {
-    "prompt": "Catat setoran modal awal {cafe} sebesar Rp 50.000.000. Tanggal transaksi 1 Januari 2027.",
-    "lines": [
-      { "code": "110000", "account": "Kas dan Bank", "debit": 50000000 },
-      { "code": "310000", "account": "Modal Disetor", "credit": 50000000 }
-    ]
-  },
-  "hints": [
-    {
-      "text": "Kas kafe bertambah di debit. Sumber dananya dari pemilik, jadi ekuitas bertambah di kredit. Susun dulu akunnya tanpa nominal.",
-      "table": {
-        "caption": "Akun yang terlibat",
-        "lines": [
-          { "code": "110000", "account": "Kas dan Bank", "debit": "xxx", "credit": null },
-          { "code": "310000", "account": "Modal Disetor", "debit": null, "credit": "xxx" }
-        ]
-      }
+      "text": "Perhatikan baris miring kecil di bawah tabel jurnal itu. Itu namanya keterangan jurnal — opsional, tapi sangat membantu biar kamu tidak lupa transaksi apa yang baru saja dicatat."
     },
     {
-      "text": "Nominalnya Rp 50.000.000 di kedua sisi. Modal awal dicatat pada 1 Januari 2027, jadi tanggal di input harus 2027-01-01."
+      "type": "paragraph",
+      "text": "Tenang, di materi pertama ini kamu belum perlu mencatat jurnal dulu. Cukup baca ceritanya dan jawab pemanasan singkat di bawah. Saat kamu menekan tombol Berikutnya, kita akan beri nama warkop kecilmu!"
     }
   ],
-  "revealNote": "Kas dan Bank bertambah di debit Rp 50.000.000, Modal Disetor bertambah di kredit Rp 50.000.000.",
   "after": [
-    "Modal awal sudah tercatat. Kas kafe sekarang Rp 50.000.000 dan ekuitas usaha juga Rp 50.000.000.",
-    "Langkah berikutnya: memakai sebagian kas untuk membeli peralatan kafe."
+    "Siap melangkah! Setelah memberi nama warkop, kita akan langsung mencatat jurnal pertama bermodal Rp 150.000."
   ]
 }

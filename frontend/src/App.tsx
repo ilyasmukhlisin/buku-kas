@@ -3,6 +3,7 @@ import { Loader2 } from "lucide-react"
 import { Toaster } from "@/components/ui/sonner"
 import { AuthProvider, useAuth } from "@/context/AuthContext"
 import { AppShell } from "@/components/AppShell"
+import { LearnShell } from "@/components/LearnShell"
 import { LoginPage } from "@/pages/Login"
 import { RegisterPage } from "@/pages/Register"
 import { DashboardPage } from "@/pages/Dashboard"
@@ -61,7 +62,7 @@ export default function App() {
               <Route path="pengaturan" element={<SettingsPage />} />
             </Route>
 
-            <Route path="/learn" element={<AppShell />}>
+            <Route path="/learn" element={<LearnShell />}>
               <Route index element={<RoadmapPage />} />
               <Route path=":slug" element={<LessonPage />} />
             </Route>

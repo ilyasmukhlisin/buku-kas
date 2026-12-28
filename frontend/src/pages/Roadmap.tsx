@@ -1,26 +1,26 @@
 import { Link } from "react-router-dom"
-import { ArrowRight, Check, ChevronRight, Coffee } from "lucide-react"
-import { ALL_LESSONS, ROADMAP } from "@/data/roadmap"
-import { useCaseStudy } from "@/lib/useCaseStudy"
-import { useLessonProgress } from "@/lib/useLessonProgress"
+import { ArrowRight, Check, ChevronRight, Clock, Coffee } from "lucide-react"
+import { ALL_LESSONS, ROADMAP, estimateReadingMinutes, interpolateCafe } from "@/data/roadmap"
+import { useLearn } from "@/context/LearnContext"
+import { cn } from "@/lib/utils"
 import { PageHeader } from "@/components/PageHeader"
 import { Button } from "@/components/ui/button"
 import { Skeleton } from "@/components/ui/skeleton"
 
 export function RoadmapPage() {
-  const { completed, loading, error } = useLessonProgress()
-  const { cafeName } = useCaseStudy()
+  const { completed, progressLoading: loading, progressError: error, cafeName } = useLearn()
 
   const total = ALL_LESSONS.length
   const done = ALL_LESSONS.filter((item) => completed.has(item.lesson.slug)).length
   const percent = total > 0 ? Math.round((done / total) * 100) : 0
   const nextItem = ALL_LESSONS.find((item) => !completed.has(item.lesson.slug)) ?? ALL_LESSONS[0]
+  const totalMinutes = ALL_LESSONS.reduce((sum, item) => sum + estimateReadingMinutes(item.lesson), 0)
 
   return (
     <>
       <PageHeader
         title="Belajar"
-        description="Ikuti studi kasus membuka kafe dari modal awal sampai laporan keuangan seimbang."
+        description="Ikuti studi kasus merintis warkop dari teras rumah modal Rp 150.000 sampai laporan keuangan seimbang."
       />
 
       {loading ? (
@@ -38,17 +38,20 @@ export function RoadmapPage() {
                 ) : (
                   <span className="inline-flex items-center gap-1.5 rounded-full bg-muted px-3 py-1 text-xs font-medium text-muted-foreground">
                     <Coffee className="size-3.5" />
-                    Studi kasus kafe
+                    Studi kasus warkop
                   </span>
                 )}
                 <span className="text-xs tabular-nums text-muted-foreground">
                   {done} dari {total} materi selesai ({percent}%)
                 </span>
+                <span className="inline-flex items-center gap-1 text-xs tabular-nums text-muted-foreground">
+                  <Clock className="size-3" />~{totalMinutes} mnt total
+                </span>
               </div>
 
               <div className="h-2 max-w-md overflow-hidden rounded-full bg-muted">
                 <div
-                  className="h-full rounded-full bg-primary transition-[width] duration-300"
+                  className="h-full rounded-full bg-emerald-600 transition-[width] duration-300 dark:bg-emerald-500"
                   style={{ width: `${percent}%` }}
                 />
               </div>
@@ -56,7 +59,9 @@ export function RoadmapPage() {
               {nextItem ? (
                 <p className="text-sm text-muted-foreground">
                   {done === 0 ? "Mulai dari: " : done === total ? "Semua selesai! Ulangi dari: " : "Lanjut ke: "}
-                  <span className="font-medium text-foreground">{nextItem.lesson.title}</span>
+                  <span className="font-medium text-foreground">
+                    {interpolateCafe(nextItem.lesson.title, cafeName)}
+                  </span>
                 </p>
               ) : null}
             </div>
@@ -82,11 +87,12 @@ export function RoadmapPage() {
             <section key={stage.id}>
               <div className="mb-3 flex items-start gap-3">
                 <span
-                  className={
+                  className={cn(
+                    "flex size-8 shrink-0 items-center justify-center rounded-full text-xs font-semibold tabular-nums",
                     isStageComplete
-                      ? "flex size-8 shrink-0 items-center justify-center rounded-full bg-primary text-xs font-semibold text-primary-foreground"
-                      : "flex size-8 shrink-0 items-center justify-center rounded-full bg-muted text-xs font-semibold tabular-nums text-muted-foreground"
-                  }
+                      ? "bg-emerald-600 text-white dark:bg-emerald-500"
+                      : "bg-muted text-muted-foreground",
+                  )}
                 >
                   {isStageComplete ? <Check className="size-4" /> : stage.number}
                 </span>
@@ -101,47 +107,61 @@ export function RoadmapPage() {
                 </div>
               </div>
 
-              <ul className="divide-y overflow-hidden rounded-2xl border bg-card sm:ml-11">
+              <div className="space-y-2 sm:ml-11">
                 {stage.lessons.map((lesson, lessonIndex) => {
                   const isDone = completed.has(lesson.slug)
                   const isNext = nextItem?.lesson.slug === lesson.slug && done < total
+                  const minutes = estimateReadingMinutes(lesson)
 
                   return (
-                    <li key={lesson.slug}>
-                      <Link
-                        to={`/learn/${lesson.slug}`}
-                        className="flex items-center gap-3.5 px-4 py-3.5 transition-colors hover:bg-muted/50"
+                    <Link
+                      key={lesson.slug}
+                      to={`/learn/${lesson.slug}`}
+                      className={cn(
+                        "flex items-center gap-3.5 rounded-2xl border px-4 py-3.5 transition-colors",
+                        isDone
+                          ? "border-emerald-500/25 bg-emerald-500/8 hover:bg-emerald-500/12"
+                          : isNext
+                            ? "border-primary/30 bg-card shadow-xs hover:bg-muted/40"
+                            : "bg-card hover:bg-muted/40",
+                      )}
+                    >
+                      <span
+                        aria-hidden="true"
+                        className={cn(
+                          "flex size-6 shrink-0 items-center justify-center rounded-full text-[11px] font-semibold tabular-nums",
+                          isDone
+                            ? "bg-emerald-600 text-white dark:bg-emerald-500"
+                            : isNext
+                              ? "border-2 border-primary text-primary"
+                              : "border border-muted-foreground/30 text-muted-foreground",
+                        )}
                       >
-                        <span
-                          aria-hidden="true"
-                          className={
-                            isDone
-                              ? "flex size-6 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground"
-                              : isNext
-                                ? "flex size-6 shrink-0 items-center justify-center rounded-full border-2 border-primary text-[11px] font-semibold text-primary"
-                                : "flex size-6 shrink-0 items-center justify-center rounded-full border border-muted-foreground/30 text-[11px] font-medium tabular-nums text-muted-foreground"
-                          }
-                        >
-                          {isDone ? <Check className="size-3.5" /> : lessonIndex + 1}
+                        {isDone ? <Check className="size-3.5 stroke-[2.5]" /> : lessonIndex + 1}
+                      </span>
+                      <span className="min-w-0 flex-1">
+                        <span className="flex flex-wrap items-center gap-2 font-medium">
+                          <span>{interpolateCafe(lesson.title, cafeName)}</span>
+                          {isDone ? (
+                            <span className="rounded-full bg-emerald-500/15 px-2 py-0.5 text-[11px] font-medium text-emerald-700 dark:text-emerald-400">
+                              Selesai
+                            </span>
+                          ) : isNext ? (
+                            <span className="rounded-full bg-primary/10 px-2 py-0.5 text-[11px] font-medium text-primary">
+                              Berikutnya
+                            </span>
+                          ) : null}
                         </span>
-                        <span className="min-w-0 flex-1">
-                          <span className="flex flex-wrap items-center gap-2 font-medium">
-                            <span>{lesson.title}</span>
-                            {isDone ? <span className="sr-only"> (selesai)</span> : null}
-                            {isNext ? (
-                              <span className="rounded-full bg-primary/10 px-2 py-0.5 text-[11px] font-medium text-primary">
-                                Berikutnya
-                              </span>
-                            ) : null}
-                          </span>
-                          <span className="mt-0.5 block text-sm text-muted-foreground">{lesson.summary}</span>
-                        </span>
-                        <ChevronRight className="size-4 shrink-0 text-muted-foreground" />
-                      </Link>
-                    </li>
+                        <span className="mt-0.5 block text-sm text-muted-foreground">{lesson.summary}</span>
+                      </span>
+                      <span className="hidden shrink-0 items-center gap-1 text-xs tabular-nums text-muted-foreground sm:inline-flex">
+                        <Clock className="size-3" />~{minutes} mnt
+                      </span>
+                      <ChevronRight className="size-4 shrink-0 text-muted-foreground" />
+                    </Link>
                   )
                 })}
-              </ul>
+              </div>
             </section>
           )
         })}
