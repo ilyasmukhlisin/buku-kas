@@ -1,0 +1,68 @@
+import { BrowserRouter, Navigate, Outlet, Route, Routes } from "react-router-dom"
+import { Loader2 } from "lucide-react"
+import { Toaster } from "@/components/ui/sonner"
+import { AuthProvider, useAuth } from "@/context/AuthContext"
+import { AppShell } from "@/components/AppShell"
+import { LoginPage } from "@/pages/Login"
+import { RegisterPage } from "@/pages/Register"
+import { DashboardPage } from "@/pages/Dashboard"
+import { AccountsPage } from "@/pages/Accounts"
+import { JournalListPage } from "@/pages/JournalList"
+import { JournalFormRoute } from "@/pages/JournalForm"
+import { ReportsPage } from "@/pages/Reports"
+import { SettingsPage } from "@/pages/Settings"
+
+function FullScreenLoader() {
+  return (
+    <div className="flex min-h-svh items-center justify-center">
+      <Loader2 className="size-5 animate-spin text-muted-foreground" />
+      <span className="sr-only">Memuat</span>
+    </div>
+  )
+}
+
+function RequireAuth() {
+  const { user, ready } = useAuth()
+  if (!ready) return <FullScreenLoader />
+  if (!user) return <Navigate to="/login" replace />
+  return <Outlet />
+}
+
+function GuestOnly() {
+  const { user, ready } = useAuth()
+  if (!ready) return <FullScreenLoader />
+  if (user) return <Navigate to="/" replace />
+  return <Outlet />
+}
+
+export default function App() {
+  const basename = import.meta.env.DEV ? "" : "/spa"
+
+  return (
+    <BrowserRouter basename={basename || "/"}>
+      <AuthProvider>
+        <Routes>
+          <Route element={<GuestOnly />}>
+            <Route path="/login" element={<LoginPage />} />
+            <Route path="/register" element={<RegisterPage />} />
+          </Route>
+
+          <Route element={<RequireAuth />}>
+            <Route element={<AppShell />}>
+              <Route index element={<DashboardPage />} />
+              <Route path="akun" element={<AccountsPage />} />
+              <Route path="jurnal" element={<JournalListPage />} />
+              <Route path="jurnal/baru" element={<JournalFormRoute />} />
+              <Route path="jurnal/:id/ubah" element={<JournalFormRoute />} />
+              <Route path="laporan" element={<ReportsPage />} />
+              <Route path="pengaturan" element={<SettingsPage />} />
+            </Route>
+          </Route>
+
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Routes>
+        <Toaster theme="light" position="bottom-right" />
+      </AuthProvider>
+    </BrowserRouter>
+  )
+}
