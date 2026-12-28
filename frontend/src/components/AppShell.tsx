@@ -5,9 +5,10 @@ import { useAuth } from "@/context/AuthContext"
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
 import { Sheet, SheetContent, SheetTitle } from "@/components/ui/sheet"
+import { SiteFooter } from "@/components/SiteFooter"
 
 const NAV_ITEMS = [
-  { to: "/", label: "Ringkasan", icon: LayoutDashboard, end: true },
+  { to: "/ringkasan", label: "Ringkasan", icon: LayoutDashboard, end: false },
   { to: "/akun", label: "Akun", icon: BookOpen, end: false },
   { to: "/jurnal", label: "Jurnal", icon: NotebookPen, end: false },
   { to: "/belajar", label: "Belajar", icon: GraduationCap, end: false },
@@ -26,7 +27,7 @@ function navClass({ isActive }: { isActive: boolean }) {
 
 function Brand() {
   return (
-    <Link to="/" className="flex items-center gap-2 font-semibold tracking-tight">
+    <Link to="/ringkasan" className="flex items-center gap-2 font-semibold tracking-tight">
       <span className="flex size-8 items-center justify-center rounded-lg bg-primary text-primary-foreground">
         <BookOpen className="size-4" />
       </span>
@@ -101,6 +102,7 @@ export function AppShell() {
 
         <main className="mx-auto w-full max-w-6xl px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
           <Outlet />
+          <SiteFooter compact />
         </main>
       </div>
     </div>
