@@ -4,6 +4,10 @@ export type User = {
   email: string
 }
 
+export type LessonProgressData = {
+  completed: string[]
+}
+
 export type NormalSide = "debit" | "credit"
 
 export type AccountTypeMeta = {

@@ -3,6 +3,7 @@
 use App\Http\Controllers\Api\AccountController;
 use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\JournalEntryController;
+use App\Http\Controllers\Api\LessonProgressController;
 use App\Http\Controllers\Api\ReportController;
 use App\Http\Controllers\Api\SettingsController;
 use Illuminate\Http\Request;
@@ -23,6 +24,9 @@ Route::middleware('auth:sanctum')->group(function () {
 
     Route::apiResource('accounts', AccountController::class)->except(['show']);
     Route::apiResource('journal-entries', JournalEntryController::class)->parameters(['journal-entries' => 'entry']);
+
+    Route::get('/lessons/progress', [LessonProgressController::class, 'index']);
+    Route::put('/lessons/{slug}', [LessonProgressController::class, 'update']);
 
     Route::get('/reports/trial-balance', [ReportController::class, 'trialBalance']);
     Route::get('/reports/balance-sheet', [ReportController::class, 'balanceSheet']);
