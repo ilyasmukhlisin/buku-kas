@@ -13,9 +13,20 @@ class AccountController extends Controller
 {
     public function index(Request $request): JsonResponse
     {
+        $scope = $request->query('scope') === 'learn' ? 'learn' : 'app';
+        $filterScope = function ($query) use ($scope): void {
+            $query->whereHas('entry', function ($entryQuery) use ($scope): void {
+                if ($scope === 'learn') {
+                    $entryQuery->whereNotNull('lesson_slug');
+                } else {
+                    $entryQuery->whereNull('lesson_slug');
+                }
+            });
+        };
+
         $accounts = $request->user()->accounts()
-            ->withSum('lines as total_debit', 'debit')
-            ->withSum('lines as total_credit', 'credit')
+            ->withSum(['lines as total_debit' => $filterScope], 'debit')
+            ->withSum(['lines as total_credit' => $filterScope], 'credit')
             ->orderBy('code')
             ->get()
             ->map(fn (Account $account) => $this->format($account));

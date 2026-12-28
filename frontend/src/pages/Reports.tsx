@@ -135,10 +135,10 @@ function SectionBlock({
   )
 }
 
-function BalanceSheetTab() {
-  const [asOf, setAsOf] = useState(todayISO())
+function BalanceSheetTab({ scope }: { scope: "app" | "learn" }) {
+  const [asOf, setAsOf] = useState(scope === "learn" ? "2027-12-31" : todayISO())
   const { data, loading, error, reload } = useApi<BalanceSheetReport>(
-    `/api/reports/balance-sheet${qs({ as_of: asOf })}`
+    `/api/reports/balance-sheet${qs({ as_of: asOf, scope })}`,
   )
 
   return (
@@ -186,11 +186,11 @@ function BalanceSheetTab() {
   )
 }
 
-function ProfitLossTab() {
-  const [from, setFrom] = useState(startOfYearISO())
-  const [to, setTo] = useState(todayISO())
+function ProfitLossTab({ scope }: { scope: "app" | "learn" }) {
+  const [from, setFrom] = useState(scope === "learn" ? "2027-01-01" : startOfYearISO())
+  const [to, setTo] = useState(scope === "learn" ? "2027-12-31" : todayISO())
   const { data, loading, error, reload } = useApi<ProfitLossReport>(
-    `/api/reports/profit-loss${qs({ from, to })}`
+    `/api/reports/profit-loss${qs({ from, to, scope })}`,
   )
 
   return (
@@ -220,11 +220,11 @@ function ProfitLossTab() {
   )
 }
 
-function TrialBalanceTab() {
+function TrialBalanceTab({ scope }: { scope: "app" | "learn" }) {
   const [from, setFrom] = useState("")
   const [to, setTo] = useState("")
   const { data, loading, error, reload } = useApi<TrialBalanceReport>(
-    `/api/reports/trial-balance${qs({ from, to })}`
+    `/api/reports/trial-balance${qs({ from, to, scope })}`,
   )
 
   const balanced = data ? Math.abs(data.total_debit_balance - data.total_credit_balance) < 0.01 : true
@@ -303,8 +303,8 @@ function TrialBalanceTab() {
   )
 }
 
-function LedgerTab() {
-  const { data: accountsData, loading: accountsLoading } = useApi<{ accounts: Account[] }>("/api/accounts")
+function LedgerTab({ scope }: { scope: "app" | "learn" }) {
+  const { data: accountsData, loading: accountsLoading } = useApi<{ accounts: Account[] }>(`/api/accounts?scope=${scope}`)
   const accounts = accountsData?.accounts ?? []
   const [accountId, setAccountId] = useState("")
   const [from, setFrom] = useState("")
@@ -317,7 +317,7 @@ function LedgerTab() {
   }, [accounts, accountId])
 
   const path = accountId
-    ? `/api/reports/general-ledger${qs({ account_id: accountId, from, to })}`
+    ? `/api/reports/general-ledger${qs({ account_id: accountId, from, to, scope })}`
     : null
   const { data, loading, error, reload } = useApi<GeneralLedgerReport>(path)
 
@@ -379,12 +379,16 @@ function LedgerTab() {
                   <TableRow key={row.id}>
                     <TableCell className="whitespace-nowrap text-muted-foreground">{row.date}</TableCell>
                     <TableCell>
-                      <Link
-                        to={`/app/jurnal/${row.entry_id}/ubah`}
-                        className="font-medium underline-offset-4 hover:underline"
-                      >
-                        {row.number}
-                      </Link>
+                      {scope === "learn" ? (
+                        <span className="font-medium">{row.number}</span>
+                      ) : (
+                        <Link
+                          to={`/app/jurnal/${row.entry_id}/ubah`}
+                          className="font-medium underline-offset-4 hover:underline"
+                        >
+                          {row.number}
+                        </Link>
+                      )}
                     </TableCell>
                     <TableCell className="whitespace-normal">{row.description || row.reference || "—"}</TableCell>
                     <TableCell className="text-right tabular-nums">
@@ -415,40 +419,48 @@ function LedgerTab() {
   )
 }
 
-export function ReportsPage() {
+export function ReportsPage({
+  scope = "app",
+  title = "Laporan",
+  description,
+}: {
+  scope?: "app" | "learn"
+  title?: string
+  description?: string
+}) {
   const [tab, setTab] = useState("neraca")
 
   return (
     <>
-      <PageHeader title="Laporan" />
+      <PageHeader title={title} description={description} />
 
       <Tabs value={tab} onValueChange={setTab}>
         <TabsList className="mb-6 grid h-auto w-full grid-cols-2 sm:w-fit sm:grid-cols-4">
-          <TabsTrigger value="neraca" className="h-7">
+          <TabsTrigger value="neraca" className="h-8">
             Neraca
           </TabsTrigger>
-          <TabsTrigger value="laba-rugi" className="h-7">
+          <TabsTrigger value="laba-rugi" className="h-8">
             Laba rugi
           </TabsTrigger>
-          <TabsTrigger value="neraca-saldo" className="h-7">
+          <TabsTrigger value="neraca-saldo" className="h-8">
             Neraca saldo
           </TabsTrigger>
-          <TabsTrigger value="buku-besar" className="h-7">
+          <TabsTrigger value="buku-besar" className="h-8">
             Buku besar
           </TabsTrigger>
         </TabsList>
 
         <TabsContent value="neraca">
-          <BalanceSheetTab />
+          <BalanceSheetTab scope={scope} />
         </TabsContent>
         <TabsContent value="laba-rugi">
-          <ProfitLossTab />
+          <ProfitLossTab scope={scope} />
         </TabsContent>
         <TabsContent value="neraca-saldo">
-          <TrialBalanceTab />
+          <TrialBalanceTab scope={scope} />
         </TabsContent>
         <TabsContent value="buku-besar">
-          <LedgerTab />
+          <LedgerTab scope={scope} />
         </TabsContent>
       </Tabs>
     </>

@@ -1,0 +1,82 @@
+{
+  "slug": "pelunasan-piutang",
+  "title": "Pelanggan katering melunasi tagihan",
+  "summary": "Mencatat penerimaan uang dari piutang tanpa menambah pendapatan baru.",
+  "date": "2027-02-05",
+  "description": "Pelunasan piutang usaha",
+  "story": [
+    {
+      "type": "paragraph",
+      "text": "Tanggal 5 Februari 2027, kantor yang memesan katering bulan lalu membayar utangnya Rp 3.000.000 tunai. Penjualannya sudah dicatat bulan lalu, jadi hari ini cukup mencatat penerimaan uang."
+    },
+    {
+      "type": "paragraph",
+      "text": "Kas bertambah di debit dan Piutang Usaha berkurang di kredit. Jangan mencatat Penjualan Kafe lagi, karena pendapatannya sudah tercatat saat barang diserahkan."
+    },
+    {
+      "type": "journalTable",
+      "caption": "Contoh: pelanggan melunasi piutang Rp 750.000",
+      "lines": [
+        {
+          "code": "110000",
+          "account": "Kas",
+          "debit": 750000,
+          "credit": null
+        },
+        {
+          "code": "120000",
+          "account": "Piutang Usaha",
+          "debit": null,
+          "credit": 750000
+        }
+      ],
+      "note": "(Pelanggan melunasi piutang Rp 750.000)"
+    }
+  ],
+  "exercise": {
+    "prompt": "Catat pelunasan piutang Rp 3.000.000 pada 5 Februari 2027.",
+    "lines": [
+      {
+        "code": "110000",
+        "account": "Kas",
+        "debit": 3000000
+      },
+      {
+        "code": "120000",
+        "account": "Piutang Usaha",
+        "credit": 3000000
+      }
+    ]
+  },
+  "hints": [
+    {
+      "text": "Kas bertambah di debit. Piutang Usaha berkurang di kredit. Tidak ada akun pendapatan di jurnal ini.",
+      "table": {
+        "caption": "Akun yang terlibat",
+        "lines": [
+          {
+            "code": "110000",
+            "account": "Kas",
+            "debit": "xxx",
+            "credit": null
+          },
+          {
+            "code": "120000",
+            "account": "Piutang Usaha",
+            "debit": null,
+            "credit": "xxx"
+          }
+        ],
+        "note": "(Pelunasan piutang usaha)"
+      }
+    },
+    {
+      "text": "Nominalnya Rp 3.000.000 di kedua sisi. Tanggal transaksi 5 Februari 2027, jadi tanggal di input harus 2027-02-05."
+    }
+  ],
+  "revealNote": "Kas bertambah di debit Rp 3.000.000, Piutang Usaha berkurang di kredit Rp 3.000.000.",
+  "after": [
+    "Piutang Usaha sekarang lunas. Kas bertambah tanpa menambah pendapatan lagi.",
+    "Bagaimana kalau pemilik memakai uang kafe untuk keperluan pribadi? Itu prive."
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "slug": "penyusutan",
+  "title": "Penyusutan peralatan kafe",
+  "summary": "Mencatat penyusutan bulanan peralatan sebagai beban.",
+  "date": "2027-01-30",
+  "description": "Penyusutan peralatan kafe bulan Januari",
+  "story": [
+    {
+      "type": "paragraph",
+      "text": "Tanggal 30 Januari 2027, peralatan kafe senilai Rp 15.000.000 diperkirakan menyusut Rp 250.000 setiap bulan. Penyusutan bulan Januari dicatat sebagai beban dan menambah akun lawan aset, Akumulasi Penyusutan Peralatan."
+    },
+    {
+      "type": "paragraph",
+      "text": "Akumulasi Penyusutan Peralatan bersaldo kredit. Saldo kreditnya mengurangi nilai peralatan di neraca, sehingga nilai peralatan tercatat bersih."
+    },
+    {
+      "type": "journalTable",
+      "caption": "Contoh: penyusutan peralatan Rp 100.000",
+      "lines": [
+        {
+          "code": "550000",
+          "account": "Beban Penyusutan",
+          "debit": 100000,
+          "credit": null
+        },
+        {
+          "code": "152000",
+          "account": "Akumulasi Penyusutan Peralatan",
+          "debit": null,
+          "credit": 100000
+        }
+      ],
+      "note": "(Penyusutan peralatan Rp 100.000)"
+    }
+  ],
+  "exercise": {
+    "prompt": "Catat penyusutan peralatan kafe Rp 250.000 pada 30 Januari 2027.",
+    "lines": [
+      {
+        "code": "550000",
+        "account": "Beban Penyusutan",
+        "debit": 250000
+      },
+      {
+        "code": "152000",
+        "account": "Akumulasi Penyusutan Peralatan",
+        "credit": 250000
+      }
+    ]
+  },
+  "hints": [
+    {
+      "text": "Beban Penyusutan bertambah di debit. Akumulasi Penyusutan Peralatan bertambah di kredit.",
+      "table": {
+        "caption": "Akun yang terlibat",
+        "lines": [
+          {
+            "code": "550000",
+            "account": "Beban Penyusutan",
+            "debit": "xxx",
+            "credit": null
+          },
+          {
+            "code": "152000",
+            "account": "Akumulasi Penyusutan Peralatan",
+            "debit": null,
+            "credit": "xxx"
+          }
+        ],
+        "note": "(Penyusutan peralatan kafe bulan Januari)"
+      }
+    },
+    {
+      "text": "Nominalnya Rp 250.000 di kedua sisi. Tanggal transaksi 30 Januari 2027, jadi tanggal di input harus 2027-01-30."
+    }
+  ],
+  "revealNote": "Beban Penyusutan bertambah di debit Rp 250.000, Akumulasi Penyusutan Peralatan bertambah di kredit Rp 250.000.",
+  "after": [
+    "Penyusutan tercatat. Nilai peralatan di neraca sekarang Rp 15.000.000 dikurangi akumulasi penyusutan Rp 250.000.",
+    "Tinggal satu penyesuaian lagi: asuransi yang sudah terpakai satu bulan."
+  ]
+}

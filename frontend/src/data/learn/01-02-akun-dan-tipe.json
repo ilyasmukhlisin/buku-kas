@@ -1,0 +1,59 @@
+{
+  "slug": "akun-dan-tipe",
+  "title": "Mencatat modal pertama {cafe}",
+  "summary": "Memasukkan setoran modal awal Rp 150.000 ke buku jurnal untuk pertama kalinya.",
+  "date": "2027-01-01",
+  "description": "Setoran modal awal {cafe}",
+  "story": [
+    {
+      "type": "paragraph",
+      "text": "Selamat! {cafe} resmi berdiri di teras depan rumah. Tanggal 1 Januari 2027, kamu mengambil Rp 150.000 dari dompet pribadimu dan menaruhnya ke dalam kaleng uang khusus warkop."
+    },
+    {
+      "type": "paragraph",
+      "text": "Sekarang uang itu bukan lagi uang pribadi, melainkan Kas milik {cafe}. Karena berasal dari pemilik, pasangannya adalah Modal Disetor."
+    },
+    {
+      "type": "journalTable",
+      "caption": "Contoh bentuk jurnal: setoran modal Rp 100.000",
+      "note": "(Setoran modal awal pemilik)",
+      "lines": [
+        { "code": "110000", "account": "Kas", "debit": 100000, "credit": null },
+        { "code": "310000", "account": "Modal Disetor", "debit": null, "credit": 100000 }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Ingat: saat mengisi jurnal, selalu biasakan menulis keterangan singkat di baris bawah agar pencatatan tetap rapi. Yuk coba catat setoran modal awal {cafe}!"
+    }
+  ],
+  "exercise": {
+    "prompt": "Catat setoran modal awal {cafe} sebesar Rp 150.000 pada tanggal 1 Januari 2027.",
+    "notePlaceholder": "(Contoh: Setoran modal awal {cafe} dari tabungan pribadi)",
+    "lines": [
+      { "code": "110000", "account": "Kas", "debit": 150000 },
+      { "code": "310000", "account": "Modal Disetor", "credit": 150000 }
+    ]
+  },
+  "hints": [
+    {
+      "text": "Kas warkop bertambah di sisi debit. Sumber dananya dari pemilik, jadi Modal Disetor bertambah di sisi kredit.",
+      "table": {
+        "caption": "Akun yang terlibat",
+        "note": "(Setoran modal awal pemilik)",
+        "lines": [
+          { "code": "110000", "account": "Kas", "debit": "xxx", "credit": null },
+          { "code": "310000", "account": "Modal Disetor", "debit": null, "credit": "xxx" }
+        ]
+      }
+    },
+    {
+      "text": "Nominalnya Rp 150.000 di kedua sisi (Debit dan Kredit). Pastikan tanggal transaksi berada di 2027-01-01."
+    }
+  ],
+  "revealNote": "Kas bertambah di debit Rp 150.000, dan Modal Disetor bertambah di kredit Rp 150.000.",
+  "after": [
+    "Jurnal pertamamu beres! Sekarang kaleng kas {cafe} berisi Rp 150.000 dan modal tercatat Rp 150.000.",
+    "Di materi berikutnya, kita akan mulai belanja kopi sachet, gula, dan gelas cup untuk jualan pertama."
+  ]
+}

@@ -68,7 +68,8 @@ class AccountTypes
     public static function defaultChart(): array
     {
         return [
-            ['code' => '110000', 'name' => 'Kas dan Bank', 'type' => 'asset_cash'],
+            ['code' => '110000', 'name' => 'Kas', 'type' => 'asset_cash'],
+            ['code' => '111000', 'name' => 'Kas di Bank', 'type' => 'asset_cash'],
             ['code' => '120000', 'name' => 'Piutang Usaha', 'type' => 'asset_receivable'],
             ['code' => '130000', 'name' => 'Persediaan', 'type' => 'asset_current'],
             ['code' => '140000', 'name' => 'Aset Lancar Lain', 'type' => 'asset_current'],

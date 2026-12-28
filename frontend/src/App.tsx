@@ -3,6 +3,7 @@ import { Loader2 } from "lucide-react"
 import { Toaster } from "@/components/ui/sonner"
 import { AuthProvider, useAuth } from "@/context/AuthContext"
 import { AppShell } from "@/components/AppShell"
+import { LearnShell } from "@/components/LearnShell"
 import { LoginPage } from "@/pages/Login"
 import { RegisterPage } from "@/pages/Register"
 import { DashboardPage } from "@/pages/Dashboard"
@@ -14,6 +15,10 @@ import { SettingsPage } from "@/pages/Settings"
 import { RoadmapPage } from "@/pages/Roadmap"
 import { LessonPage } from "@/pages/Lesson"
 import { LandingPage } from "@/pages/Landing"
+import { LearnDashboardPage } from "@/pages/learn/LearnDashboard"
+import { LearnAccountsPage } from "@/pages/learn/LearnAccounts"
+import { LearnJournalPage } from "@/pages/learn/LearnJournal"
+import { LearnReportsPage } from "@/pages/learn/LearnReports"
 
 function FullScreenLoader() {
   return (
@@ -61,8 +66,12 @@ export default function App() {
               <Route path="pengaturan" element={<SettingsPage />} />
             </Route>
 
-            <Route path="/learn" element={<AppShell />}>
-              <Route index element={<RoadmapPage />} />
+            <Route path="/learn" element={<LearnShell />}>
+              <Route index element={<LearnDashboardPage />} />
+              <Route path="roadmap" element={<RoadmapPage />} />
+              <Route path="akun" element={<LearnAccountsPage />} />
+              <Route path="jurnal" element={<LearnJournalPage />} />
+              <Route path="laporan" element={<LearnReportsPage />} />
               <Route path=":slug" element={<LessonPage />} />
             </Route>
           </Route>

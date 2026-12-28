@@ -49,6 +49,7 @@ export type JournalEntry = {
   reference: string | null
   description: string | null
   question: string | null
+  lesson_slug?: string | null
   total_debit: number
   total_credit: number
   lines: JournalLine[]

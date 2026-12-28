@@ -1,0 +1,82 @@
+{
+  "slug": "penyesuaian-asuransi",
+  "title": "Penyesuaian asuransi bulan Januari",
+  "summary": "Memindahkan sebagian asuransi dibayar di muka menjadi beban.",
+  "date": "2027-01-31",
+  "description": "Penyesuaian beban asuransi bulan Januari",
+  "story": [
+    {
+      "type": "paragraph",
+      "text": "Tanggal 31 Januari 2027, asuransi kafe sudah berlaku satu bulan. Dari total Rp 3.000.000 untuk enam bulan, beban asuransi bulan Januari adalah Rp 500.000."
+    },
+    {
+      "type": "paragraph",
+      "text": "Sebagian aset Asuransi Dibayar di Muka berubah menjadi Beban Asuransi. Beban Asuransi bertambah di debit, sedangkan Asuransi Dibayar di Muka berkurang di kredit."
+    },
+    {
+      "type": "journalTable",
+      "caption": "Contoh: asuransi Rp 1.200.000 untuk enam bulan, beban sebulan Rp 200.000",
+      "lines": [
+        {
+          "code": "570000",
+          "account": "Beban Asuransi",
+          "debit": 200000,
+          "credit": null
+        },
+        {
+          "code": "141000",
+          "account": "Asuransi Dibayar di Muka",
+          "debit": null,
+          "credit": 200000
+        }
+      ],
+      "note": "(Asuransi Rp 1.200.000 untuk enam bulan, beban sebulan Rp 200.000)"
+    }
+  ],
+  "exercise": {
+    "prompt": "Catat penyesuaian asuransi bulan Januari Rp 500.000 pada 31 Januari 2027.",
+    "lines": [
+      {
+        "code": "570000",
+        "account": "Beban Asuransi",
+        "debit": 500000
+      },
+      {
+        "code": "141000",
+        "account": "Asuransi Dibayar di Muka",
+        "credit": 500000
+      }
+    ]
+  },
+  "hints": [
+    {
+      "text": "Beban Asuransi bertambah di debit. Asuransi Dibayar di Muka berkurang di kredit.",
+      "table": {
+        "caption": "Akun yang terlibat",
+        "lines": [
+          {
+            "code": "570000",
+            "account": "Beban Asuransi",
+            "debit": "xxx",
+            "credit": null
+          },
+          {
+            "code": "141000",
+            "account": "Asuransi Dibayar di Muka",
+            "debit": null,
+            "credit": "xxx"
+          }
+        ],
+        "note": "(Penyesuaian beban asuransi bulan Januari)"
+      }
+    },
+    {
+      "text": "Nominalnya Rp 500.000 di kedua sisi. Tanggal transaksi 31 Januari 2027, jadi tanggal di input harus 2027-01-31."
+    }
+  ],
+  "revealNote": "Beban Asuransi bertambah di debit Rp 500.000, Asuransi Dibayar di Muka berkurang di kredit Rp 500.000.",
+  "after": [
+    "Asuransi Dibayar di Muka sekarang Rp 2.500.000 dan Beban Asuransi Rp 500.000.",
+    "Bulan Januari selesai. Lanjut ke transaksi Februari dan membaca laporan."
+  ]
+}

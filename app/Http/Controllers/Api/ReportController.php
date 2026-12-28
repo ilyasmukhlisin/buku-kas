@@ -49,19 +49,32 @@ class ReportController extends Controller
     public function dashboard(Request $request): JsonResponse
     {
         $userId = $request->user()->id;
-        $today = date('Y-m-d');
-        $monthStart = date('Y-m-01');
-        $monthEnd = date('Y-m-t');
+        $scope = $this->resolveScope($request);
 
-        $raw = fn (array $types, ?string $from = null, ?string $to = null) => $this->sums($userId, $types, $from, $to)
+        $scopedEntries = $request->user()->journalEntries()
+            ->when(
+                $scope === 'learn',
+                fn ($q) => $q->whereNotNull('lesson_slug'),
+                fn ($q) => $q->whereNull('lesson_slug'),
+            );
+
+        $latestDate = $scope === 'learn'
+            ? ((clone $scopedEntries)->max('date') ?: '2027-01-31')
+            : date('Y-m-d');
+
+        $asOf = $scope === 'learn' ? $latestDate : date('Y-m-d');
+        $monthStart = date('Y-m-01', strtotime($asOf));
+        $monthEnd = date('Y-m-t', strtotime($asOf));
+
+        $raw = fn (array $types, ?string $from = null, ?string $to = null) => $this->sums($userId, $types, $from, $to, $scope)
             ->sum(fn ($row) => round((float) $row->debit - (float) $row->credit, 2));
 
-        $income = $this->sums($userId, self::INCOME_TYPES, $monthStart, $monthEnd)
+        $income = $this->sums($userId, self::INCOME_TYPES, $monthStart, $monthEnd, $scope)
             ->sum(fn ($row) => round((float) $row->credit - (float) $row->debit, 2));
-        $expense = $this->sums($userId, self::EXPENSE_TYPES, $monthStart, $monthEnd)
+        $expense = $this->sums($userId, self::EXPENSE_TYPES, $monthStart, $monthEnd, $scope)
             ->sum(fn ($row) => round((float) $row->debit - (float) $row->credit, 2));
 
-        $entries = $request->user()->journalEntries()
+        $entries = (clone $scopedEntries)
             ->with('lines.account')
             ->orderByDesc('date')
             ->orderByDesc('id')
@@ -84,17 +97,17 @@ class ReportController extends Controller
             ]);
 
         return response()->json([
-            'as_of' => $today,
+            'as_of' => $asOf,
             'month_start' => $monthStart,
             'month_end' => $monthEnd,
-            'cash_bank' => round($raw(['asset_cash'], null, $today), 2),
-            'total_assets' => round($raw(self::ASSET_TYPES, null, $today), 2),
-            'receivable' => round($raw(['asset_receivable'], null, $today), 2),
-            'payable' => round(-$raw(['liability_payable'], null, $today), 2),
+            'cash_bank' => round($raw(['asset_cash'], null, $asOf), 2),
+            'total_assets' => round($raw(self::ASSET_TYPES, null, $asOf), 2),
+            'receivable' => round($raw(['asset_receivable'], null, $asOf), 2),
+            'payable' => round(-$raw(['liability_payable'], null, $asOf), 2),
             'income_month' => round($income, 2),
             'expense_month' => round($expense, 2),
             'net_profit_month' => round($income - $expense, 2),
-            'entry_count' => $request->user()->journalEntries()->count(),
+            'entry_count' => (clone $scopedEntries)->count(),
             'account_count' => $request->user()->accounts()->count(),
             'recent_entries' => $entries,
         ]);
@@ -104,8 +117,9 @@ class ReportController extends Controller
     {
         [$from, $to] = $this->validateRange($request);
         $userId = $request->user()->id;
+        $scope = $this->resolveScope($request);
 
-        $rows = $this->sums($userId, null, $from, $to)
+        $rows = $this->sums($userId, null, $from, $to, $scope)
             ->map(function ($row) {
                 $debit = round((float) $row->debit, 2);
                 $credit = round((float) $row->credit, 2);
@@ -143,10 +157,11 @@ class ReportController extends Controller
     public function balanceSheet(Request $request): JsonResponse
     {
         $data = $request->validate(['as_of' => ['nullable', 'date_format:Y-m-d']]);
-        $asOf = $data['as_of'] ?? date('Y-m-d');
+        $scope = $this->resolveScope($request);
+        $asOf = $data['as_of'] ?? ($scope === 'learn' ? '2027-12-31' : date('Y-m-d'));
         $userId = $request->user()->id;
 
-        $rows = $this->sums($userId, self::BALANCE_TYPES, null, $asOf);
+        $rows = $this->sums($userId, self::BALANCE_TYPES, null, $asOf, $scope);
 
         $section = function (array $types) use ($rows): array {
             $groups = [];
@@ -187,9 +202,9 @@ class ReportController extends Controller
         $liabilities = $section(self::LIABILITY_TYPES);
         $equity = $section(self::EQUITY_TYPES);
 
-        $income = $this->sums($userId, self::INCOME_TYPES, null, $asOf)
+        $income = $this->sums($userId, self::INCOME_TYPES, null, $asOf, $scope)
             ->sum(fn ($row) => round((float) $row->credit - (float) $row->debit, 2));
-        $expense = $this->sums($userId, self::EXPENSE_TYPES, null, $asOf)
+        $expense = $this->sums($userId, self::EXPENSE_TYPES, null, $asOf, $scope)
             ->sum(fn ($row) => round((float) $row->debit - (float) $row->credit, 2));
         $earnings = round($income - $expense, 2);
 
@@ -219,8 +234,9 @@ class ReportController extends Controller
     {
         [$from, $to] = $this->validateRange($request);
         $userId = $request->user()->id;
+        $scope = $this->resolveScope($request);
 
-        $rows = $this->sums($userId, [...self::INCOME_TYPES, ...self::EXPENSE_TYPES], $from, $to);
+        $rows = $this->sums($userId, [...self::INCOME_TYPES, ...self::EXPENSE_TYPES], $from, $to, $scope);
 
         $build = function (array $types) use ($rows): array {
             $groups = [];
@@ -283,6 +299,7 @@ class ReportController extends Controller
 
         $from = $data['from'] ?? null;
         $to = $data['to'] ?? null;
+        $scope = $this->resolveScope($request);
         $account = Account::where('user_id', $request->user()->id)->findOrFail($data['account_id']);
 
         $opening = $from
@@ -291,6 +308,11 @@ class ReportController extends Controller
                 ->where('e.user_id', $request->user()->id)
                 ->where('l.account_id', $account->id)
                 ->where('e.date', '<', $from)
+                ->when(
+                    $scope === 'learn',
+                    fn ($q) => $q->whereNotNull('e.lesson_slug'),
+                    fn ($q) => $q->whereNull('e.lesson_slug'),
+                )
                 ->selectRaw('COALESCE(SUM(l.debit), 0) - COALESCE(SUM(l.credit), 0) as net')
                 ->value('net')
             : 0;
@@ -301,6 +323,11 @@ class ReportController extends Controller
             ->join('journal_entries as e', 'e.id', '=', 'l.journal_entry_id')
             ->where('e.user_id', $request->user()->id)
             ->where('l.account_id', $account->id)
+            ->when(
+                $scope === 'learn',
+                fn ($q) => $q->whereNotNull('e.lesson_slug'),
+                fn ($q) => $q->whereNull('e.lesson_slug'),
+            )
             ->when($from, fn ($q) => $q->where('e.date', '>=', $from))
             ->when($to, fn ($q) => $q->where('e.date', '<=', $to))
             ->orderBy('e.date')
@@ -358,12 +385,22 @@ class ReportController extends Controller
         return [$data['from'] ?? null, $data['to'] ?? null];
     }
 
-    private function sums(int $userId, ?array $types, ?string $from, ?string $to)
+    private function resolveScope(Request $request): string
+    {
+        return $request->query('scope') === 'learn' ? 'learn' : 'app';
+    }
+
+    private function sums(int $userId, ?array $types, ?string $from, ?string $to, string $scope = 'app')
     {
         return DB::table('journal_lines as l')
             ->join('journal_entries as e', 'e.id', '=', 'l.journal_entry_id')
             ->join('accounts as a', 'a.id', '=', 'l.account_id')
             ->where('e.user_id', $userId)
+            ->when(
+                $scope === 'learn',
+                fn ($q) => $q->whereNotNull('e.lesson_slug'),
+                fn ($q) => $q->whereNull('e.lesson_slug'),
+            )
             ->when($types !== null, fn ($q) => $q->whereIn('a.type', $types))
             ->when($from, fn ($q) => $q->where('e.date', '>=', $from))
             ->when($to, fn ($q) => $q->where('e.date', '<=', $to))

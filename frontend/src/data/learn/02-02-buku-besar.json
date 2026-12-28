@@ -1,0 +1,82 @@
+{
+  "slug": "buku-besar",
+  "title": "Membayar sebagian utang",
+  "summary": "Melunasi sebagian utang perlengkapan dan melihat saldo di buku besar.",
+  "date": "2027-01-08",
+  "description": "Pembayaran sebagian utang usaha",
+  "story": [
+    {
+      "type": "paragraph",
+      "text": "Tanggal 8 Januari 2027, {cafe} membayar sebagian utang perlengkapan Rp 1.500.000 secara tunai. Sisa utangmu masih Rp 2.500.000."
+    },
+    {
+      "type": "paragraph",
+      "text": "Membayar utang mengurangi liabilitas. Liabilitas berkurang di debit, dan kas yang keluar dicatat di kredit. Di buku besar, semua jurnal untuk satu akun dikumpulkan sehingga saldonya terlihat."
+    },
+    {
+      "type": "journalTable",
+      "caption": "Contoh: membayar utang usaha Rp 500.000",
+      "lines": [
+        {
+          "code": "210000",
+          "account": "Utang Usaha",
+          "debit": 500000,
+          "credit": null
+        },
+        {
+          "code": "110000",
+          "account": "Kas",
+          "debit": null,
+          "credit": 500000
+        }
+      ],
+      "note": "(Membayar utang usaha Rp 500.000)"
+    }
+  ],
+  "exercise": {
+    "prompt": "Catat pembayaran utang usaha Rp 1.500.000 pada 8 Januari 2027.",
+    "lines": [
+      {
+        "code": "210000",
+        "account": "Utang Usaha",
+        "debit": 1500000
+      },
+      {
+        "code": "110000",
+        "account": "Kas",
+        "credit": 1500000
+      }
+    ]
+  },
+  "hints": [
+    {
+      "text": "Utang Usaha berkurang, jadi dicatat di debit. Kas keluar dari usaha, jadi dicatat di kredit.",
+      "table": {
+        "caption": "Akun yang terlibat",
+        "lines": [
+          {
+            "code": "210000",
+            "account": "Utang Usaha",
+            "debit": "xxx",
+            "credit": null
+          },
+          {
+            "code": "110000",
+            "account": "Kas",
+            "debit": null,
+            "credit": "xxx"
+          }
+        ],
+        "note": "(Pembayaran sebagian utang usaha)"
+      }
+    },
+    {
+      "text": "Nominalnya Rp 1.500.000 di kedua sisi. Tanggal transaksi 8 Januari 2027, jadi tanggal di input harus 2027-01-08."
+    }
+  ],
+  "revealNote": "Utang Usaha berkurang di debit Rp 1.500.000, Kas berkurang di kredit Rp 1.500.000.",
+  "after": [
+    "Utang berkurang Rp 1.500.000 dan kas berkurang Rp 1.500.000. Di buku besar Utang Usaha, sisa saldonya Rp 2.500.000.",
+    "Berikutnya: biaya tempat usaha bulan Januari."
+  ]
+}

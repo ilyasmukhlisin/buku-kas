@@ -1,0 +1,82 @@
+{
+  "slug": "neraca-saldo",
+  "title": "Membayar sewa tempat",
+  "summary": "Mencatat beban sewa dan menguji keseimbangan saldo akun.",
+  "date": "2027-01-10",
+  "description": "Pembayaran sewa tempat bulan Januari",
+  "story": [
+    {
+      "type": "paragraph",
+      "text": "Tanggal 10 Januari 2027, {cafe} membayar sewa tempat untuk bulan Januari Rp 3.000.000 secara tunai."
+    },
+    {
+      "type": "paragraph",
+      "text": "Sewa yang sudah dipakai bulan ini adalah beban. Beban bertambah di debit, sedangkan kas berkurang di kredit. Setelah semua jurnal dicatat, total debit dan kredit di neraca saldo harus sama."
+    },
+    {
+      "type": "journalTable",
+      "caption": "Contoh: membayar listrik Rp 300.000",
+      "lines": [
+        {
+          "code": "540000",
+          "account": "Beban Listrik dan Air",
+          "debit": 300000,
+          "credit": null
+        },
+        {
+          "code": "110000",
+          "account": "Kas",
+          "debit": null,
+          "credit": 300000
+        }
+      ],
+      "note": "(Membayar listrik Rp 300.000)"
+    }
+  ],
+  "exercise": {
+    "prompt": "Catat pembayaran sewa tempat Rp 3.000.000 pada 10 Januari 2027.",
+    "lines": [
+      {
+        "code": "530000",
+        "account": "Beban Sewa",
+        "debit": 3000000
+      },
+      {
+        "code": "110000",
+        "account": "Kas",
+        "credit": 3000000
+      }
+    ]
+  },
+  "hints": [
+    {
+      "text": "Beban Sewa bertambah di debit. Kas kafe berkurang di kredit.",
+      "table": {
+        "caption": "Akun yang terlibat",
+        "lines": [
+          {
+            "code": "530000",
+            "account": "Beban Sewa",
+            "debit": "xxx",
+            "credit": null
+          },
+          {
+            "code": "110000",
+            "account": "Kas",
+            "debit": null,
+            "credit": "xxx"
+          }
+        ],
+        "note": "(Pembayaran sewa tempat bulan Januari)"
+      }
+    },
+    {
+      "text": "Nominalnya Rp 3.000.000 di kedua sisi. Tanggal transaksi 10 Januari 2027, jadi tanggal di input harus 2027-01-10."
+    }
+  ],
+  "revealNote": "Beban Sewa bertambah di debit Rp 3.000.000, Kas berkurang di kredit Rp 3.000.000.",
+  "after": [
+    "Sewa tercatat sebagai beban Rp 3.000.000. Kalau semua saldo akun dikumpulkan di neraca saldo, total debit dan kreditnya sama.",
+    "Sekarang kafe mulai ramai. Ada penjualan besar yang perlu dicatat lengkap dengan harga pokoknya."
+  ]
+}

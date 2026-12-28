@@ -1,0 +1,118 @@
+{
+  "slug": "latihan-akhir",
+  "title": "Penjualan akhir bulan",
+  "summary": "Menutup studi kasus dengan penjualan terakhir dan memeriksa seluruh laporan.",
+  "date": "2027-02-28",
+  "description": "Penjualan tunai akhir bulan dan harga pokok penjualan",
+  "story": [
+    {
+      "type": "paragraph",
+      "text": "Tanggal 28 Februari 2027, hari terakhir bulan, {cafe} mencatat penjualan tunai Rp 2.000.000 dengan harga pokok penjualan Rp 800.000."
+    },
+    {
+      "type": "paragraph",
+      "text": "Ini jurnal terakhir dalam studi kasus. Setelah mencatatnya, semua transaksi dari 1 Januari sampai 28 Februari 2027 sudah masuk ke buku besar kafe."
+    },
+    {
+      "type": "journalTable",
+      "caption": "Contoh: penjualan tunai Rp 1.500.000 dengan HPP Rp 600.000",
+      "lines": [
+        {
+          "code": "110000",
+          "account": "Kas",
+          "debit": 1500000,
+          "credit": null
+        },
+        {
+          "code": "411000",
+          "account": "Penjualan Kafe",
+          "debit": null,
+          "credit": 1500000
+        },
+        {
+          "code": "510000",
+          "account": "Harga Pokok Penjualan",
+          "debit": 600000,
+          "credit": null
+        },
+        {
+          "code": "131000",
+          "account": "Perlengkapan",
+          "debit": null,
+          "credit": 600000
+        }
+      ],
+      "note": "(Penjualan tunai Rp 1.500.000 dengan HPP Rp 600.000)"
+    }
+  ],
+  "exercise": {
+    "prompt": "Catat penjualan tunai Rp 2.000.000 dan HPP Rp 800.000 pada 28 Februari 2027. Jurnal ini punya empat baris.",
+    "lines": [
+      {
+        "code": "110000",
+        "account": "Kas",
+        "debit": 2000000
+      },
+      {
+        "code": "411000",
+        "account": "Penjualan Kafe",
+        "credit": 2000000
+      },
+      {
+        "code": "510000",
+        "account": "Harga Pokok Penjualan",
+        "debit": 800000
+      },
+      {
+        "code": "131000",
+        "account": "Perlengkapan",
+        "credit": 800000
+      }
+    ]
+  },
+  "hints": [
+    {
+      "text": "Pola yang sama dengan penjualan tunai sebelumnya: Kas dan Penjualan Kafe, lalu HPP dan Perlengkapan.",
+      "table": {
+        "caption": "Empat akun yang terlibat",
+        "lines": [
+          {
+            "code": "110000",
+            "account": "Kas",
+            "debit": "xxx",
+            "credit": null
+          },
+          {
+            "code": "411000",
+            "account": "Penjualan Kafe",
+            "debit": null,
+            "credit": "xxx"
+          },
+          {
+            "code": "510000",
+            "account": "Harga Pokok Penjualan",
+            "debit": "xxx",
+            "credit": null
+          },
+          {
+            "code": "131000",
+            "account": "Perlengkapan",
+            "debit": null,
+            "credit": "xxx"
+          }
+        ],
+        "note": "(Penjualan tunai akhir bulan dan harga pokok penjualan)"
+      }
+    },
+    {
+      "text": "Kas di debit Rp 2.000.000 dan Penjualan Kafe di kredit Rp 2.000.000. HPP di debit Rp 800.000 dan Perlengkapan di kredit Rp 800.000. Tanggal 28 Februari 2027 berarti 2027-02-28."
+    }
+  ],
+  "revealNote": "Total debit Rp 2.800.000 dan total kredit Rp 2.800.000.",
+  "after": [
+    "Selesai! Seluruh studi kasus kafe sudah kamu catat: 17 jurnal dari 1 Januari sampai 28 Februari 2027.",
+    "Periksa menu Laporan lalu pilih Laba rugi: total pendapatan Rp 15.000.000 dan total beban Rp 10.300.000, sehingga laba bersih Rp 4.700.000.",
+    "Buka Neraca: total aset Rp 56.200.000, liabilitas Rp 2.500.000, dan ekuitas Rp 53.700.000. Neracanya seimbang.",
+    "Kamu bisa membuka menu Jurnal, Buku besar, atau Laporan untuk melihat semua catatan ini."
+  ]
+}
