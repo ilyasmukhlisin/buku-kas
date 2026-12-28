@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react"
 import { Link, Outlet, useLocation, useParams } from "react-router-dom"
-import { ArrowLeft, BookOpen, Check, Coffee, Menu } from "lucide-react"
-import { ALL_LESSONS, ROADMAP, estimateReadingMinutes, interpolateCafe } from "@/data/roadmap"
+import { ArrowLeft, BookOpen, Check, Coffee, Lock, Menu } from "lucide-react"
+import { ALL_LESSONS, ROADMAP, interpolateCafe, isLessonUnlocked } from "@/data/roadmap"
 import { LearnProvider, useLearn } from "@/context/LearnContext"
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
@@ -39,12 +39,9 @@ function ReadingProgressBar() {
   if (!slug) return null
 
   return (
-    <div
-      aria-hidden="true"
-      className="fixed inset-x-0 top-0 z-50 h-1 bg-muted/60"
-    >
+    <div aria-hidden="true" className="fixed inset-x-0 top-0 z-50 h-1 bg-muted/60">
       <div
-        className="h-full bg-primary transition-[width] duration-150 ease-out"
+        className="h-full bg-emerald-600 transition-[width] duration-150 ease-out dark:bg-emerald-500"
         style={{ width: `${progress}%` }}
       />
     </div>
@@ -62,31 +59,25 @@ function CurriculumSidebar({ onNavigate }: { onNavigate?: () => void }) {
 
   return (
     <div className="flex h-full flex-col">
+      {/* Top branding + overall progress */}
       <div className="space-y-3 border-b p-4">
         <div className="flex items-center justify-between gap-2">
           <Link to="/learn" onClick={onNavigate} className="flex items-center gap-2 font-semibold tracking-tight">
-            <img src={logo} alt="" className="size-6 rounded-md object-contain" />
+            <img src={logo} alt="" width={24} height={24} className="size-6 rounded-md object-contain" />
             <span className="text-sm">Mim Akunting</span>
           </Link>
-          <span className="inline-flex items-center gap-1 rounded-full bg-muted px-2 py-0.5 text-[11px] font-medium text-muted-foreground">
-            <BookOpen className="size-3" />
+          <span className="inline-flex items-center gap-1 rounded-full bg-muted px-2.5 py-0.5 text-[11px] font-medium text-foreground/75">
+            <BookOpen className="size-3" aria-hidden="true" />
             Belajar
           </span>
         </div>
 
-        <Button variant="outline" size="sm" className="w-full justify-start" asChild>
-          <Link to="/app" onClick={onNavigate}>
-            <ArrowLeft className="size-3.5" />
-            Kembali ke Aplikasi
-          </Link>
-        </Button>
-
-        <div className="space-y-1.5 pt-1">
+        <div className="space-y-1.5">
           <div className="flex items-center justify-between text-xs">
-            <span className="font-medium text-foreground/80">
+            <span className="font-medium text-foreground/85">
               {done}/{total} selesai
             </span>
-            <span className="tabular-nums text-muted-foreground">{percent}%</span>
+            <span className="tabular-nums text-foreground/70">{percent}%</span>
           </div>
           <div className="h-1.5 overflow-hidden rounded-full bg-muted">
             <div
@@ -95,26 +86,27 @@ function CurriculumSidebar({ onNavigate }: { onNavigate?: () => void }) {
             />
           </div>
           {cafeName ? (
-            <p className="flex items-center gap-1.5 pt-0.5 text-[11px] text-muted-foreground">
-              <Coffee className="size-3 shrink-0" />
+            <p className="flex items-center gap-1.5 pt-0.5 text-xs font-medium text-foreground/80">
+              <Coffee className="size-3.5 shrink-0 text-amber-700 dark:text-amber-400" aria-hidden="true" />
               <span className="truncate">{cafeName}</span>
             </p>
           ) : null}
         </div>
       </div>
 
-      <nav aria-label="Daftar materi belajar" className="flex-1 overflow-y-auto p-3">
+      {/* Curriculum list with minimal scrollbar (no arrows) */}
+      <nav aria-label="Daftar materi belajar" className="scrollbar-minimal flex-1 overflow-y-auto p-3">
         <Link
           to="/learn"
           onClick={onNavigate}
           className={cn(
-            "mb-3 flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium transition-colors",
+            "mb-4 flex min-h-10 items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium transition-colors",
             pathname === "/learn"
               ? "bg-primary/10 text-primary"
-              : "text-muted-foreground hover:bg-muted/70 hover:text-foreground",
+              : "text-foreground/75 hover:bg-muted/70 hover:text-foreground",
           )}
         >
-          <BookOpen className="size-4 shrink-0" />
+          <BookOpen className="size-4 shrink-0" aria-hidden="true" />
           Ringkasan Roadmap
         </Link>
 
@@ -125,10 +117,10 @@ function CurriculumSidebar({ onNavigate }: { onNavigate?: () => void }) {
             return (
               <div key={stage.id} className="space-y-1.5">
                 <div className="flex items-baseline justify-between gap-2 px-2">
-                  <h3 className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
-                    Bab {stage.number} · {stage.title}
+                  <h3 className="text-[11px] font-semibold uppercase tracking-wider text-foreground/65">
+                    Bab {stage.number}: {stage.title}
                   </h3>
-                  <span className="shrink-0 text-[10px] tabular-nums text-muted-foreground">
+                  <span className="shrink-0 text-[11px] font-medium tabular-nums text-foreground/65">
                     {stageDone}/{stage.lessons.length}
                   </span>
                 </div>
@@ -137,7 +129,30 @@ function CurriculumSidebar({ onNavigate }: { onNavigate?: () => void }) {
                   {stage.lessons.map((lesson) => {
                     const isDone = completed.has(lesson.slug)
                     const isActive = slug === lesson.slug
-                    const minutes = estimateReadingMinutes(lesson)
+                    const unlocked = isLessonUnlocked(lesson.slug, completed)
+                    const title = interpolateCafe(lesson.title, cafeName)
+
+                    if (!unlocked) {
+                      return (
+                        <li key={lesson.slug}>
+                          <button
+                            type="button"
+                            disabled
+                            aria-label={`${title} (terkunci)`}
+                            title="Selesaikan materi sebelumnya terlebih dahulu"
+                            className="flex min-h-10 w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-left text-xs text-foreground/45"
+                          >
+                            <span
+                              aria-hidden="true"
+                              className="flex size-5 shrink-0 items-center justify-center rounded-full bg-muted text-foreground/45"
+                            >
+                              <Lock className="size-3" />
+                            </span>
+                            <span className="min-w-0 flex-1 leading-snug font-medium">{title}</span>
+                          </button>
+                        </li>
+                      )
+                    }
 
                     return (
                       <li key={lesson.slug}>
@@ -145,40 +160,28 @@ function CurriculumSidebar({ onNavigate }: { onNavigate?: () => void }) {
                           to={`/learn/${lesson.slug}`}
                           onClick={onNavigate}
                           className={cn(
-                            "flex items-start gap-2.5 rounded-lg px-2.5 py-2 text-xs transition-colors",
+                            "flex min-h-10 items-center gap-2.5 rounded-lg px-2.5 py-2 text-xs transition-all active:scale-[0.99]",
                             isActive
                               ? "bg-primary text-primary-foreground shadow-xs"
                               : isDone
-                                ? "bg-emerald-500/10 text-foreground hover:bg-emerald-500/15"
+                                ? "bg-emerald-500/12 text-foreground hover:bg-emerald-500/18"
                                 : "text-foreground/85 hover:bg-muted/70",
                           )}
                         >
                           <span
                             aria-hidden="true"
                             className={cn(
-                              "mt-0.5 flex size-4 shrink-0 items-center justify-center rounded-full border",
+                              "flex size-5 shrink-0 items-center justify-center rounded-full border transition-colors",
                               isActive
                                 ? "border-primary-foreground/60 bg-primary-foreground/15 text-primary-foreground"
                                 : isDone
-                                  ? "border-emerald-600 bg-emerald-600 text-white dark:border-emerald-500 dark:bg-emerald-500"
-                                  : "border-muted-foreground/30",
+                                  ? "animate-check-pop border-emerald-600 bg-emerald-600 text-white dark:border-emerald-500 dark:bg-emerald-500"
+                                  : "border-muted-foreground/40",
                             )}
                           >
-                            {isDone ? <Check className="size-2.5 stroke-[3]" /> : null}
+                            {isDone ? <Check className="size-3 stroke-[3]" /> : null}
                           </span>
-                          <span className="min-w-0 flex-1">
-                            <span className="block leading-snug font-medium">
-                              {interpolateCafe(lesson.title, cafeName)}
-                            </span>
-                            <span
-                              className={cn(
-                                "mt-0.5 block text-[10px] tabular-nums",
-                                isActive ? "text-primary-foreground/75" : "text-muted-foreground",
-                              )}
-                            >
-                              ~{minutes} mnt baca
-                            </span>
-                          </span>
+                          <span className="min-w-0 flex-1 leading-snug font-medium">{title}</span>
                         </Link>
                       </li>
                     )
@@ -189,6 +192,16 @@ function CurriculumSidebar({ onNavigate }: { onNavigate?: () => void }) {
           })}
         </div>
       </nav>
+
+      {/* Bottom back button */}
+      <div className="border-t p-3">
+        <Button variant="outline" className="min-h-10 w-full justify-start" asChild>
+          <Link to="/app" onClick={onNavigate}>
+            <ArrowLeft className="size-4" aria-hidden="true" />
+            Kembali ke Aplikasi
+          </Link>
+        </Button>
+      </div>
     </div>
   )
 }
@@ -213,14 +226,14 @@ function LearnShellInner() {
       {/* Mobile top bar */}
       <header className="sticky top-0 z-20 flex h-14 items-center justify-between border-b bg-background/95 px-4 backdrop-blur lg:hidden">
         <Link to="/learn" className="flex items-center gap-2 font-semibold tracking-tight">
-          <img src={logo} alt="" className="size-6 rounded-md object-contain" />
+          <img src={logo} alt="" width={24} height={24} className="size-6 rounded-md object-contain" />
           <span className="text-sm">Belajar Akuntansi</span>
         </Link>
 
         <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
           <SheetTrigger asChild>
-            <Button variant="outline" size="sm">
-              <Menu className="size-4" />
+            <Button variant="outline" className="min-h-10">
+              <Menu className="size-4" aria-hidden="true" />
               Materi
             </Button>
           </SheetTrigger>

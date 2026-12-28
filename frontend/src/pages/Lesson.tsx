@@ -8,11 +8,19 @@ import {
   Clock,
   Coffee,
   Loader2,
-  Sparkles,
+  Lock,
 } from "lucide-react"
 import { toast } from "sonner"
-import { ALL_LESSONS, estimateReadingMinutes, findLesson, interpolateCafe, type SetupOption } from "@/data/roadmap"
+import {
+  ALL_LESSONS,
+  estimateReadingMinutes,
+  findLesson,
+  interpolateCafe,
+  isLessonUnlocked,
+  type SetupOption,
+} from "@/data/roadmap"
 import { useLearn } from "@/context/LearnContext"
+import { cn } from "@/lib/utils"
 import { JournalTableView } from "@/components/JournalTableView"
 import { MissionJournalPractice } from "@/components/MissionJournalPractice"
 import { InlineAlert } from "@/components/InlineAlert"
@@ -44,6 +52,7 @@ export function LessonPage() {
     cafeName,
     cafeSaving,
     startCase,
+    celebrate,
   } = useLearn()
 
   const [cafeModalOpen, setCafeModalOpen] = useState(false)
@@ -68,12 +77,13 @@ export function LessonPage() {
 
   if (!item) {
     return (
-      <div className="mx-auto max-w-3xl">
+      <div className="mx-auto max-w-3xl space-y-4">
         <h1 className="text-2xl font-semibold tracking-tight">Pelajaran tidak ditemukan</h1>
-        <Button variant="outline" className="mt-4" asChild>
+        <p className="text-sm text-foreground/75">Materi yang kamu cari belum tersedia.</p>
+        <Button variant="outline" className="min-h-11" asChild>
           <Link to="/learn">
-            <ArrowLeft />
-            Kembali ke roadmap
+            <ArrowLeft className="size-4" aria-hidden="true" />
+            Kembali ke Roadmap
           </Link>
         </Button>
       </div>
@@ -81,12 +91,52 @@ export function LessonPage() {
   }
 
   const { lesson, stage } = item
+  const unlocked = progressLoading || isLessonUnlocked(lesson.slug, completed)
+  const nextUnlocked = ALL_LESSONS.find((entry) => !completed.has(entry.lesson.slug)) ?? ALL_LESSONS[0]
+
+  if (!unlocked) {
+    return (
+      <div className="mx-auto max-w-2xl rounded-2xl border bg-card p-6 shadow-xs sm:p-8">
+        <div className="flex size-11 items-center justify-center rounded-full bg-muted text-foreground/70">
+          <Lock className="size-5" aria-hidden="true" />
+        </div>
+        <h1 className="mt-4 text-xl font-semibold tracking-tight sm:text-2xl">Materi ini masih terkunci</h1>
+        <p className="mt-2 text-sm leading-relaxed text-foreground/75">
+          Selesaikan materi sebelumnya terlebih dahulu agar alur cerita dan pencatatan akun warkopmu tetap runtut.
+        </p>
+        <div className="mt-6 flex flex-wrap gap-3">
+          {nextUnlocked ? (
+            <Button className="min-h-11" asChild>
+              <Link to={`/learn/${nextUnlocked.lesson.slug}`}>
+                Lanjut ke: {interpolateCafe(nextUnlocked.lesson.title, cafeName)}
+              </Link>
+            </Button>
+          ) : null}
+          <Button variant="outline" className="min-h-11" asChild>
+            <Link to="/learn">
+              <ArrowLeft className="size-4" aria-hidden="true" />
+              Kembali ke Roadmap
+            </Link>
+          </Button>
+        </div>
+      </div>
+    )
+  }
+
   const index = ALL_LESSONS.findIndex((entry) => entry.lesson.slug === lesson.slug)
   const previous = index > 0 ? ALL_LESSONS[index - 1] : null
   const next = index < ALL_LESSONS.length - 1 ? ALL_LESSONS[index + 1] : null
   const isCompleted = completed.has(lesson.slug)
   const minutes = estimateReadingMinutes(lesson)
   const fmt = (text: string) => interpolateCafe(text, cafeName)
+
+  function handleSelectOption(option: SetupOption) {
+    const wasAlreadyCorrect = selectedOption?.label === option.label && option.correct
+    setSelectedOption(option)
+    if (option.correct && !wasAlreadyCorrect) {
+      celebrate()
+    }
+  }
 
   async function markCompleteAndGoNext() {
     if (!next) return
@@ -123,6 +173,7 @@ export function LessonPage() {
         await toggleLesson(lesson.slug, true)
       }
       setCafeModalOpen(false)
+      celebrate()
       toast.success(`Warkop "${trimmed}" siap dibuka!`)
       if (next) {
         navigate(`/learn/${next.lesson.slug}`)
@@ -133,52 +184,47 @@ export function LessonPage() {
   }
 
   return (
-    <article className="mx-auto max-w-3xl pb-8">
-      <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
-        <Link
-          to="/learn"
-          className="inline-flex items-center gap-1.5 text-sm text-muted-foreground underline-offset-4 hover:text-foreground hover:underline"
-        >
-          <ArrowLeft className="size-4" />
-          Roadmap belajar
-        </Link>
+    <article className="mx-auto max-w-3xl pb-10">
+      <header className="space-y-3">
+        <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-foreground/70">
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="font-semibold uppercase tracking-wider">
+              Bab {stage.number}: {stage.title}
+            </span>
+            {cafeName ? (
+              <span className="inline-flex items-center gap-1 rounded-full bg-amber-500/12 px-2.5 py-0.5 font-medium text-amber-900 dark:text-amber-300">
+                <Coffee className="size-3" aria-hidden="true" />
+                {cafeName}
+              </span>
+            ) : null}
+          </div>
 
-        <div className="flex items-center gap-3 text-xs tabular-nums text-muted-foreground">
-          <span className="inline-flex items-center gap-1">
-            <Clock className="size-3.5" />~{minutes} mnt baca
-          </span>
-          <span>
-            Materi {index + 1} dari {ALL_LESSONS.length}
-          </span>
+          <div className="flex items-center gap-3 tabular-nums">
+            <span className="inline-flex items-center gap-1">
+              <Clock className="size-3.5" aria-hidden="true" />~{minutes} mnt baca
+            </span>
+            <span>
+              Materi {index + 1} dari {ALL_LESSONS.length}
+            </span>
+          </div>
         </div>
-      </div>
 
-      <div className="flex flex-wrap items-center gap-2">
-        <span className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
-          Bab {stage.number} · {stage.title}
-        </span>
-        {cafeName ? (
-          <span className="inline-flex items-center gap-1 rounded-full bg-muted px-2.5 py-0.5 text-xs font-medium">
-            <Coffee className="size-3" />
-            {cafeName}
-          </span>
-        ) : null}
-      </div>
-
-      <h1 className="mt-2 text-2xl font-semibold tracking-tight sm:text-3xl">{fmt(lesson.title)}</h1>
-      <p className="mt-2 text-muted-foreground">{fmt(lesson.summary)}</p>
+        <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">{fmt(lesson.title)}</h1>
+        <p className="text-base text-foreground/75">{fmt(lesson.summary)}</p>
+      </header>
 
       {!progressError ? (
         <div
-          className={
+          className={cn(
+            "mt-6 flex min-h-12 items-center justify-between gap-3 rounded-xl border px-4 py-3 transition-colors",
             isCompleted
-              ? "mt-5 flex items-center justify-between gap-3 rounded-xl border border-emerald-500/25 bg-emerald-500/10 px-4 py-3 transition-colors"
-              : "mt-5 flex items-center justify-between gap-3 rounded-xl bg-muted/50 px-4 py-3 transition-colors"
-          }
+              ? "border-emerald-500/30 bg-emerald-500/10"
+              : "border-border bg-muted/40",
+          )}
         >
           <label htmlFor="lesson-completed" className="flex items-center gap-2 text-sm font-medium">
             {isCompleted ? (
-              <CheckCircle2 className="size-4 text-emerald-600 dark:text-emerald-400" />
+              <CheckCircle2 className="animate-check-pop size-4 text-emerald-700 dark:text-emerald-400" aria-hidden="true" />
             ) : null}
             {isCompleted ? "Materi selesai" : "Tandai selesai"}
           </label>
@@ -197,14 +243,10 @@ export function LessonPage() {
       ) : null}
 
       <div className="mt-8 space-y-8">
-        <div className="space-y-5">
+        <div className="space-y-5 text-[15.5px] leading-[1.75] text-foreground/90 sm:text-base">
           {lesson.story.map((block, blockIndex) => {
             if (block.type === "paragraph") {
-              return (
-                <p key={blockIndex} className="leading-relaxed text-foreground/90">
-                  {fmt(block.text)}
-                </p>
-              )
+              return <p key={blockIndex}>{fmt(block.text)}</p>
             }
             if (block.type === "journalTable") {
               return (
@@ -223,38 +265,46 @@ export function LessonPage() {
 
         {lesson.setup?.capitalQuestion ? (
           <section className="rounded-2xl border bg-card p-5 shadow-xs sm:p-6">
-            <p className="text-xs font-medium uppercase tracking-wider text-muted-foreground">Pemanasan singkat</p>
-            <h2 className="mt-1.5 text-base font-semibold leading-snug">
+            <p className="text-xs font-semibold uppercase tracking-wider text-foreground/65">Pemanasan singkat</p>
+            <h2 className="mt-1.5 text-base font-semibold leading-snug sm:text-lg">
               {fmt(lesson.setup.capitalQuestion.question)}
             </h2>
-            <div className="mt-4 grid gap-2">
+            <div className="mt-4 grid gap-2.5">
               {lesson.setup.capitalQuestion.options.map((option) => {
                 const isSelected = selectedOption?.label === option.label
                 return (
                   <button
                     key={option.label}
                     type="button"
-                    onClick={() => setSelectedOption(option)}
-                    className={
+                    onClick={() => handleSelectOption(option)}
+                    className={cn(
+                      "min-h-11 rounded-xl border px-4 py-3 text-left text-sm transition-all active:scale-[0.995]",
                       isSelected
                         ? option.correct
-                          ? "rounded-xl border border-emerald-500/60 bg-emerald-500/10 px-4 py-3 text-left text-sm font-medium transition-colors"
-                          : "rounded-xl border border-amber-500/60 bg-amber-500/10 px-4 py-3 text-left text-sm font-medium transition-colors"
-                        : "rounded-xl border bg-background px-4 py-3 text-left text-sm transition-colors hover:bg-muted/60"
-                    }
+                          ? "border-emerald-500/60 bg-emerald-500/12 font-medium text-foreground"
+                          : "border-amber-500/60 bg-amber-500/12 font-medium text-foreground"
+                        : "bg-background hover:bg-muted/60",
+                    )}
                   >
-                    {option.label}
+                    <span className="flex items-center justify-between gap-2">
+                      <span>{option.label}</span>
+                      {isSelected && option.correct ? (
+                        <CheckCircle2 className="animate-check-pop size-4 shrink-0 text-emerald-700 dark:text-emerald-400" aria-hidden="true" />
+                      ) : null}
+                    </span>
                   </button>
                 )
               })}
             </div>
             {selectedOption ? (
               <p
-                className={
+                role="status"
+                className={cn(
+                  "mt-3.5 text-sm font-medium",
                   selectedOption.correct
-                    ? "mt-3 text-sm font-medium text-emerald-700 dark:text-emerald-400"
-                    : "mt-3 text-sm font-medium text-amber-700 dark:text-amber-400"
-                }
+                    ? "text-emerald-800 dark:text-emerald-300"
+                    : "text-amber-800 dark:text-amber-300",
+                )}
               >
                 {selectedOption.feedback}
               </p>
@@ -293,8 +343,8 @@ export function LessonPage() {
 
         {lesson.after && lesson.after.length > 0 && (isCompleted || justRecorded || !lesson.exercise) ? (
           <section className="rounded-2xl border border-emerald-500/30 bg-emerald-500/8 p-5 sm:p-6">
-            <div className="flex items-center gap-2 text-sm font-semibold text-emerald-700 dark:text-emerald-400">
-              {justRecorded ? <Sparkles className="size-4" /> : <CheckCircle2 className="size-4" />}
+            <div className="flex items-center gap-2 text-sm font-semibold text-emerald-800 dark:text-emerald-300">
+              <CheckCircle2 className="size-4" aria-hidden="true" />
               Ringkasan
             </div>
             <div className="mt-2 space-y-2">
@@ -308,51 +358,77 @@ export function LessonPage() {
         ) : null}
       </div>
 
-      <nav className="mt-12 flex items-stretch justify-between gap-4 border-t pt-5">
-        {previous ? (
-          <Link
-            to={`/learn/${previous.lesson.slug}`}
-            className="group -ml-2 flex min-w-0 flex-1 flex-col gap-1 rounded-lg p-2 transition-colors hover:bg-muted/50"
-          >
-            <span className="inline-flex items-center gap-1 text-xs text-muted-foreground">
-              <ChevronLeft className="size-3.5" />
-              Sebelumnya
-            </span>
-            <span className="truncate text-sm font-medium group-hover:underline">
-              {fmt(previous.lesson.title)}
-            </span>
-          </Link>
-        ) : (
-          <span className="flex-1" />
-        )}
+      {/* Bottom navigation + back button placed at the bottom */}
+      <footer className="mt-12 space-y-4 border-t pt-6">
+        <nav aria-label="Navigasi materi" className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+          {previous ? (
+            <Link
+              to={`/learn/${previous.lesson.slug}`}
+              className="group flex min-h-14 flex-col justify-center gap-1 rounded-xl border bg-card px-4 py-3 transition-all hover:bg-muted/50 active:scale-[0.99]"
+            >
+              <span className="inline-flex items-center gap-1 text-xs text-foreground/65">
+                <ChevronLeft className="size-3.5" aria-hidden="true" />
+                Sebelumnya
+              </span>
+              <span className="truncate text-sm font-medium group-hover:underline">
+                {fmt(previous.lesson.title)}
+              </span>
+            </Link>
+          ) : (
+            <div className="hidden sm:block" />
+          )}
 
-        {next ? (
-          <button
-            type="button"
-            disabled={advancing}
-            onClick={markCompleteAndGoNext}
-            className="group -mr-2 flex min-w-0 flex-1 cursor-pointer flex-col items-end gap-1 rounded-lg p-2 text-right transition-colors hover:bg-muted/50 disabled:opacity-60"
-          >
-            <span className="inline-flex items-center gap-1 text-xs text-muted-foreground">
-              {advancing ? <Loader2 className="size-3.5 animate-spin" /> : null}
-              Berikutnya
-              <ChevronRight className="size-3.5" />
-            </span>
-            <span className="w-full truncate text-sm font-medium group-hover:underline">
-              {fmt(next.lesson.title)}
-            </span>
-          </button>
-        ) : (
-          <span className="flex-1" />
-        )}
-      </nav>
+          {next ? (
+            <button
+              type="button"
+              disabled={advancing}
+              onClick={markCompleteAndGoNext}
+              className="group flex min-h-14 flex-col items-end justify-center gap-1 rounded-xl bg-primary px-4 py-3 text-right text-primary-foreground shadow-xs transition-all hover:bg-primary/90 active:scale-[0.99] disabled:opacity-60"
+            >
+              <span className="inline-flex items-center gap-1 text-xs text-primary-foreground/80">
+                {advancing ? <Loader2 className="size-3.5 animate-spin" aria-hidden="true" /> : null}
+                Berikutnya
+                <ChevronRight className="size-3.5" aria-hidden="true" />
+              </span>
+              <span className="w-full truncate text-sm font-medium">{fmt(next.lesson.title)}</span>
+            </button>
+          ) : (
+            <Button
+              type="button"
+              className="min-h-14 rounded-xl"
+              onClick={async () => {
+                if (!isCompleted && !progressError) {
+                  await toggleLesson(lesson.slug, true)
+                }
+                celebrate()
+                toast.success("Selamat! Kamu telah menyelesaikan seluruh materi warkop.")
+                navigate("/learn")
+              }}
+            >
+              Selesaikan semua materi
+            </Button>
+          )}
+        </nav>
+
+        <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
+          <Button variant="ghost" className="min-h-10 text-foreground/75" asChild>
+            <Link to="/learn">
+              <ArrowLeft className="size-4" aria-hidden="true" />
+              Kembali ke Roadmap
+            </Link>
+          </Button>
+          <Button variant="ghost" className="min-h-10 text-foreground/75" asChild>
+            <Link to="/app">Ke Dashboard Aplikasi</Link>
+          </Button>
+        </div>
+      </footer>
 
       {/* Warkop naming modal triggered when advancing from story intro */}
       <Dialog open={cafeModalOpen} onOpenChange={setCafeModalOpen}>
         <DialogContent className="sm:max-w-md">
           <DialogHeader>
             <DialogTitle className="flex items-center gap-2">
-              <Coffee className="size-4" />
+              <Coffee className="size-4" aria-hidden="true" />
               Beri nama warkopmu
             </DialogTitle>
             <DialogDescription>
@@ -374,16 +450,17 @@ export function LessonPage() {
                 }}
                 placeholder={lesson.setup?.nameStep?.placeholder ?? "Contoh: Warkop Pojok Teras"}
                 maxLength={80}
+                className="h-11 text-base md:h-9 md:text-sm"
               />
               {cafeError ? <p className="text-xs text-destructive">{cafeError}</p> : null}
             </div>
 
             <DialogFooter>
-              <Button type="button" variant="outline" onClick={() => setCafeModalOpen(false)}>
+              <Button type="button" variant="outline" className="min-h-10" onClick={() => setCafeModalOpen(false)}>
                 Batal
               </Button>
-              <Button type="submit" disabled={cafeSaving}>
-                {cafeSaving ? <Loader2 className="size-4 animate-spin" /> : null}
+              <Button type="submit" className="min-h-10" disabled={cafeSaving}>
+                {cafeSaving ? <Loader2 className="size-4 animate-spin" aria-hidden="true" /> : null}
                 Simpan &amp; lanjut
               </Button>
             </DialogFooter>

@@ -6,6 +6,7 @@ import type { ExerciseLine, MissionExercise, MissionHint } from "@/data/roadmap"
 import { api } from "@/lib/api"
 import { formatMoney } from "@/lib/format"
 import type { Account } from "@/lib/types"
+import { useLearn } from "@/context/LearnContext"
 import { JournalTableView } from "@/components/JournalTableView"
 import { InlineAlert } from "@/components/InlineAlert"
 import { Button } from "@/components/ui/button"
@@ -68,6 +69,7 @@ export function MissionJournalPractice({
   isCompleted,
   onRecorded,
 }: MissionJournalPracticeProps) {
+  const { celebrate } = useLearn()
   const [accounts, setAccounts] = useState<Account[]>([])
   const [loadingAccounts, setLoadingAccounts] = useState(true)
   const [date, setDate] = useState(expectedDate ?? "")
@@ -261,6 +263,7 @@ export function MissionJournalPractice({
       })
 
       setRecordedInfo({ number: result.entry.number, already: result.already_recorded })
+      celebrate()
       toast.success(
         result.already_recorded
           ? "Jawaban benar! Jurnal misi ini sudah tercatat sebelumnya."
@@ -303,7 +306,7 @@ export function MissionJournalPractice({
                 setFeedback(null)
                 setDate(e.target.value)
               }}
-              className="mt-1"
+              className="mt-1 h-11 text-base md:h-9 md:text-sm"
             />
           </div>
           <Button type="button" variant="ghost" size="sm" onClick={resetForm}>
@@ -334,12 +337,12 @@ export function MissionJournalPractice({
                   value={line.code}
                   disabled={loadingAccounts}
                   onChange={(e) => updateLine(line.id, { code: e.target.value })}
-                  className="flex h-9 w-full rounded-md border border-input bg-background px-3 text-sm outline-none transition-colors focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:opacity-50"
+                  className="flex h-11 w-full rounded-md border border-input bg-background px-3 text-base outline-none transition-colors focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:opacity-50 md:h-9 md:text-sm"
                 >
                   <option value="">Pilih akun...</option>
                   {accountOptions.map((account) => (
                     <option key={account.code} value={account.code}>
-                      {account.code} — {account.name}
+                      {account.code} - {account.name}
                     </option>
                   ))}
                 </select>
@@ -356,7 +359,7 @@ export function MissionJournalPractice({
                     placeholder="0"
                     value={line.debit}
                     onChange={(e) => updateLine(line.id, { debit: e.target.value })}
-                    className="text-right tabular-nums"
+                    className="h-11 text-right text-base tabular-nums md:h-9 md:text-sm"
                   />
                 </div>
                 <div className="space-y-1 sm:space-y-0">
@@ -369,7 +372,7 @@ export function MissionJournalPractice({
                     placeholder="0"
                     value={line.credit}
                     onChange={(e) => updateLine(line.id, { credit: e.target.value })}
-                    className="text-right tabular-nums"
+                    className="h-11 text-right text-base tabular-nums md:h-9 md:text-sm"
                   />
                 </div>
               </div>
@@ -400,7 +403,7 @@ export function MissionJournalPractice({
               onChange={(e) => setNote(e.target.value)}
               placeholder={exercise.notePlaceholder ?? `(Contoh: ${description})`}
               maxLength={255}
-              className="mt-1 italic"
+              className="mt-1 h-11 text-base italic md:h-9 md:text-sm"
             />
           </div>
         </div>

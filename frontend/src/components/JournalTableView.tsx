@@ -20,7 +20,7 @@ function formatCellValue(value?: number | "xxx" | null) {
   if (typeof value === "number" && value > 0) {
     return formatMoney(value)
   }
-  return <span className="text-muted-foreground/60">—</span>
+  return <span className="text-muted-foreground/60">-</span>
 }
 
 export function JournalTableView({ caption, note, lines, showTotals = true }: JournalTableViewProps) {
@@ -47,7 +47,7 @@ export function JournalTableView({ caption, note, lines, showTotals = true }: Jo
               return (
                 <TableRow key={`${line.code ?? line.account}-${index}`}>
                   <TableCell className="hidden font-mono text-xs text-muted-foreground sm:table-cell">
-                    {line.code ?? "—"}
+                    {line.code ?? "-"}
                   </TableCell>
                   <TableCell className={isCreditLine ? "pl-7 font-medium" : "font-medium"}>
                     <span className="block">{line.account}</span>

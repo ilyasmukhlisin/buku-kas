@@ -149,6 +149,18 @@ export function findLesson(slug: string): { stage: Stage; lesson: Lesson } | und
   return ALL_LESSONS.find((entry) => entry.lesson.slug === slug)
 }
 
+export function getMaxUnlockedIndex(completed: Set<string>): number {
+  const firstIncomplete = ALL_LESSONS.findIndex((entry) => !completed.has(entry.lesson.slug))
+  return firstIncomplete === -1 ? ALL_LESSONS.length - 1 : firstIncomplete
+}
+
+export function isLessonUnlocked(slug: string, completed: Set<string>): boolean {
+  const index = ALL_LESSONS.findIndex((entry) => entry.lesson.slug === slug)
+  if (index === -1) return false
+  if (completed.has(slug)) return true
+  return index <= getMaxUnlockedIndex(completed)
+}
+
 export function interpolateCafe(text: string, cafeName?: string | null): string {
   const name = cafeName?.trim() || "Warkopmu"
   return text.replaceAll("{cafe}", name)

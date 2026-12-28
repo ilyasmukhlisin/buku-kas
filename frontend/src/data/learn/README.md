@@ -7,7 +7,7 @@ Semua bab dan materi belajar dimuat otomatis dari file JSON bernomor di folder i
 - **Bab:** `XX-nama-bab.json` (contoh: `01-modal-dan-akun.json`)
 - **Materi / Misi:** `XX-YY-nama-materi.json` (contoh: `01-01-persamaan-dasar.json`)
 
-Cukup tambah atau ubah file JSON lalu reload — tidak perlu mengedit file kode apa pun.
+Cukup tambah atau ubah file JSON lalu reload, tidak perlu mengedit file kode apa pun.
 
 ## Format Bab (`01-nama-bab.json`)
 

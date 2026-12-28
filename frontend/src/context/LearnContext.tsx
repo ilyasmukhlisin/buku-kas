@@ -1,6 +1,7 @@
-import { createContext, useContext, type ReactNode } from "react"
+import { createContext, useCallback, useContext, useState, type ReactNode } from "react"
 import { useCaseStudy } from "@/lib/useCaseStudy"
 import { useLessonProgress } from "@/lib/useLessonProgress"
+import { ConfettiBurst } from "@/components/ConfettiBurst"
 
 interface LearnContextValue {
   completed: Set<string>
@@ -14,6 +15,7 @@ interface LearnContextValue {
   cafeLoading: boolean
   cafeSaving: boolean
   startCase: (name: string) => Promise<{ cafe_name: string | null; started_at: string | null }>
+  celebrate: () => void
 }
 
 const LearnContext = createContext<LearnContextValue | null>(null)
@@ -29,6 +31,11 @@ export function LearnProvider({ children }: { children: ReactNode }) {
     markLocalCompleted,
   } = useLessonProgress()
   const { cafeName, loading: cafeLoading, saving: cafeSaving, startCase } = useCaseStudy()
+  const [confettiTrigger, setConfettiTrigger] = useState(0)
+
+  const celebrate = useCallback(() => {
+    setConfettiTrigger((count) => count + 1)
+  }, [])
 
   return (
     <LearnContext.Provider
@@ -44,8 +51,10 @@ export function LearnProvider({ children }: { children: ReactNode }) {
         cafeLoading,
         cafeSaving,
         startCase,
+        celebrate,
       }}
     >
+      <ConfettiBurst trigger={confettiTrigger} />
       {children}
     </LearnContext.Provider>
   )
