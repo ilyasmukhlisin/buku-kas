@@ -1,15 +1,14 @@
 import { Link } from "react-router-dom"
-import { ArrowUpRight, BookOpen, Star } from "lucide-react"
-import { AUTHOR_NAME, REPO_URL, SOCIAL_LINKS } from "@/lib/site"
+import { ArrowUpRight, Star } from "lucide-react"
+import logo from "@/assets/logo.png"
+import { AUTHOR_NAME, REPO_URL, SITE_NAME, SOCIAL_LINKS } from "@/lib/site"
 import { Button } from "@/components/ui/button"
 
 function FooterBrand() {
   return (
-    <Link to="/" className="inline-flex items-center gap-2 font-semibold tracking-tight">
-      <span className="flex size-8 items-center justify-center rounded-lg bg-primary text-primary-foreground">
-        <BookOpen className="size-4" />
-      </span>
-      Buku Kas
+    <Link to="/" className="inline-flex items-center gap-2 font-semibold tracking-tight whitespace-nowrap">
+      <img src={logo} alt="" className="size-8 shrink-0" />
+      {SITE_NAME}
     </Link>
   )
 }
@@ -51,7 +50,7 @@ export function SiteFooter({ compact = false }: { compact?: boolean }) {
           <div className="max-w-xs">
             <FooterBrand />
             <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-              Aplikasi buku kas dan belajar akuntansi untuk pemula.
+              Aplikasi pembukuan dan latihan akuntansi untuk pemula.
             </p>
           </div>
 
@@ -91,7 +90,7 @@ export function SiteFooter({ compact = false }: { compact?: boolean }) {
 
         <div className="mt-10 flex flex-col gap-1 border-t pt-6 text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
           <p>
-            © {new Date().getFullYear()} Buku Kas. Dibuat oleh {AUTHOR_NAME}.
+            © {new Date().getFullYear()} {SITE_NAME}. Dibuat oleh {AUTHOR_NAME}.
           </p>
           <p>Dibangun dengan Laravel dan React.</p>
         </div>

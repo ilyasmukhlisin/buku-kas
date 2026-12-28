@@ -1,4 +1,4 @@
-const TOKEN_KEY = "buku-kas-token"
+const TOKEN_KEY = "mim-akunting-token"
 
 export class ApiError extends Error {
   status: number

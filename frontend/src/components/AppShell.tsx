@@ -1,7 +1,9 @@
 import { useState } from "react"
 import { Link, NavLink, Outlet } from "react-router-dom"
 import { BookOpen, ChartColumn, GraduationCap, LayoutDashboard, LogOut, Menu, NotebookPen, Settings } from "lucide-react"
+import logo from "@/assets/logo.png"
 import { useAuth } from "@/context/AuthContext"
+import { SITE_NAME } from "@/lib/site"
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
 import { Sheet, SheetContent, SheetTitle } from "@/components/ui/sheet"
@@ -28,11 +30,9 @@ function navClass({ isActive }: { isActive: boolean }) {
 
 function Brand() {
   return (
-    <Link to="/ringkasan" className="flex items-center gap-2 font-semibold tracking-tight">
-      <span className="flex size-8 items-center justify-center rounded-lg bg-primary text-primary-foreground">
-        <BookOpen className="size-4" />
-      </span>
-      Buku Kas
+    <Link to="/ringkasan" className="flex items-center gap-2 font-semibold tracking-tight whitespace-nowrap">
+      <img src={logo} alt="" className="size-8 shrink-0" />
+      {SITE_NAME}
     </Link>
   )
 }
