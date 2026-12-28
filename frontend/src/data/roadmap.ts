@@ -64,7 +64,7 @@ export const ROADMAP: Stage[] = [
           {
             heading: "Kelompok akun",
             body: [
-              "Akun adalah wadah untuk mengelompokkan transaksi. Buku Kas memakai tipe akun yang sama dengan Odoo, dikelompokkan menjadi aset, liabilitas, ekuitas, pendapatan, dan beban.",
+              "Akun adalah wadah untuk mengelompokkan transaksi. Mim Akunting memakai tipe akun yang sama dengan Odoo, dikelompokkan menjadi aset, liabilitas, ekuitas, pendapatan, dan beban.",
               "Kamu langsung mendapat 18 akun standar saat mendaftar. Kamu bisa menambah, mengubah, atau menghapus akun di menu Akun.",
             ],
           },
@@ -120,7 +120,7 @@ export const ROADMAP: Stage[] = [
             heading: "Catatan pertama",
             body: [
               "Jurnal umum adalah catatan pertama setiap transaksi. Satu jurnal berisi tanggal, keterangan singkat, dan baris akun. Baris yang didebit ditulis lebih dulu, lalu baris yang dikredit.",
-              "Jurnal disebut seimbang jika total debit sama dengan total kredit. Di Buku Kas, total dan selisih tampil langsung saat kamu mengisi baris.",
+              "Jurnal disebut seimbang jika total debit sama dengan total kredit. Di Mim Akunting, total dan selisih tampil langsung saat kamu mengisi baris.",
             ],
           },
         ],
@@ -338,7 +338,7 @@ export const ROADMAP: Stage[] = [
             heading: "Posisi keuangan",
             body: [
               "Neraca menunjukkan posisi keuangan pada satu tanggal. Aset selalu sama dengan liabilitas ditambah ekuitas.",
-              "Laba bersih yang belum ditutup masuk ke ekuitas sebagai laba tahun berjalan. Buku Kas menambahkannya otomatis, jadi kamu tidak perlu membuat jurnal penutup agar neraca tetap seimbang.",
+              "Laba bersih yang belum ditutup masuk ke ekuitas sebagai laba tahun berjalan. Mim Akunting menambahkannya otomatis, jadi kamu tidak perlu membuat jurnal penutup agar neraca tetap seimbang.",
             ],
           },
         ],
@@ -354,7 +354,7 @@ export const ROADMAP: Stage[] = [
           {
             heading: "Studi kasus usaha jasa",
             body: [
-              "Bayangkan kamu membuka usaha jasa konsultan. Catat transaksi bulan Desember 2026 berikut di Buku Kas:",
+              "Bayangkan kamu membuka usaha jasa konsultan. Catat transaksi bulan Desember 2026 berikut di Mim Akunting:",
               "1. 1 Des: setor modal Rp 20.000.000 ke kas usaha.",
               "2. 3 Des: beli peralatan kantor tunai Rp 5.000.000.",
               "3. 5 Des: selesaikan jasa dan terima tunai Rp 4.000.000.",

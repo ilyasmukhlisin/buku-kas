@@ -10,7 +10,7 @@ const STEPS = [
   {
     icon: BookOpen,
     title: "Kenali akun",
-    text: "Buku Kas sudah menyiapkan 18 akun standar untukmu. Tambah atau ubah akun kapan saja lewat menu Akun.",
+    text: "Mim Akunting sudah menyiapkan 18 akun standar untukmu. Tambah atau ubah akun kapan saja lewat menu Akun.",
   },
   {
     icon: NotebookPen,

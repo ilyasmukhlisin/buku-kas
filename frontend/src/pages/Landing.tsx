@@ -8,9 +8,11 @@ import {
   Lightbulb,
   NotebookPen,
 } from "lucide-react"
+import logo from "@/assets/logo.png"
 import { useAuth } from "@/context/AuthContext"
 import { ALL_LESSONS, ROADMAP } from "@/data/roadmap"
 import { formatDate, formatMoney } from "@/lib/format"
+import { SITE_NAME } from "@/lib/site"
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
 import { Table, TableBody, TableCell, TableFooter, TableHead, TableHeader, TableRow } from "@/components/ui/table"
@@ -72,11 +74,9 @@ const PREVIEW_LINES = [
 
 function Brand() {
   return (
-    <Link to="/" className="flex items-center gap-2 font-semibold tracking-tight">
-      <span className="flex size-8 items-center justify-center rounded-lg bg-primary text-primary-foreground">
-        <BookOpen className="size-4" />
-      </span>
-      Buku Kas
+    <Link to="/" className="flex items-center gap-2 font-semibold tracking-tight whitespace-nowrap">
+      <img src={logo} alt="" className="size-8 shrink-0" />
+      {SITE_NAME}
     </Link>
   )
 }
