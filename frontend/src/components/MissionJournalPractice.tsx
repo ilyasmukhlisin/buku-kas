@@ -178,6 +178,8 @@ export function MissionJournalPractice({
 
   function fillAnswer() {
     setDate(expectedDate ?? date)
+    const rawNote = exercise.notePlaceholder ?? description
+    setNote(rawNote.replace(/^\((?:Contoh:\s*)?|\)$/gi, "").trim())
     setLines(
       exercise.lines.map((line, index) => ({
         id: index + 1,
@@ -456,29 +458,31 @@ export function MissionJournalPractice({
 
         {feedback ? <InlineAlert message={feedback} /> : null}
 
-        <div className="flex flex-wrap items-center gap-2 pt-1">
-          <Button type="submit" disabled={submitting}>
-            {submitting ? <Loader2 className="size-4 animate-spin" /> : null}
+        <div className="flex flex-wrap items-center justify-between gap-2 pt-2">
+          <div className="flex flex-wrap items-center gap-2">
+            {hints.length > 0 ? (
+              <Button type="button" variant="outline" className="min-h-10" onClick={() => setHintOpen(true)}>
+                <Lightbulb className="size-4" aria-hidden="true" />
+                Petunjuk
+              </Button>
+            ) : null}
+
+            <Button type="button" variant="ghost" className="min-h-10" onClick={() => setAnswerOpen(true)}>
+              <Eye className="size-4" aria-hidden="true" />
+              Lihat jawaban
+            </Button>
+
+            {recordedInfo ? (
+              <Button variant="link" size="sm" asChild>
+                <Link to="/learn/jurnal">Lihat di Jurnal Warkop</Link>
+              </Button>
+            ) : null}
+          </div>
+
+          <Button type="submit" className="min-h-10 w-full sm:w-auto" disabled={submitting}>
+            {submitting ? <Loader2 className="size-4 animate-spin" aria-hidden="true" /> : null}
             Cek &amp; catat jurnal
           </Button>
-
-          {hints.length > 0 ? (
-            <Button type="button" variant="outline" onClick={() => setHintOpen(true)}>
-              <Lightbulb className="size-4" />
-              Petunjuk
-            </Button>
-          ) : null}
-
-          <Button type="button" variant="ghost" onClick={() => setAnswerOpen(true)}>
-            <Eye className="size-4" />
-            Lihat jawaban
-          </Button>
-
-          {recordedInfo ? (
-            <Button variant="link" size="sm" asChild className="ml-auto">
-              <Link to="/learn/jurnal">Lihat di Jurnal Warkop</Link>
-            </Button>
-          ) : null}
         </div>
       </form>
 

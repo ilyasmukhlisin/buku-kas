@@ -17,16 +17,35 @@
       "type": "journalTable",
       "caption": "Contoh: katering Rp 1.500.000 dibayar bulan depan",
       "lines": [
-        { "code": "120000", "account": "Piutang Usaha", "debit": 1500000, "credit": null },
-        { "code": "411000", "account": "Penjualan Kafe", "debit": null, "credit": 1500000 }
-      ]
+        {
+          "code": "120000",
+          "account": "Piutang Usaha",
+          "debit": 1500000,
+          "credit": null
+        },
+        {
+          "code": "411000",
+          "account": "Penjualan Kafe",
+          "debit": null,
+          "credit": 1500000
+        }
+      ],
+      "note": "(Katering Rp 1.500.000 dibayar bulan depan)"
     }
   ],
   "exercise": {
     "prompt": "Catat penjualan kredit Rp 3.000.000 pada 20 Januari 2027.",
     "lines": [
-      { "code": "120000", "account": "Piutang Usaha", "debit": 3000000 },
-      { "code": "411000", "account": "Penjualan Kafe", "credit": 3000000 }
+      {
+        "code": "120000",
+        "account": "Piutang Usaha",
+        "debit": 3000000
+      },
+      {
+        "code": "411000",
+        "account": "Penjualan Kafe",
+        "credit": 3000000
+      }
     ]
   },
   "hints": [
@@ -35,9 +54,20 @@
       "table": {
         "caption": "Akun yang terlibat",
         "lines": [
-          { "code": "120000", "account": "Piutang Usaha", "debit": "xxx", "credit": null },
-          { "code": "411000", "account": "Penjualan Kafe", "debit": null, "credit": "xxx" }
-        ]
+          {
+            "code": "120000",
+            "account": "Piutang Usaha",
+            "debit": "xxx",
+            "credit": null
+          },
+          {
+            "code": "411000",
+            "account": "Penjualan Kafe",
+            "debit": null,
+            "credit": "xxx"
+          }
+        ],
+        "note": "(Penjualan katering secara kredit)"
       }
     },
     {

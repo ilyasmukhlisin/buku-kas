@@ -17,16 +17,35 @@
       "type": "journalTable",
       "caption": "Contoh: membeli perlengkapan Rp 1.000.000 secara kredit",
       "lines": [
-        { "code": "131000", "account": "Perlengkapan Kafe", "debit": 1000000, "credit": null },
-        { "code": "210000", "account": "Utang Usaha", "debit": null, "credit": 1000000 }
-      ]
+        {
+          "code": "131000",
+          "account": "Perlengkapan Kafe",
+          "debit": 1000000,
+          "credit": null
+        },
+        {
+          "code": "210000",
+          "account": "Utang Usaha",
+          "debit": null,
+          "credit": 1000000
+        }
+      ],
+      "note": "(Membeli perlengkapan Rp 1.000.000 secara kredit)"
     }
   ],
   "exercise": {
     "prompt": "Catat pembelian perlengkapan kafe Rp 4.000.000 secara kredit pada 3 Januari 2027.",
     "lines": [
-      { "code": "131000", "account": "Perlengkapan Kafe", "debit": 4000000 },
-      { "code": "210000", "account": "Utang Usaha", "credit": 4000000 }
+      {
+        "code": "131000",
+        "account": "Perlengkapan Kafe",
+        "debit": 4000000
+      },
+      {
+        "code": "210000",
+        "account": "Utang Usaha",
+        "credit": 4000000
+      }
     ]
   },
   "hints": [
@@ -35,9 +54,20 @@
       "table": {
         "caption": "Akun yang terlibat",
         "lines": [
-          { "code": "131000", "account": "Perlengkapan Kafe", "debit": "xxx", "credit": null },
-          { "code": "210000", "account": "Utang Usaha", "debit": null, "credit": "xxx" }
-        ]
+          {
+            "code": "131000",
+            "account": "Perlengkapan Kafe",
+            "debit": "xxx",
+            "credit": null
+          },
+          {
+            "code": "210000",
+            "account": "Utang Usaha",
+            "debit": null,
+            "credit": "xxx"
+          }
+        ],
+        "note": "(Pembelian perlengkapan kafe secara kredit)"
       }
     },
     {

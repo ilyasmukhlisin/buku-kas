@@ -17,16 +17,35 @@
       "type": "journalTable",
       "caption": "Contoh: penyusutan peralatan Rp 100.000",
       "lines": [
-        { "code": "550000", "account": "Beban Penyusutan", "debit": 100000, "credit": null },
-        { "code": "152000", "account": "Akumulasi Penyusutan Peralatan", "debit": null, "credit": 100000 }
-      ]
+        {
+          "code": "550000",
+          "account": "Beban Penyusutan",
+          "debit": 100000,
+          "credit": null
+        },
+        {
+          "code": "152000",
+          "account": "Akumulasi Penyusutan Peralatan",
+          "debit": null,
+          "credit": 100000
+        }
+      ],
+      "note": "(Penyusutan peralatan Rp 100.000)"
     }
   ],
   "exercise": {
     "prompt": "Catat penyusutan peralatan kafe Rp 250.000 pada 30 Januari 2027.",
     "lines": [
-      { "code": "550000", "account": "Beban Penyusutan", "debit": 250000 },
-      { "code": "152000", "account": "Akumulasi Penyusutan Peralatan", "credit": 250000 }
+      {
+        "code": "550000",
+        "account": "Beban Penyusutan",
+        "debit": 250000
+      },
+      {
+        "code": "152000",
+        "account": "Akumulasi Penyusutan Peralatan",
+        "credit": 250000
+      }
     ]
   },
   "hints": [
@@ -35,9 +54,20 @@
       "table": {
         "caption": "Akun yang terlibat",
         "lines": [
-          { "code": "550000", "account": "Beban Penyusutan", "debit": "xxx", "credit": null },
-          { "code": "152000", "account": "Akumulasi Penyusutan Peralatan", "debit": null, "credit": "xxx" }
-        ]
+          {
+            "code": "550000",
+            "account": "Beban Penyusutan",
+            "debit": "xxx",
+            "credit": null
+          },
+          {
+            "code": "152000",
+            "account": "Akumulasi Penyusutan Peralatan",
+            "debit": null,
+            "credit": "xxx"
+          }
+        ],
+        "note": "(Penyusutan peralatan kafe bulan Januari)"
       }
     },
     {

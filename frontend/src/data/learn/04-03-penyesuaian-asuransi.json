@@ -17,16 +17,35 @@
       "type": "journalTable",
       "caption": "Contoh: asuransi Rp 1.200.000 untuk enam bulan, beban sebulan Rp 200.000",
       "lines": [
-        { "code": "570000", "account": "Beban Asuransi", "debit": 200000, "credit": null },
-        { "code": "141000", "account": "Asuransi Dibayar di Muka", "debit": null, "credit": 200000 }
-      ]
+        {
+          "code": "570000",
+          "account": "Beban Asuransi",
+          "debit": 200000,
+          "credit": null
+        },
+        {
+          "code": "141000",
+          "account": "Asuransi Dibayar di Muka",
+          "debit": null,
+          "credit": 200000
+        }
+      ],
+      "note": "(Asuransi Rp 1.200.000 untuk enam bulan, beban sebulan Rp 200.000)"
     }
   ],
   "exercise": {
     "prompt": "Catat penyesuaian asuransi bulan Januari Rp 500.000 pada 31 Januari 2027.",
     "lines": [
-      { "code": "570000", "account": "Beban Asuransi", "debit": 500000 },
-      { "code": "141000", "account": "Asuransi Dibayar di Muka", "credit": 500000 }
+      {
+        "code": "570000",
+        "account": "Beban Asuransi",
+        "debit": 500000
+      },
+      {
+        "code": "141000",
+        "account": "Asuransi Dibayar di Muka",
+        "credit": 500000
+      }
     ]
   },
   "hints": [
@@ -35,9 +54,20 @@
       "table": {
         "caption": "Akun yang terlibat",
         "lines": [
-          { "code": "570000", "account": "Beban Asuransi", "debit": "xxx", "credit": null },
-          { "code": "141000", "account": "Asuransi Dibayar di Muka", "debit": null, "credit": "xxx" }
-        ]
+          {
+            "code": "570000",
+            "account": "Beban Asuransi",
+            "debit": "xxx",
+            "credit": null
+          },
+          {
+            "code": "141000",
+            "account": "Asuransi Dibayar di Muka",
+            "debit": null,
+            "credit": "xxx"
+          }
+        ],
+        "note": "(Penyesuaian beban asuransi bulan Januari)"
       }
     },
     {
