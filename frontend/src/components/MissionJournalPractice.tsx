@@ -496,9 +496,9 @@ export function MissionJournalPractice({
             </DialogDescription>
           </DialogHeader>
 
-          <div className="space-y-3 py-1">
+          <div className="divide-y py-1">
             {hints.slice(0, hintStep).map((hint, index) => (
-              <div key={index} className="space-y-3 rounded-xl bg-amber-500/5 p-4 ring-1 ring-amber-500/20">
+              <div key={index} className="space-y-3 py-4 first:pt-1 last:pb-1">
                 <p className="text-sm leading-relaxed">
                   <strong className="font-semibold">Petunjuk {index + 1}:</strong> {hint.text}
                 </p>
