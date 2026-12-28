@@ -380,7 +380,7 @@ function LedgerTab() {
                     <TableCell className="whitespace-nowrap text-muted-foreground">{row.date}</TableCell>
                     <TableCell>
                       <Link
-                        to={`/jurnal/${row.entry_id}/ubah`}
+                        to={`/app/jurnal/${row.entry_id}/ubah`}
                         className="font-medium underline-offset-4 hover:underline"
                       >
                         {row.number}

@@ -165,7 +165,7 @@ function JournalForm({ id }: { id?: string }) {
         await api.post<{ entry: JournalEntry }>("/api/journal-entries", payload)
         toast.success("Jurnal disimpan")
       }
-      navigate("/jurnal")
+      navigate("/app/jurnal")
     } catch (err) {
       if (err instanceof ApiError) {
         setFormError(err.message)
@@ -205,7 +205,7 @@ function JournalForm({ id }: { id?: string }) {
         <InlineAlert message="Jurnal tidak ditemukan." />
         <div className="mt-3 flex gap-2">
           <Button variant="outline" size="sm" asChild>
-            <Link to="/jurnal">Kembali</Link>
+            <Link to="/app/jurnal">Kembali</Link>
           </Button>
           <Button variant="ghost" size="sm" onClick={reloadEntry}>
             Coba lagi
@@ -386,7 +386,7 @@ function JournalForm({ id }: { id?: string }) {
 
         <div className="flex flex-col-reverse gap-2 border-t pt-4 sm:flex-row sm:justify-end">
           <Button type="button" variant="outline" asChild>
-            <Link to="/jurnal">Kembali</Link>
+            <Link to="/app/jurnal">Kembali</Link>
           </Button>
           <Button type="submit" disabled={saving}>
             {saving ? "Menyimpan…" : editing ? "Simpan perubahan" : "Simpan jurnal"}

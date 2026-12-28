@@ -34,7 +34,7 @@ function RequireAuth() {
 function GuestOnly() {
   const { user, ready } = useAuth()
   if (!ready) return <FullScreenLoader />
-  if (user) return <Navigate to="/ringkasan" replace />
+  if (user) return <Navigate to="/app" replace />
   return <Outlet />
 }
 
@@ -51,16 +51,19 @@ export default function App() {
           </Route>
 
           <Route element={<RequireAuth />}>
-            <Route element={<AppShell />}>
-              <Route path="ringkasan" element={<DashboardPage />} />
+            <Route path="/app" element={<AppShell />}>
+              <Route index element={<DashboardPage />} />
               <Route path="akun" element={<AccountsPage />} />
               <Route path="jurnal" element={<JournalListPage />} />
               <Route path="jurnal/baru" element={<JournalFormRoute />} />
               <Route path="jurnal/:id/ubah" element={<JournalFormRoute />} />
-              <Route path="belajar" element={<RoadmapPage />} />
-              <Route path="belajar/:slug" element={<LessonPage />} />
               <Route path="laporan" element={<ReportsPage />} />
               <Route path="pengaturan" element={<SettingsPage />} />
+            </Route>
+
+            <Route path="/learn" element={<AppShell />}>
+              <Route index element={<RoadmapPage />} />
+              <Route path=":slug" element={<LessonPage />} />
             </Route>
           </Route>
 

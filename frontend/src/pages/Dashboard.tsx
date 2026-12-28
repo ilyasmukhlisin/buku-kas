@@ -53,7 +53,7 @@ export function DashboardPage() {
         description={`Per ${formatDate(data.as_of)}`}
         action={
           <Button asChild>
-            <Link to="/jurnal/baru">
+            <Link to="/app/jurnal/baru">
               <Plus />
               Jurnal baru
             </Link>
@@ -105,7 +105,7 @@ export function DashboardPage() {
       <section className="mt-8">
         <div className="mb-3 flex items-center justify-between">
           <h2 className="text-base font-semibold">Jurnal terbaru</h2>
-          <Link to="/jurnal" className="text-sm text-muted-foreground underline-offset-4 hover:text-foreground hover:underline">
+          <Link to="/app/jurnal" className="text-sm text-muted-foreground underline-offset-4 hover:text-foreground hover:underline">
             Lihat semua
           </Link>
         </div>
@@ -117,7 +117,7 @@ export function DashboardPage() {
             text="Transaksi yang kamu catat akan muncul di sini."
             action={
               <Button asChild size="sm">
-                <Link to="/jurnal/baru">Jurnal baru</Link>
+                <Link to="/app/jurnal/baru">Jurnal baru</Link>
               </Button>
             }
           />
@@ -126,7 +126,7 @@ export function DashboardPage() {
             {data.recent_entries.map((entry) => (
               <li key={entry.id}>
                 <Link
-                  to={`/jurnal/${entry.id}/ubah`}
+                  to={`/app/jurnal/${entry.id}/ubah`}
                   className="flex items-center gap-4 px-4 py-3 transition-colors hover:bg-muted/50"
                 >
                   <span className="w-20 shrink-0 text-sm whitespace-nowrap text-muted-foreground sm:w-24">

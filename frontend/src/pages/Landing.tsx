@@ -165,7 +165,7 @@ export function LandingPage() {
           <div className="flex items-center gap-1 sm:gap-2">
             {user ? (
               <Button asChild size="sm" className="h-10 px-3.5 sm:h-9">
-                <Link to="/ringkasan">Buka aplikasi</Link>
+                <Link to="/app">Dashboard</Link>
               </Button>
             ) : (
               <>
@@ -195,13 +195,13 @@ export function LandingPage() {
               </p>
               <div className="mt-8 flex flex-col gap-3 sm:flex-row">
                 <Button asChild className="h-11 px-5 text-sm">
-                  <Link to={user ? "/ringkasan" : "/register"}>
-                    {user ? "Buka aplikasi" : "Buat akun"}
+                  <Link to={user ? "/app" : "/register"}>
+                    {user ? "Buka dashboard" : "Buat akun"}
                     <ArrowRight />
                   </Link>
                 </Button>
                 <Button asChild variant="outline" className="h-11 px-5 text-sm">
-                  <a href="#roadmap">Lihat roadmap</a>
+                  {user ? <Link to="/learn">Mulai belajar</Link> : <a href="#roadmap">Lihat roadmap</a>}
                 </Button>
               </div>
               <p className="mt-4 text-sm text-muted-foreground">
@@ -273,8 +273,8 @@ export function LandingPage() {
                 jurnal, penyesuaian, dan laporan keuangan.
               </p>
               <Button asChild className="mt-6 h-11 px-5 text-sm">
-                <Link to={user ? "/belajar" : "/register"}>
-                  {user ? "Buka roadmap" : "Mulai belajar"}
+                <Link to={user ? "/learn" : "/register"}>
+                  Mulai belajar
                   <ArrowRight />
                 </Link>
               </Button>
@@ -313,8 +313,8 @@ export function LandingPage() {
                 </p>
               </div>
               <Button asChild variant="secondary" className="h-11 shrink-0 px-5 text-sm">
-                <Link to={user ? "/ringkasan" : "/register"}>
-                  {user ? "Buka aplikasi" : "Buat akun"}
+                <Link to={user ? "/app" : "/register"}>
+                  {user ? "Buka dashboard" : "Buat akun"}
                   <ArrowRight />
                 </Link>
               </Button>

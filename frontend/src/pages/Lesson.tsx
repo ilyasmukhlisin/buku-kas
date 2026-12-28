@@ -61,7 +61,7 @@ export function LessonPage() {
       <div className="mx-auto max-w-3xl">
         <h1 className="text-2xl font-semibold tracking-tight">Pelajaran tidak ditemukan</h1>
         <Button variant="outline" className="mt-4" asChild>
-          <Link to="/belajar">
+          <Link to="/learn">
             <ArrowLeft />
             Kembali ke roadmap
           </Link>
@@ -78,7 +78,7 @@ export function LessonPage() {
   return (
     <article className="mx-auto max-w-3xl">
       <Link
-        to="/belajar"
+        to="/learn"
         className="mb-5 inline-flex items-center gap-1.5 text-sm text-muted-foreground underline-offset-4 hover:text-foreground hover:underline"
       >
         <ArrowLeft className="size-4" />
@@ -127,7 +127,7 @@ export function LessonPage() {
             <h2 className="text-base font-semibold">Latihan</h2>
             <p className="mt-2 leading-relaxed">{lesson.practice.prompt}</p>
             <Button asChild className="mt-4">
-              <Link to="/jurnal/baru">
+              <Link to="/app/jurnal/baru">
                 <NotebookPen />
                 Catat di jurnal
               </Link>
