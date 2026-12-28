@@ -1,60 +1,45 @@
+import { useEffect, useState } from "react"
 import { Link, useParams } from "react-router-dom"
-import { ArrowLeft, ChevronLeft, ChevronRight, NotebookPen } from "lucide-react"
-import { ALL_LESSONS, findLesson, type LessonExample } from "@/data/roadmap"
-import { formatMoney } from "@/lib/format"
+import { ArrowLeft, CheckCircle2, ChevronLeft, ChevronRight, Coffee, Loader2, Sparkles } from "lucide-react"
+import { toast } from "sonner"
+import { ALL_LESSONS, findLesson, interpolateCafe, type SetupOption } from "@/data/roadmap"
+import { useCaseStudy } from "@/lib/useCaseStudy"
 import { useLessonProgress } from "@/lib/useLessonProgress"
+import { JournalTableView } from "@/components/JournalTableView"
+import { MissionJournalPractice } from "@/components/MissionJournalPractice"
 import { InlineAlert } from "@/components/InlineAlert"
 import { Button } from "@/components/ui/button"
+import { Input } from "@/components/ui/input"
 import { Switch } from "@/components/ui/switch"
-import { Table, TableBody, TableCell, TableFooter, TableHead, TableHeader, TableRow } from "@/components/ui/table"
-
-function ExampleTable({ example }: { example: LessonExample }) {
-  const totalDebit = example.lines.reduce((sum, line) => sum + (line.debit ?? 0), 0)
-  const totalCredit = example.lines.reduce((sum, line) => sum + (line.credit ?? 0), 0)
-
-  return (
-    <section>
-      <h2 className="text-lg font-semibold">Contoh jurnal</h2>
-      {example.caption ? <p className="mt-1 text-sm text-muted-foreground">{example.caption}</p> : null}
-      <div className="mt-3 overflow-hidden rounded-xl ring-1 ring-foreground/10">
-        <Table>
-          <TableHeader>
-            <TableRow>
-              <TableHead>Akun</TableHead>
-              <TableHead className="text-right">Debit</TableHead>
-              <TableHead className="text-right">Kredit</TableHead>
-            </TableRow>
-          </TableHeader>
-          <TableBody>
-            {example.lines.map((line, index) => (
-              <TableRow key={`${line.account}-${index}`}>
-                <TableCell>{line.account}</TableCell>
-                <TableCell className="text-right tabular-nums">
-                  {line.debit ? formatMoney(line.debit) : "—"}
-                </TableCell>
-                <TableCell className="text-right tabular-nums">
-                  {line.credit ? formatMoney(line.credit) : "—"}
-                </TableCell>
-              </TableRow>
-            ))}
-          </TableBody>
-          <TableFooter>
-            <TableRow>
-              <TableCell>Total</TableCell>
-              <TableCell className="text-right tabular-nums">{formatMoney(totalDebit)}</TableCell>
-              <TableCell className="text-right tabular-nums">{formatMoney(totalCredit)}</TableCell>
-            </TableRow>
-          </TableFooter>
-        </Table>
-      </div>
-    </section>
-  )
-}
 
 export function LessonPage() {
   const { slug } = useParams()
   const item = slug ? findLesson(slug) : undefined
-  const { completed, loading: progressLoading, error: progressError, saving, saveError, toggle } = useLessonProgress()
+  const {
+    completed,
+    loading: progressLoading,
+    error: progressError,
+    saving,
+    saveError,
+    toggle,
+    markLocalCompleted,
+  } = useLessonProgress()
+  const { cafeName, saving: savingCafe, startCase } = useCaseStudy()
+
+  const [cafeInput, setCafeInput] = useState("")
+  const [selectedOption, setSelectedOption] = useState<SetupOption | null>(null)
+  const [justRecorded, setJustRecorded] = useState(false)
+
+  useEffect(() => {
+    setSelectedOption(null)
+    setJustRecorded(false)
+  }, [slug])
+
+  useEffect(() => {
+    if (cafeName && !cafeInput) {
+      setCafeInput(cafeName)
+    }
+  }, [cafeName, cafeInput])
 
   if (!item) {
     return (
@@ -74,19 +59,50 @@ export function LessonPage() {
   const index = ALL_LESSONS.findIndex((entry) => entry.lesson.slug === lesson.slug)
   const previous = index > 0 ? ALL_LESSONS[index - 1] : null
   const next = index < ALL_LESSONS.length - 1 ? ALL_LESSONS[index + 1] : null
+  const isCompleted = completed.has(lesson.slug)
+  const fmt = (text: string) => interpolateCafe(text, cafeName)
+
+  async function handleStartCafe(event: React.FormEvent) {
+    event.preventDefault()
+    const trimmed = cafeInput.trim()
+    if (!trimmed) return
+    try {
+      await startCase(trimmed)
+      toast.success(`Kafe "${trimmed}" siap dibuka!`)
+    } catch {
+      // handled by hook error state
+    }
+  }
 
   return (
-    <article className="mx-auto max-w-3xl">
-      <Link
-        to="/learn"
-        className="mb-5 inline-flex items-center gap-1.5 text-sm text-muted-foreground underline-offset-4 hover:text-foreground hover:underline"
-      >
-        <ArrowLeft className="size-4" />
-        Belajar
-      </Link>
+    <article className="mx-auto max-w-3xl pb-8">
+      <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
+        <Link
+          to="/learn"
+          className="inline-flex items-center gap-1.5 text-sm text-muted-foreground underline-offset-4 hover:text-foreground hover:underline"
+        >
+          <ArrowLeft className="size-4" />
+          Roadmap belajar
+        </Link>
 
-      <p className="text-sm text-muted-foreground">{stage.title}</p>
-      <h1 className="mt-1 text-2xl font-semibold tracking-tight sm:text-3xl">{lesson.title}</h1>
+        <span className="text-xs tabular-nums text-muted-foreground">
+          Materi {index + 1} dari {ALL_LESSONS.length}
+        </span>
+      </div>
+
+      <div className="flex flex-wrap items-center gap-2">
+        <span className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
+          Bab {stage.number} · {stage.title}
+        </span>
+        {cafeName ? (
+          <span className="inline-flex items-center gap-1 rounded-full bg-muted px-2.5 py-0.5 text-xs font-medium">
+            <Coffee className="size-3" />
+            {cafeName}
+          </span>
+        ) : null}
+      </div>
+
+      <h1 className="mt-2 text-2xl font-semibold tracking-tight sm:text-3xl">{lesson.title}</h1>
       <p className="mt-2 text-muted-foreground">{lesson.summary}</p>
 
       {!progressError ? (
@@ -96,7 +112,7 @@ export function LessonPage() {
           </label>
           <Switch
             id="lesson-completed"
-            checked={completed.has(lesson.slug)}
+            checked={isCompleted}
             disabled={progressLoading || saving === lesson.slug}
             onCheckedChange={(checked) => toggle(lesson.slug, checked)}
           />
@@ -109,38 +125,140 @@ export function LessonPage() {
       ) : null}
 
       <div className="mt-8 space-y-8">
-        {lesson.sections.map((section) => (
-          <section key={section.heading} className="space-y-2">
-            <h2 className="text-lg font-semibold">{section.heading}</h2>
-            {section.body.map((paragraph) => (
-              <p key={paragraph} className="leading-relaxed text-foreground/90">
-                {paragraph}
-              </p>
-            ))}
+        {lesson.setup?.nameStep && !cafeName ? (
+          <section className="rounded-2xl border bg-card p-5 shadow-xs sm:p-6">
+            <div className="flex items-center gap-2 text-sm font-semibold">
+              <Coffee className="size-4" />
+              Mulai studi kasus kafe
+            </div>
+            <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{lesson.setup.nameStep.prompt}</p>
+            <form onSubmit={handleStartCafe} className="mt-4 flex flex-col gap-2 sm:flex-row">
+              <Input
+                value={cafeInput}
+                onChange={(e) => setCafeInput(e.target.value)}
+                placeholder={lesson.setup.nameStep.placeholder ?? "Contoh: Kafe Senja"}
+                maxLength={80}
+                required
+                className="flex-1"
+              />
+              <Button type="submit" disabled={savingCafe || !cafeInput.trim()}>
+                {savingCafe ? <Loader2 className="size-4 animate-spin" /> : null}
+                Simpan nama kafe
+              </Button>
+            </form>
           </section>
-        ))}
+        ) : null}
 
-        {lesson.example ? <ExampleTable example={lesson.example} /> : null}
+        {lesson.setup?.capitalQuestion ? (
+          <section className="rounded-2xl border bg-muted/20 p-5 sm:p-6">
+            <p className="text-xs font-medium uppercase tracking-wider text-muted-foreground">Pemanasan singkat</p>
+            <h2 className="mt-1.5 text-base font-semibold leading-snug">
+              {fmt(lesson.setup.capitalQuestion.question)}
+            </h2>
+            <div className="mt-4 grid gap-2">
+              {lesson.setup.capitalQuestion.options.map((option) => {
+                const isSelected = selectedOption?.label === option.label
+                return (
+                  <button
+                    key={option.label}
+                    type="button"
+                    onClick={() => setSelectedOption(option)}
+                    className={
+                      isSelected
+                        ? option.correct
+                          ? "rounded-xl border border-emerald-500/60 bg-emerald-500/10 px-4 py-3 text-left text-sm font-medium transition-colors"
+                          : "rounded-xl border border-amber-500/60 bg-amber-500/10 px-4 py-3 text-left text-sm font-medium transition-colors"
+                        : "rounded-xl border bg-background px-4 py-3 text-left text-sm transition-colors hover:bg-muted/60"
+                    }
+                  >
+                    {option.label}
+                  </button>
+                )
+              })}
+            </div>
+            {selectedOption ? (
+              <p
+                className={
+                  selectedOption.correct
+                    ? "mt-3 text-sm font-medium text-emerald-700 dark:text-emerald-400"
+                    : "mt-3 text-sm font-medium text-amber-700 dark:text-amber-400"
+                }
+              >
+                {selectedOption.feedback}
+              </p>
+            ) : null}
+          </section>
+        ) : null}
 
-        {lesson.practice ? (
-          <section className="rounded-xl bg-muted/60 p-4 sm:p-5">
-            <h2 className="text-base font-semibold">Latihan</h2>
-            <p className="mt-2 leading-relaxed">{lesson.practice.prompt}</p>
-            <Button asChild className="mt-4">
-              <Link to="/app/jurnal/baru">
-                <NotebookPen />
-                Catat di jurnal
-              </Link>
-            </Button>
+        <div className="space-y-5">
+          {lesson.story.map((block, blockIndex) => {
+            if (block.type === "paragraph") {
+              return (
+                <p key={blockIndex} className="leading-relaxed text-foreground/90">
+                  {fmt(block.text)}
+                </p>
+              )
+            }
+            if (block.type === "journalTable") {
+              return (
+                <div key={blockIndex} className="py-1">
+                  <JournalTableView caption={block.caption ? fmt(block.caption) : undefined} lines={block.lines} />
+                </div>
+              )
+            }
+            return null
+          })}
+        </div>
+
+        {lesson.exercise ? (
+          <MissionJournalPractice
+            slug={lesson.slug}
+            expectedDate={lesson.date}
+            description={fmt(lesson.description ?? lesson.title)}
+            exercise={{
+              ...lesson.exercise,
+              prompt: fmt(lesson.exercise.prompt),
+            }}
+            hints={lesson.hints?.map((hint) => ({
+              text: fmt(hint.text),
+              table: hint.table
+                ? {
+                    ...hint.table,
+                    caption: hint.table.caption ? fmt(hint.table.caption) : undefined,
+                  }
+                : undefined,
+            }))}
+            revealNote={lesson.revealNote ? fmt(lesson.revealNote) : undefined}
+            isCompleted={isCompleted}
+            onRecorded={() => {
+              setJustRecorded(true)
+              markLocalCompleted(lesson.slug)
+            }}
+          />
+        ) : null}
+
+        {lesson.after && lesson.after.length > 0 && (isCompleted || justRecorded) ? (
+          <section className="rounded-2xl border border-emerald-500/30 bg-emerald-500/5 p-5 sm:p-6">
+            <div className="flex items-center gap-2 text-sm font-semibold text-emerald-700 dark:text-emerald-400">
+              {justRecorded ? <Sparkles className="size-4" /> : <CheckCircle2 className="size-4" />}
+              Ringkasan misi
+            </div>
+            <div className="mt-2 space-y-2">
+              {lesson.after.map((text, idx) => (
+                <p key={idx} className="text-sm leading-relaxed text-foreground/90">
+                  {fmt(text)}
+                </p>
+              ))}
+            </div>
           </section>
         ) : null}
       </div>
 
-      <nav className="mt-10 flex items-stretch justify-between gap-4 border-t pt-5">
+      <nav className="mt-12 flex items-stretch justify-between gap-4 border-t pt-5">
         {previous ? (
           <Link
-            to={`/belajar/${previous.lesson.slug}`}
-            className="group flex min-w-0 flex-1 flex-col gap-1 rounded-lg p-2 -ml-2 transition-colors hover:bg-muted/50"
+            to={`/learn/${previous.lesson.slug}`}
+            className="group -ml-2 flex min-w-0 flex-1 flex-col gap-1 rounded-lg p-2 transition-colors hover:bg-muted/50"
           >
             <span className="inline-flex items-center gap-1 text-xs text-muted-foreground">
               <ChevronLeft className="size-3.5" />
@@ -154,8 +272,8 @@ export function LessonPage() {
 
         {next ? (
           <Link
-            to={`/belajar/${next.lesson.slug}`}
-            className="group flex min-w-0 flex-1 flex-col items-end gap-1 rounded-lg p-2 -mr-2 text-right transition-colors hover:bg-muted/50"
+            to={`/learn/${next.lesson.slug}`}
+            className="group -mr-2 flex min-w-0 flex-1 flex-col items-end gap-1 rounded-lg p-2 text-right transition-colors hover:bg-muted/50"
           >
             <span className="inline-flex items-center gap-1 text-xs text-muted-foreground">
               Berikutnya

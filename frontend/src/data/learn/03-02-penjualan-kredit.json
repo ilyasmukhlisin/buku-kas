@@ -1,0 +1,52 @@
+{
+  "slug": "penjualan-kredit",
+  "title": "Pesanan katering dibayar bulan depan",
+  "summary": "Mencatat penjualan kredit yang uangnya belum diterima.",
+  "date": "2027-01-20",
+  "description": "Penjualan katering secara kredit",
+  "story": [
+    {
+      "type": "paragraph",
+      "text": "Tanggal 20 Januari 2027, sebuah kantor memesan katering untuk acaranya dan sudah menerima kopi serta makanannya. Mereka akan membayar Rp 3.000.000 pada bulan depan."
+    },
+    {
+      "type": "paragraph",
+      "text": "Penjualan sudah terjadi walaupun uangnya belum diterima. Tagihan ini dicatat sebagai aset Piutang Usaha di debit, dan pendapatan Penjualan Kafe di kredit."
+    },
+    {
+      "type": "journalTable",
+      "caption": "Contoh: katering Rp 1.500.000 dibayar bulan depan",
+      "lines": [
+        { "code": "120000", "account": "Piutang Usaha", "debit": 1500000, "credit": null },
+        { "code": "411000", "account": "Penjualan Kafe", "debit": null, "credit": 1500000 }
+      ]
+    }
+  ],
+  "exercise": {
+    "prompt": "Catat penjualan kredit Rp 3.000.000 pada 20 Januari 2027.",
+    "lines": [
+      { "code": "120000", "account": "Piutang Usaha", "debit": 3000000 },
+      { "code": "411000", "account": "Penjualan Kafe", "credit": 3000000 }
+    ]
+  },
+  "hints": [
+    {
+      "text": "Karena uangnya belum masuk, jangan pakai Kas. Pakai Piutang Usaha di debit, lalu Penjualan Kafe di kredit.",
+      "table": {
+        "caption": "Akun yang terlibat",
+        "lines": [
+          { "code": "120000", "account": "Piutang Usaha", "debit": "xxx", "credit": null },
+          { "code": "411000", "account": "Penjualan Kafe", "debit": null, "credit": "xxx" }
+        ]
+      }
+    },
+    {
+      "text": "Nominalnya Rp 3.000.000 di kedua sisi. Tanggal transaksi 20 Januari 2027, jadi tanggal di input harus 2027-01-20."
+    }
+  ],
+  "revealNote": "Piutang Usaha bertambah di debit Rp 3.000.000, Penjualan Kafe bertambah di kredit Rp 3.000.000.",
+  "after": [
+    "Piutang Usaha Rp 3.000.000 muncul di neraca. Kas belum bertambah sampai pelanggan membayar.",
+    "Sekarang saatnya membayar karyawan kafe."
+  ]
+}

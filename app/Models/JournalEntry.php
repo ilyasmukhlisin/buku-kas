@@ -8,7 +8,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class JournalEntry extends Model
 {
-    protected $fillable = ['user_id', 'number', 'date', 'reference', 'description', 'question'];
+    protected $fillable = ['user_id', 'number', 'date', 'reference', 'description', 'question', 'lesson_slug'];
 
     protected function casts(): array
     {

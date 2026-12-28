@@ -1,0 +1,52 @@
+{
+  "slug": "akun-dan-tipe",
+  "title": "Membeli peralatan kafe",
+  "summary": "Membeli mesin espresso, meja, dan kursi tunai dari kas kafe.",
+  "date": "2027-01-02",
+  "description": "Pembelian peralatan kafe tunai",
+  "story": [
+    {
+      "type": "paragraph",
+      "text": "Tanggal 2 Januari 2027, {cafe} membeli mesin espresso, meja, dan kursi seharga Rp 15.000.000. Kamu membayar tunai dari kas kafe."
+    },
+    {
+      "type": "paragraph",
+      "text": "Peralatan kafe termasuk aset tetap, sedangkan kas termasuk aset lancar. Aset tetap bertambah di debit, kas berkurang di kredit. Total aset tetap sama, hanya bentuknya yang berpindah."
+    },
+    {
+      "type": "journalTable",
+      "caption": "Contoh: membeli perlengkapan kafe Rp 500.000 tunai",
+      "lines": [
+        { "code": "131000", "account": "Perlengkapan Kafe", "debit": 500000, "credit": null },
+        { "code": "110000", "account": "Kas dan Bank", "debit": null, "credit": 500000 }
+      ]
+    }
+  ],
+  "exercise": {
+    "prompt": "Catat pembelian peralatan kafe Rp 15.000.000 tunai pada 2 Januari 2027.",
+    "lines": [
+      { "code": "151000", "account": "Peralatan Kafe", "debit": 15000000 },
+      { "code": "110000", "account": "Kas dan Bank", "credit": 15000000 }
+    ]
+  },
+  "hints": [
+    {
+      "text": "Peralatan Kafe adalah aset tetap yang baru masuk, jadi dicatat di debit. Kas keluar dari usaha, jadi dicatat di kredit.",
+      "table": {
+        "caption": "Akun yang terlibat",
+        "lines": [
+          { "code": "151000", "account": "Peralatan Kafe", "debit": "xxx", "credit": null },
+          { "code": "110000", "account": "Kas dan Bank", "debit": null, "credit": "xxx" }
+        ]
+      }
+    },
+    {
+      "text": "Nominalnya Rp 15.000.000 di kedua sisi. Tanggal transaksi 2 Januari 2027, jadi ubah tanggal di input menjadi 2027-01-02."
+    }
+  ],
+  "revealNote": "Peralatan Kafe bertambah di debit Rp 15.000.000, Kas dan Bank berkurang di kredit Rp 15.000.000.",
+  "after": [
+    "Peralatan tercatat Rp 15.000.000 dan kas berkurang Rp 15.000.000. Total aset tidak berubah, hanya berpindah bentuk.",
+    "Sekarang kafe butuh bahan baku: gelas, biji kopi, dan susu. Kamu membelinya secara kredit."
+  ]
+}

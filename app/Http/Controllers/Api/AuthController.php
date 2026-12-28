@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Api;
 use App\Http\Controllers\Controller;
 use App\Models\User;
 use App\Support\AccountTypes;
+use App\Support\CaseAccounts;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -33,6 +34,8 @@ class AuthController extends Controller
             foreach (AccountTypes::defaultChart() as $account) {
                 $user->accounts()->create($account);
             }
+
+            CaseAccounts::ensureFor($user);
 
             return $user;
         });

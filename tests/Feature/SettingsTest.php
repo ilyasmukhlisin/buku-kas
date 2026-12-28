@@ -23,7 +23,7 @@ class SettingsTest extends TestCase
             ->assertJsonPath('user.onboarding_completed', false)
             ->assertJsonPath('user.education_mode', false);
 
-        $this->assertDatabaseCount('accounts', 18);
+        $this->assertDatabaseCount('accounts', 25);
     }
 
     public function test_update_can_toggle_education_mode_without_changing_onboarding(): void

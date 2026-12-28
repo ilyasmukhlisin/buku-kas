@@ -1,0 +1,52 @@
+{
+  "slug": "debit-kredit",
+  "title": "Membeli perlengkapan kafe secara kredit",
+  "summary": "Membeli bahan baku dan perlengkapan tanpa membayar tunai.",
+  "date": "2027-01-03",
+  "description": "Pembelian perlengkapan kafe secara kredit",
+  "story": [
+    {
+      "type": "paragraph",
+      "text": "Tanggal 3 Januari 2027, {cafe} membeli perlengkapan kafe (gelas, biji kopi, dan susu) Rp 4.000.000. Kali ini kamu belum membayar tunai; kamu berjanji membayar minggu depan."
+    },
+    {
+      "type": "paragraph",
+      "text": "Membeli secara kredit menambah aset Perlengkapan Kafe di debit dan menambah liabilitas Utang Usaha di kredit. Liabilitas bertambah di kredit, kebalikan dari aset."
+    },
+    {
+      "type": "journalTable",
+      "caption": "Contoh: membeli perlengkapan Rp 1.000.000 secara kredit",
+      "lines": [
+        { "code": "131000", "account": "Perlengkapan Kafe", "debit": 1000000, "credit": null },
+        { "code": "210000", "account": "Utang Usaha", "debit": null, "credit": 1000000 }
+      ]
+    }
+  ],
+  "exercise": {
+    "prompt": "Catat pembelian perlengkapan kafe Rp 4.000.000 secara kredit pada 3 Januari 2027.",
+    "lines": [
+      { "code": "131000", "account": "Perlengkapan Kafe", "debit": 4000000 },
+      { "code": "210000", "account": "Utang Usaha", "credit": 4000000 }
+    ]
+  },
+  "hints": [
+    {
+      "text": "Perlengkapan Kafe bertambah di debit. Karena belum dibayar, Utang Usaha bertambah di kredit.",
+      "table": {
+        "caption": "Akun yang terlibat",
+        "lines": [
+          { "code": "131000", "account": "Perlengkapan Kafe", "debit": "xxx", "credit": null },
+          { "code": "210000", "account": "Utang Usaha", "debit": null, "credit": "xxx" }
+        ]
+      }
+    },
+    {
+      "text": "Nominalnya Rp 4.000.000 di kedua sisi. Tanggal transaksi 3 Januari 2027, jadi tanggal di input harus 2027-01-03."
+    }
+  ],
+  "revealNote": "Perlengkapan Kafe bertambah di debit Rp 4.000.000, Utang Usaha bertambah di kredit Rp 4.000.000.",
+  "after": [
+    "Perlengkapan tercatat Rp 4.000.000 dan Utang Usaha Rp 4.000.000. Total aset dan total liabilitas sama-sama bertambah.",
+    "Persiapan selesai. Sekarang kafe mulai menerima pelanggan dan mencatat penjualan pertama."
+  ]
+}

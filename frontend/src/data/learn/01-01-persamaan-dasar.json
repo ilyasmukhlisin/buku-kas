@@ -1,0 +1,83 @@
+{
+  "slug": "persamaan-dasar",
+  "title": "Modal awal dari tabungan pribadi",
+  "summary": "Memberi nama kafe dan mencatat setoran modal pertama.",
+  "date": "2027-01-01",
+  "description": "Setoran modal awal {cafe}",
+  "setup": {
+    "nameStep": {
+      "prompt": "Kamu akan membuka sebuah kafe. Mulai dengan memberi nama kafe impianmu.",
+      "placeholder": "Contoh: Kafe Senja"
+    },
+    "confirmQuestion": "Sudah benar, nama kafe {cafe}?",
+    "capitalQuestion": {
+      "question": "Untuk membuka kafe, kamu memakai uang tabungan pribadimu. Uang pribadi yang disetorkan ke usaha disebut apa?",
+      "options": [
+        {
+          "label": "Setoran modal pemilik (ekuitas)",
+          "correct": true,
+          "feedback": "Benar. Setoran modal menambah kas dan ekuitas usaha."
+        },
+        {
+          "label": "Prive",
+          "correct": false,
+          "feedback": "Kurang tepat. Prive adalah pengambilan uang usaha untuk keperluan pribadi pemilik."
+        },
+        {
+          "label": "Beban",
+          "correct": false,
+          "feedback": "Kurang tepat. Beban adalah biaya untuk menjalankan usaha, bukan sumber modal."
+        }
+      ]
+    }
+  },
+  "story": [
+    {
+      "type": "paragraph",
+      "text": "Tanggal 1 Januari 2027, {cafe} resmi dibuka. Sebelum beroperasi, kamu menyetor tabungan pribadi Rp 50.000.000 ke rekening kafe sebagai modal awal."
+    },
+    {
+      "type": "paragraph",
+      "text": "Persamaan dasar akuntansi: Aset = Liabilitas + Ekuitas. Uang yang masuk ke kas kafe menambah aset, dan sumbernya dari pemilik sehingga menambah ekuitas. Perhatikan contoh bentuk jurnal berikut."
+    },
+    {
+      "type": "journalTable",
+      "caption": "Contoh bentuk jurnal: setoran modal Rp 10.000.000",
+      "lines": [
+        { "code": "110000", "account": "Kas dan Bank", "debit": 10000000, "credit": null },
+        { "code": "310000", "account": "Modal Disetor", "debit": null, "credit": 10000000 }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Nanti, kalau kamu mengambil uang usaha untuk keperluan pribadi, itu disebut prive dan mengurangi ekuitas. Sekarang catat modal awal kafemu."
+    }
+  ],
+  "exercise": {
+    "prompt": "Catat setoran modal awal {cafe} sebesar Rp 50.000.000. Tanggal transaksi 1 Januari 2027.",
+    "lines": [
+      { "code": "110000", "account": "Kas dan Bank", "debit": 50000000 },
+      { "code": "310000", "account": "Modal Disetor", "credit": 50000000 }
+    ]
+  },
+  "hints": [
+    {
+      "text": "Kas kafe bertambah di debit. Sumber dananya dari pemilik, jadi ekuitas bertambah di kredit. Susun dulu akunnya tanpa nominal.",
+      "table": {
+        "caption": "Akun yang terlibat",
+        "lines": [
+          { "code": "110000", "account": "Kas dan Bank", "debit": "xxx", "credit": null },
+          { "code": "310000", "account": "Modal Disetor", "debit": null, "credit": "xxx" }
+        ]
+      }
+    },
+    {
+      "text": "Nominalnya Rp 50.000.000 di kedua sisi. Modal awal dicatat pada 1 Januari 2027, jadi tanggal di input harus 2027-01-01."
+    }
+  ],
+  "revealNote": "Kas dan Bank bertambah di debit Rp 50.000.000, Modal Disetor bertambah di kredit Rp 50.000.000.",
+  "after": [
+    "Modal awal sudah tercatat. Kas kafe sekarang Rp 50.000.000 dan ekuitas usaha juga Rp 50.000.000.",
+    "Langkah berikutnya: memakai sebagian kas untuk membeli peralatan kafe."
+  ]
+}

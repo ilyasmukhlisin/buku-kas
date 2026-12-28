@@ -1,0 +1,52 @@
+{
+  "slug": "prive",
+  "title": "Pemilik mengambil uang untuk keperluan pribadi",
+  "summary": "Mengenal prive dan membedakannya dari beban usaha.",
+  "date": "2027-02-10",
+  "description": "Pengambilan pribadi pemilik (prive)",
+  "story": [
+    {
+      "type": "paragraph",
+      "text": "Tanggal 10 Februari 2027, kamu mengambil Rp 1.000.000 dari kas {cafe} untuk membayar keperluan pribadi. Pengambilan uang usaha oleh pemilik untuk kepentingan pribadi disebut prive."
+    },
+    {
+      "type": "paragraph",
+      "text": "Prive bukan beban. Prive mengurangi ekuitas pemilik dan tidak masuk laporan laba rugi. Prive bertambah di debit, sedangkan kas berkurang di kredit."
+    },
+    {
+      "type": "journalTable",
+      "caption": "Contoh: pemilik mengambil Rp 300.000 untuk keperluan pribadi",
+      "lines": [
+        { "code": "330000", "account": "Prive", "debit": 300000, "credit": null },
+        { "code": "110000", "account": "Kas dan Bank", "debit": null, "credit": 300000 }
+      ]
+    }
+  ],
+  "exercise": {
+    "prompt": "Catat pengambilan pribadi pemilik (prive) Rp 1.000.000 pada 10 Februari 2027.",
+    "lines": [
+      { "code": "330000", "account": "Prive", "debit": 1000000 },
+      { "code": "110000", "account": "Kas dan Bank", "credit": 1000000 }
+    ]
+  },
+  "hints": [
+    {
+      "text": "Prive bertambah di debit karena mengurangi hak pemilik. Kas kafe berkurang di kredit.",
+      "table": {
+        "caption": "Akun yang terlibat",
+        "lines": [
+          { "code": "330000", "account": "Prive", "debit": "xxx", "credit": null },
+          { "code": "110000", "account": "Kas dan Bank", "debit": null, "credit": "xxx" }
+        ]
+      }
+    },
+    {
+      "text": "Nominalnya Rp 1.000.000 di kedua sisi. Tanggal transaksi 10 Februari 2027, jadi tanggal di input harus 2027-02-10."
+    }
+  ],
+  "revealNote": "Prive bertambah di debit Rp 1.000.000, Kas dan Bank berkurang di kredit Rp 1.000.000. Tidak ada beban yang dicatat.",
+  "after": [
+    "Prive Rp 1.000.000 tercatat di ekuitas sebagai pengurang. Laba rugi tidak terpengaruh.",
+    "Sekarang kafe menyiapkan promo Valentine. Catat penjualannya, lalu lihat laporan laba rugi."
+  ]
+}

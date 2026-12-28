@@ -33,5 +33,15 @@ export function useLessonProgress() {
     [data, setData]
   )
 
-  return { completed, loading, error, saving, saveError, toggle }
+  const markLocalCompleted = useCallback(
+    (slug: string) => {
+      const previous = data?.completed ?? []
+      if (!previous.includes(slug)) {
+        setData({ completed: [...previous, slug] })
+      }
+    },
+    [data, setData],
+  )
+
+  return { completed, loading, error, saving, saveError, toggle, markLocalCompleted }
 }

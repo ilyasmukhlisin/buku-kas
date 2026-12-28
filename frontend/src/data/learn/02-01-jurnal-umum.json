@@ -1,0 +1,52 @@
+{
+  "slug": "jurnal-umum",
+  "title": "Penjualan pertama",
+  "summary": "Mencatat penjualan kopi dan pastry tunai pada hari pembukaan.",
+  "date": "2027-01-05",
+  "description": "Penjualan tunai pertama",
+  "story": [
+    {
+      "type": "paragraph",
+      "text": "Tanggal 5 Januari 2027, {cafe} buka untuk pelanggan. Hari itu terkumpul penjualan kopi dan pastry tunai Rp 2.500.000."
+    },
+    {
+      "type": "paragraph",
+      "text": "Penjualan menambah pendapatan. Pendapatan bertambah di kredit, sedangkan kas yang diterima bertambah di debit."
+    },
+    {
+      "type": "journalTable",
+      "caption": "Contoh: menjual kopi tunai Rp 1.000.000",
+      "lines": [
+        { "code": "110000", "account": "Kas dan Bank", "debit": 1000000, "credit": null },
+        { "code": "411000", "account": "Penjualan Kafe", "debit": null, "credit": 1000000 }
+      ]
+    }
+  ],
+  "exercise": {
+    "prompt": "Catat penjualan tunai Rp 2.500.000 pada 5 Januari 2027.",
+    "lines": [
+      { "code": "110000", "account": "Kas dan Bank", "debit": 2500000 },
+      { "code": "411000", "account": "Penjualan Kafe", "credit": 2500000 }
+    ]
+  },
+  "hints": [
+    {
+      "text": "Kas bertambah di debit. Pendapatan penjualan bertambah di kredit.",
+      "table": {
+        "caption": "Akun yang terlibat",
+        "lines": [
+          { "code": "110000", "account": "Kas dan Bank", "debit": "xxx", "credit": null },
+          { "code": "411000", "account": "Penjualan Kafe", "debit": null, "credit": "xxx" }
+        ]
+      }
+    },
+    {
+      "text": "Nominalnya Rp 2.500.000 di kedua sisi. Tanggal transaksi 5 Januari 2027, jadi input tanggal harus 2027-01-05."
+    }
+  ],
+  "revealNote": "Kas dan Bank bertambah di debit Rp 2.500.000, Penjualan Kafe bertambah di kredit Rp 2.500.000.",
+  "after": [
+    "Penjualan tercatat. Kas bertambah dan pendapatan bertambah, tanpa akun beban. Nanti di laporan laba rugi, Penjualan Kafe dikurangi beban-beban.",
+    "Setiap jurnal yang kamu catat otomatis masuk ke buku besar masing-masing akun."
+  ]
+}

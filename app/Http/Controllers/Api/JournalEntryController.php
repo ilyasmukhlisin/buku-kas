@@ -164,6 +164,7 @@ class JournalEntryController extends Controller
             'number' => $entry->number,
             'date' => $entry->date?->format('Y-m-d'),
             'reference' => $entry->reference,
+            'lesson_slug' => $entry->lesson_slug,
             'description' => $entry->description,
             'question' => $entry->question,
             'created_at' => $entry->created_at?->toIso8601String(),

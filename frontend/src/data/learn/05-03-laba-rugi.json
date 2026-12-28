@@ -1,0 +1,58 @@
+{
+  "slug": "laba-rugi",
+  "title": "Promo Valentine",
+  "summary": "Mencatat penjualan tunai dan HPP, lalu membaca laporan laba rugi.",
+  "date": "2027-02-14",
+  "description": "Penjualan tunai promo Valentine dan harga pokok penjualan",
+  "story": [
+    {
+      "type": "paragraph",
+      "text": "Tanggal 14 Februari 2027, {cafe} mengadakan promo Valentine dan menjual paket kopi tunai Rp 3.500.000. Bahan baku yang terpakai Rp 1.400.000."
+    },
+    {
+      "type": "paragraph",
+      "text": "Catat penjualan dan pemakaian bahan baku dalam satu jurnal empat baris. Setelah itu, laporan laba rugi akan menunjukkan total pendapatan dikurangi semua beban."
+    },
+    {
+      "type": "journalTable",
+      "caption": "Contoh: penjualan tunai Rp 2.000.000 dengan HPP Rp 700.000",
+      "lines": [
+        { "code": "110000", "account": "Kas dan Bank", "debit": 2000000, "credit": null },
+        { "code": "411000", "account": "Penjualan Kafe", "debit": null, "credit": 2000000 },
+        { "code": "510000", "account": "Harga Pokok Penjualan", "debit": 700000, "credit": null },
+        { "code": "131000", "account": "Perlengkapan Kafe", "debit": null, "credit": 700000 }
+      ]
+    }
+  ],
+  "exercise": {
+    "prompt": "Catat penjualan tunai Rp 3.500.000 dan HPP Rp 1.400.000 pada 14 Februari 2027. Jurnal ini punya empat baris.",
+    "lines": [
+      { "code": "110000", "account": "Kas dan Bank", "debit": 3500000 },
+      { "code": "411000", "account": "Penjualan Kafe", "credit": 3500000 },
+      { "code": "510000", "account": "Harga Pokok Penjualan", "debit": 1400000 },
+      { "code": "131000", "account": "Perlengkapan Kafe", "credit": 1400000 }
+    ]
+  },
+  "hints": [
+    {
+      "text": "Sama seperti penjualan tunai sebelumnya: Kas di debit, Penjualan Kafe di kredit, HPP di debit, dan Perlengkapan Kafe di kredit.",
+      "table": {
+        "caption": "Empat akun yang terlibat",
+        "lines": [
+          { "code": "110000", "account": "Kas dan Bank", "debit": "xxx", "credit": null },
+          { "code": "411000", "account": "Penjualan Kafe", "debit": null, "credit": "xxx" },
+          { "code": "510000", "account": "Harga Pokok Penjualan", "debit": "xxx", "credit": null },
+          { "code": "131000", "account": "Perlengkapan Kafe", "debit": null, "credit": "xxx" }
+        ]
+      }
+    },
+    {
+      "text": "Kas di debit Rp 3.500.000 dan Penjualan Kafe di kredit Rp 3.500.000. HPP di debit Rp 1.400.000 dan Perlengkapan Kafe di kredit Rp 1.400.000. Tanggal 14 Februari 2027 berarti 2027-02-14."
+    }
+  ],
+  "revealNote": "Total debit Rp 4.900.000 dan total kredit Rp 4.900.000.",
+  "after": [
+    "Promo tercatat. Buka menu Laporan lalu pilih Laba rugi untuk melihat pendapatan dan beban sampai hari ini.",
+    "Masih ada dua transaksi lagi sebelum laporan akhir bulan Februari lengkap."
+  ]
+}
