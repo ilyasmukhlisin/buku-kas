@@ -413,13 +413,13 @@ export function LessonPage() {
 
         <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
           <Button variant="ghost" className="min-h-10 text-foreground/75" asChild>
-            <Link to="/learn">
+            <Link to="/learn/roadmap">
               <ArrowLeft className="size-4" aria-hidden="true" />
               Kembali ke Roadmap
             </Link>
           </Button>
           <Button variant="ghost" className="min-h-10 text-foreground/75" asChild>
-            <Link to="/app">Ke Dashboard Aplikasi</Link>
+            <Link to="/learn">Ke Dashboard Belajar</Link>
           </Button>
         </div>
       </footer>

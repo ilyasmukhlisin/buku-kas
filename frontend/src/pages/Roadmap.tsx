@@ -205,9 +205,9 @@ export function RoadmapPage() {
 
       <div className="mt-12 border-t pt-6">
         <Button variant="outline" className="min-h-11" asChild>
-          <Link to="/app">
+          <Link to="/learn">
             <ArrowLeft className="size-4" aria-hidden="true" />
-            Kembali ke Aplikasi
+            Kembali ke Dashboard Belajar
           </Link>
         </Button>
       </div>

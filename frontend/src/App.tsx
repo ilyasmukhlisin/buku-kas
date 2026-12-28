@@ -67,8 +67,8 @@ export default function App() {
             </Route>
 
             <Route path="/learn" element={<LearnShell />}>
-              <Route index element={<RoadmapPage />} />
-              <Route path="ringkasan" element={<LearnDashboardPage />} />
+              <Route index element={<LearnDashboardPage />} />
+              <Route path="roadmap" element={<RoadmapPage />} />
               <Route path="akun" element={<LearnAccountsPage />} />
               <Route path="jurnal" element={<LearnJournalPage />} />
               <Route path="laporan" element={<LearnReportsPage />} />
