@@ -2,6 +2,8 @@ export type User = {
   id: number
   name: string
   email: string
+  education_mode?: boolean
+  onboarding_completed?: boolean
 }
 
 export type LessonProgressData = {
