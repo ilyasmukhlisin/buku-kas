@@ -16,6 +16,7 @@ import {
   estimateReadingMinutes,
   findLesson,
   interpolateCafe,
+  isLessonDone,
   isLessonUnlocked,
   type SetupOption,
 } from "@/data/roadmap"
@@ -23,7 +24,6 @@ import { useLearn } from "@/context/LearnContext"
 import { cn } from "@/lib/utils"
 import { JournalTableView } from "@/components/JournalTableView"
 import { MissionJournalPractice } from "@/components/MissionJournalPractice"
-import { InlineAlert } from "@/components/InlineAlert"
 import { Button } from "@/components/ui/button"
 import {
   Dialog,
@@ -35,7 +35,6 @@ import {
 } from "@/components/ui/dialog"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
-import { Switch } from "@/components/ui/switch"
 
 export function LessonPage() {
   const { slug } = useParams()
@@ -45,8 +44,6 @@ export function LessonPage() {
     completed,
     progressLoading,
     progressError,
-    savingSlug,
-    saveError,
     toggleLesson,
     markLocalCompleted,
     cafeName,
@@ -140,7 +137,7 @@ export function LessonPage() {
   const index = ALL_LESSONS.findIndex((entry) => entry.lesson.slug === lesson.slug)
   const previous = index > 0 ? ALL_LESSONS[index - 1] : null
   const next = index < ALL_LESSONS.length - 1 ? ALL_LESSONS[index + 1] : null
-  const isCompleted = completed.has(lesson.slug)
+  const isCompleted = isLessonDone(lesson, completed, cafeName)
   const minutes = estimateReadingMinutes(lesson)
   const fmt = (text: string) => interpolateCafe(text, cafeName)
 
@@ -226,42 +223,6 @@ export function LessonPage() {
         <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">{fmt(lesson.title)}</h1>
         <p className="text-base text-foreground/75">{fmt(lesson.summary)}</p>
       </header>
-
-      {!progressError ? (
-        <div
-          className={cn(
-            "mt-6 flex min-h-12 items-center justify-between gap-3 rounded-xl border px-4 py-3 transition-colors",
-            isCompleted
-              ? "border-emerald-500/30 bg-emerald-500/10"
-              : "border-border bg-muted/40",
-          )}
-        >
-          <label htmlFor="lesson-completed" className="flex items-center gap-2 text-sm font-medium">
-            {isCompleted ? (
-              <CheckCircle2 className="animate-check-pop size-4 text-emerald-700 dark:text-emerald-400" aria-hidden="true" />
-            ) : null}
-            {isCompleted ? "Materi selesai" : "Tandai selesai"}
-          </label>
-          <Switch
-            id="lesson-completed"
-            checked={isCompleted}
-            disabled={progressLoading || savingSlug === lesson.slug}
-            onCheckedChange={(checked) => {
-              if (checked && lesson.setup?.nameStep && !cafeName?.trim()) {
-                setCafeError(null)
-                setCafeModalOpen(true)
-                return
-              }
-              void toggleLesson(lesson.slug, checked)
-            }}
-          />
-        </div>
-      ) : null}
-      {saveError ? (
-        <div className="mt-3">
-          <InlineAlert message={saveError} />
-        </div>
-      ) : null}
 
       <div className="mt-8 space-y-8">
         <div className="space-y-5 text-[15.5px] leading-[1.75] text-foreground/90 sm:text-base">

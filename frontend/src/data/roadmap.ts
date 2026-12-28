@@ -149,8 +149,15 @@ export function findLesson(slug: string): { stage: Stage; lesson: Lesson } | und
   return ALL_LESSONS.find((entry) => entry.lesson.slug === slug)
 }
 
+export function isLessonDone(lesson: Lesson, completed: Set<string>, cafeName?: string | null): boolean {
+  if (lesson.setup?.nameStep && !cafeName?.trim()) {
+    return false
+  }
+  return completed.has(lesson.slug)
+}
+
 export function getMaxUnlockedIndex(completed: Set<string>, cafeName?: string | null): number {
-  const firstIncomplete = ALL_LESSONS.findIndex((entry) => !completed.has(entry.lesson.slug))
+  const firstIncomplete = ALL_LESSONS.findIndex((entry) => !isLessonDone(entry.lesson, completed, cafeName))
   const byProgress = firstIncomplete === -1 ? ALL_LESSONS.length - 1 : firstIncomplete
 
   if (!cafeName?.trim()) {
@@ -172,7 +179,7 @@ export function isLessonUnlocked(slug: string, completed: Set<string>, cafeName?
     return false
   }
 
-  if (completed.has(slug)) return true
+  if (isLessonDone(ALL_LESSONS[index].lesson, completed, cafeName)) return true
   return index <= getMaxUnlockedIndex(completed, cafeName)
 }
 

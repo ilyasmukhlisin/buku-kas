@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom"
 import { ArrowLeft, ArrowRight, Check, ChevronRight, Clock, Coffee, Lock } from "lucide-react"
-import { ALL_LESSONS, ROADMAP, estimateReadingMinutes, interpolateCafe, isLessonUnlocked } from "@/data/roadmap"
+import { ALL_LESSONS, ROADMAP, estimateReadingMinutes, interpolateCafe, isLessonDone, isLessonUnlocked } from "@/data/roadmap"
 import { useLearn } from "@/context/LearnContext"
 import { cn } from "@/lib/utils"
 import { PageHeader } from "@/components/PageHeader"
@@ -11,11 +11,13 @@ export function RoadmapPage() {
   const { completed, progressLoading: loading, progressError: error, cafeName } = useLearn()
 
   const total = ALL_LESSONS.length
-  const done = ALL_LESSONS.filter((item) => completed.has(item.lesson.slug)).length
+  const done = ALL_LESSONS.filter((item) => isLessonDone(item.lesson, completed, cafeName)).length
   const percent = total > 0 ? Math.round((done / total) * 100) : 0
   const nextItem =
-    ALL_LESSONS.find((item) => !completed.has(item.lesson.slug) && isLessonUnlocked(item.lesson.slug, completed, cafeName)) ??
-    ALL_LESSONS.find((item) => !completed.has(item.lesson.slug)) ??
+    ALL_LESSONS.find(
+      (item) => !isLessonDone(item.lesson, completed, cafeName) && isLessonUnlocked(item.lesson.slug, completed, cafeName),
+    ) ??
+    ALL_LESSONS.find((item) => !isLessonDone(item.lesson, completed, cafeName)) ??
     ALL_LESSONS[0]
   const totalMinutes = ALL_LESSONS.reduce((sum, item) => sum + estimateReadingMinutes(item.lesson), 0)
 
@@ -83,7 +85,7 @@ export function RoadmapPage() {
 
       <div className="space-y-10">
         {ROADMAP.map((stage) => {
-          const stageDone = stage.lessons.filter((lesson) => completed.has(lesson.slug)).length
+          const stageDone = stage.lessons.filter((lesson) => isLessonDone(lesson, completed, cafeName)).length
           const isStageComplete = stage.lessons.length > 0 && stageDone === stage.lessons.length
 
           return (
@@ -112,7 +114,7 @@ export function RoadmapPage() {
 
               <div className="space-y-2.5 sm:ml-11">
                 {stage.lessons.map((lesson, lessonIndex) => {
-                  const isDone = completed.has(lesson.slug)
+                  const isDone = isLessonDone(lesson, completed, cafeName)
                   const unlocked = isLessonUnlocked(lesson.slug, completed, cafeName)
                   const isNext = nextItem?.lesson.slug === lesson.slug && done < total
                   const minutes = estimateReadingMinutes(lesson)

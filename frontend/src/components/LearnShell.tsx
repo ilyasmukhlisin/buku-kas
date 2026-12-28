@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react"
 import { Link, Outlet, useLocation, useParams } from "react-router-dom"
 import { ArrowLeft, BookOpen, Check, Coffee, Lock, Menu } from "lucide-react"
-import { ALL_LESSONS, ROADMAP, interpolateCafe, isLessonUnlocked } from "@/data/roadmap"
+import { ALL_LESSONS, ROADMAP, interpolateCafe, isLessonDone, isLessonUnlocked } from "@/data/roadmap"
 import { LearnProvider, useLearn } from "@/context/LearnContext"
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
@@ -54,7 +54,7 @@ function CurriculumSidebar({ onNavigate }: { onNavigate?: () => void }) {
   const { completed, cafeName } = useLearn()
 
   const total = ALL_LESSONS.length
-  const done = ALL_LESSONS.filter((item) => completed.has(item.lesson.slug)).length
+  const done = ALL_LESSONS.filter((item) => isLessonDone(item.lesson, completed, cafeName)).length
   const percent = total > 0 ? Math.round((done / total) * 100) : 0
 
   return (
@@ -112,7 +112,7 @@ function CurriculumSidebar({ onNavigate }: { onNavigate?: () => void }) {
 
         <div className="space-y-5">
           {ROADMAP.map((stage) => {
-            const stageDone = stage.lessons.filter((l) => completed.has(l.slug)).length
+            const stageDone = stage.lessons.filter((l) => isLessonDone(l, completed, cafeName)).length
 
             return (
               <div key={stage.id} className="space-y-1.5">
@@ -127,7 +127,7 @@ function CurriculumSidebar({ onNavigate }: { onNavigate?: () => void }) {
 
                 <ul className="space-y-1">
                   {stage.lessons.map((lesson) => {
-                    const isDone = completed.has(lesson.slug)
+                    const isDone = isLessonDone(lesson, completed, cafeName)
                     const isActive = slug === lesson.slug
                     const unlocked = isLessonUnlocked(lesson.slug, completed, cafeName)
                     const title = interpolateCafe(lesson.title, cafeName)
