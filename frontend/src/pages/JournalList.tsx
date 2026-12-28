@@ -67,7 +67,7 @@ export function JournalListPage() {
         description={loading && !data ? undefined : `${entries.length} jurnal`}
         action={
           <Button asChild>
-            <Link to="/jurnal/baru">
+            <Link to="/app/jurnal/baru">
               <Plus />
               Jurnal baru
             </Link>
@@ -101,7 +101,7 @@ export function JournalListPage() {
           text="Catat transaksi pertamamu dengan debit dan kredit."
           action={
             <Button asChild size="sm">
-              <Link to="/jurnal/baru">
+              <Link to="/app/jurnal/baru">
                 <Plus />
                 Jurnal baru
               </Link>
@@ -131,7 +131,7 @@ export function JournalListPage() {
                   </TableCell>
                   <TableCell className="align-top whitespace-normal">
                     <Link
-                      to={`/jurnal/${entry.id}/ubah`}
+                      to={`/app/jurnal/${entry.id}/ubah`}
                       className="font-medium underline-offset-4 hover:underline"
                     >
                       {entry.number}
@@ -156,7 +156,7 @@ export function JournalListPage() {
                         title="Ubah jurnal"
                         asChild
                       >
-                        <Link to={`/jurnal/${entry.id}/ubah`}>
+                        <Link to={`/app/jurnal/${entry.id}/ubah`}>
                           <Pencil />
                         </Link>
                       </Button>

@@ -59,7 +59,7 @@ export function RoadmapPage() {
                   return (
                     <li key={lesson.slug}>
                       <Link
-                        to={`/belajar/${lesson.slug}`}
+                        to={`/learn/${lesson.slug}`}
                         className="flex items-center gap-3 px-4 py-3 transition-colors hover:bg-muted/50"
                       >
                         <span

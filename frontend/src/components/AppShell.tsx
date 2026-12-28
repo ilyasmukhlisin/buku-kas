@@ -11,12 +11,12 @@ import { SiteFooter } from "@/components/SiteFooter"
 import { OnboardingTutorial } from "@/components/OnboardingTutorial"
 
 const NAV_ITEMS = [
-  { to: "/ringkasan", label: "Ringkasan", icon: LayoutDashboard, end: false },
-  { to: "/akun", label: "Akun", icon: BookOpen, end: false },
-  { to: "/jurnal", label: "Jurnal", icon: NotebookPen, end: false },
-  { to: "/belajar", label: "Belajar", icon: GraduationCap, end: false },
-  { to: "/laporan", label: "Laporan", icon: ChartColumn, end: false },
-  { to: "/pengaturan", label: "Pengaturan", icon: Settings, end: false },
+  { to: "/app", label: "Ringkasan", icon: LayoutDashboard, end: true },
+  { to: "/app/akun", label: "Akun", icon: BookOpen, end: false },
+  { to: "/app/jurnal", label: "Jurnal", icon: NotebookPen, end: false },
+  { to: "/learn", label: "Belajar", icon: GraduationCap, end: false },
+  { to: "/app/laporan", label: "Laporan", icon: ChartColumn, end: false },
+  { to: "/app/pengaturan", label: "Pengaturan", icon: Settings, end: false },
 ]
 
 function navClass({ isActive }: { isActive: boolean }) {
@@ -30,7 +30,7 @@ function navClass({ isActive }: { isActive: boolean }) {
 
 function Brand() {
   return (
-    <Link to="/ringkasan" className="flex items-center gap-2 font-semibold tracking-tight whitespace-nowrap">
+    <Link to="/app" className="flex items-center gap-2 font-semibold tracking-tight whitespace-nowrap">
       <img src={logo} alt="" className="size-8 shrink-0" />
       {SITE_NAME}
     </Link>
