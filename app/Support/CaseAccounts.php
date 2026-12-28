@@ -12,7 +12,8 @@ class CaseAccounts
      * @var array<int, array{code: string, name: string, type: string}>
      */
     public const CORE = [
-        ['code' => '110000', 'name' => 'Kas dan Bank', 'type' => 'asset_cash'],
+        ['code' => '110000', 'name' => 'Kas', 'type' => 'asset_cash'],
+        ['code' => '111000', 'name' => 'Kas di Bank', 'type' => 'asset_cash'],
         ['code' => '120000', 'name' => 'Piutang Usaha', 'type' => 'asset_receivable'],
         ['code' => '210000', 'name' => 'Utang Usaha', 'type' => 'liability_payable'],
         ['code' => '310000', 'name' => 'Modal Disetor', 'type' => 'equity'],

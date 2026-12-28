@@ -18,7 +18,7 @@
       "caption": "Contoh: membayar utang usaha Rp 500.000",
       "lines": [
         { "code": "210000", "account": "Utang Usaha", "debit": 500000, "credit": null },
-        { "code": "110000", "account": "Kas dan Bank", "debit": null, "credit": 500000 }
+        { "code": "110000", "account": "Kas", "debit": null, "credit": 500000 }
       ]
     }
   ],
@@ -26,7 +26,7 @@
     "prompt": "Catat pembayaran utang usaha Rp 1.500.000 pada 8 Januari 2027.",
     "lines": [
       { "code": "210000", "account": "Utang Usaha", "debit": 1500000 },
-      { "code": "110000", "account": "Kas dan Bank", "credit": 1500000 }
+      { "code": "110000", "account": "Kas", "credit": 1500000 }
     ]
   },
   "hints": [
@@ -36,7 +36,7 @@
         "caption": "Akun yang terlibat",
         "lines": [
           { "code": "210000", "account": "Utang Usaha", "debit": "xxx", "credit": null },
-          { "code": "110000", "account": "Kas dan Bank", "debit": null, "credit": "xxx" }
+          { "code": "110000", "account": "Kas", "debit": null, "credit": "xxx" }
         ]
       }
     },
@@ -44,7 +44,7 @@
       "text": "Nominalnya Rp 1.500.000 di kedua sisi. Tanggal transaksi 8 Januari 2027, jadi tanggal di input harus 2027-01-08."
     }
   ],
-  "revealNote": "Utang Usaha berkurang di debit Rp 1.500.000, Kas dan Bank berkurang di kredit Rp 1.500.000.",
+  "revealNote": "Utang Usaha berkurang di debit Rp 1.500.000, Kas berkurang di kredit Rp 1.500.000.",
   "after": [
     "Utang berkurang Rp 1.500.000 dan kas berkurang Rp 1.500.000. Di buku besar Utang Usaha, sisa saldonya Rp 2.500.000.",
     "Berikutnya: biaya tempat usaha bulan Januari."

@@ -18,7 +18,7 @@
       "caption": "Contoh: membayar tagihan air Rp 150.000",
       "lines": [
         { "code": "540000", "account": "Beban Listrik dan Air", "debit": 150000, "credit": null },
-        { "code": "110000", "account": "Kas dan Bank", "debit": null, "credit": 150000 }
+        { "code": "110000", "account": "Kas", "debit": null, "credit": 150000 }
       ]
     }
   ],
@@ -26,7 +26,7 @@
     "prompt": "Catat pembayaran listrik dan air Rp 750.000 pada 20 Februari 2027.",
     "lines": [
       { "code": "540000", "account": "Beban Listrik dan Air", "debit": 750000 },
-      { "code": "110000", "account": "Kas dan Bank", "credit": 750000 }
+      { "code": "110000", "account": "Kas", "credit": 750000 }
     ]
   },
   "hints": [
@@ -36,7 +36,7 @@
         "caption": "Akun yang terlibat",
         "lines": [
           { "code": "540000", "account": "Beban Listrik dan Air", "debit": "xxx", "credit": null },
-          { "code": "110000", "account": "Kas dan Bank", "debit": null, "credit": "xxx" }
+          { "code": "110000", "account": "Kas", "debit": null, "credit": "xxx" }
         ]
       }
     },
@@ -44,7 +44,7 @@
       "text": "Nominalnya Rp 750.000 di kedua sisi. Tanggal transaksi 20 Februari 2027, jadi tanggal di input harus 2027-02-20."
     }
   ],
-  "revealNote": "Beban Listrik dan Air bertambah di debit Rp 750.000, Kas dan Bank berkurang di kredit Rp 750.000.",
+  "revealNote": "Beban Listrik dan Air bertambah di debit Rp 750.000, Kas berkurang di kredit Rp 750.000.",
   "after": [
     "Beban listrik dan air tercatat. Buka menu Laporan lalu pilih Neraca: total aset Rp 55.000.000 sama dengan total liabilitas dan ekuitas Rp 55.000.000.",
     "Satu transaksi lagi untuk menutup bulan Februari."

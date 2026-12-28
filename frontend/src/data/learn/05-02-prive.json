@@ -18,7 +18,7 @@
       "caption": "Contoh: pemilik mengambil Rp 300.000 untuk keperluan pribadi",
       "lines": [
         { "code": "330000", "account": "Prive", "debit": 300000, "credit": null },
-        { "code": "110000", "account": "Kas dan Bank", "debit": null, "credit": 300000 }
+        { "code": "110000", "account": "Kas", "debit": null, "credit": 300000 }
       ]
     }
   ],
@@ -26,7 +26,7 @@
     "prompt": "Catat pengambilan pribadi pemilik (prive) Rp 1.000.000 pada 10 Februari 2027.",
     "lines": [
       { "code": "330000", "account": "Prive", "debit": 1000000 },
-      { "code": "110000", "account": "Kas dan Bank", "credit": 1000000 }
+      { "code": "110000", "account": "Kas", "credit": 1000000 }
     ]
   },
   "hints": [
@@ -36,7 +36,7 @@
         "caption": "Akun yang terlibat",
         "lines": [
           { "code": "330000", "account": "Prive", "debit": "xxx", "credit": null },
-          { "code": "110000", "account": "Kas dan Bank", "debit": null, "credit": "xxx" }
+          { "code": "110000", "account": "Kas", "debit": null, "credit": "xxx" }
         ]
       }
     },
@@ -44,7 +44,7 @@
       "text": "Nominalnya Rp 1.000.000 di kedua sisi. Tanggal transaksi 10 Februari 2027, jadi tanggal di input harus 2027-02-10."
     }
   ],
-  "revealNote": "Prive bertambah di debit Rp 1.000.000, Kas dan Bank berkurang di kredit Rp 1.000.000. Tidak ada beban yang dicatat.",
+  "revealNote": "Prive bertambah di debit Rp 1.000.000, Kas berkurang di kredit Rp 1.000.000. Tidak ada beban yang dicatat.",
   "after": [
     "Prive Rp 1.000.000 tercatat di ekuitas sebagai pengurang. Laba rugi tidak terpengaruh.",
     "Sekarang kafe menyiapkan promo Valentine. Catat penjualannya, lalu lihat laporan laba rugi."

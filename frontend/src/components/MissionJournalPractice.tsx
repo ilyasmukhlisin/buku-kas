@@ -45,6 +45,12 @@ function parseAmount(value: string): number {
   return Number(cleaned)
 }
 
+function formatAmountInput(value: string): string {
+  const digits = value.replace(/[^0-9]/g, "").replace(/^0+(?=\d)/, "")
+  if (!digits) return ""
+  return digits.replace(/\B(?=(\d{3})+(?!\d))/g, ".")
+}
+
 function createEmptyLine(id: number): DraftLine {
   return { id, code: "", debit: "", credit: "" }
 }
@@ -138,12 +144,23 @@ export function MissionJournalPractice({
     setLines((prev) =>
       prev.map((line) => {
         if (line.id !== id) return line
-        const updated = { ...line, ...patch }
-        if (patch.debit !== undefined && parseAmount(patch.debit) > 0) {
-          updated.credit = ""
+        const updated = { ...line }
+        if (patch.code !== undefined) {
+          updated.code = patch.code
         }
-        if (patch.credit !== undefined && parseAmount(patch.credit) > 0) {
-          updated.debit = ""
+        if (patch.debit !== undefined) {
+          const formatted = formatAmountInput(patch.debit)
+          updated.debit = formatted
+          if (parseAmount(formatted) > 0) {
+            updated.credit = ""
+          }
+        }
+        if (patch.credit !== undefined) {
+          const formatted = formatAmountInput(patch.credit)
+          updated.credit = formatted
+          if (parseAmount(formatted) > 0) {
+            updated.debit = ""
+          }
         }
         return updated
       }),
@@ -165,8 +182,8 @@ export function MissionJournalPractice({
       exercise.lines.map((line, index) => ({
         id: index + 1,
         code: line.code,
-        debit: line.debit ? String(line.debit) : "",
-        credit: line.credit ? String(line.credit) : "",
+        debit: line.debit ? formatAmountInput(String(line.debit)) : "",
+        credit: line.credit ? formatAmountInput(String(line.credit)) : "",
       })),
     )
     setNextId(exercise.lines.length + 1)

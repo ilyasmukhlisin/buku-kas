@@ -67,7 +67,7 @@ const STEPS = [
 ]
 
 const PREVIEW_LINES = [
-  { code: "110000", account: "Kas dan Bank", debit: 5000000, credit: 0 },
+  { code: "110000", account: "Kas", debit: 5000000, credit: 0 },
   { code: "150000", account: "Aset Tetap", debit: 3000000, credit: 0 },
   { code: "310000", account: "Modal Disetor", debit: 0, credit: 8000000 },
 ]

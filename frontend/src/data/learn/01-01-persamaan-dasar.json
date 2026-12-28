@@ -50,7 +50,7 @@
       "caption": "Begini gambaran jurnal saat modal awal disetorkan",
       "note": "(Setoran modal awal pemilik ke kas warkop)",
       "lines": [
-        { "code": "110000", "account": "Kas dan Bank", "debit": 150000, "credit": null },
+        { "code": "110000", "account": "Kas", "debit": 150000, "credit": null },
         { "code": "310000", "account": "Modal Disetor", "debit": null, "credit": 150000 }
       ]
     },

@@ -11,14 +11,14 @@
     },
     {
       "type": "paragraph",
-      "text": "Sekarang uang itu bukan lagi uang pribadi, melainkan Kas dan Bank milik {cafe}. Karena berasal dari pemilik, pasangannya adalah Modal Disetor."
+      "text": "Sekarang uang itu bukan lagi uang pribadi, melainkan Kas milik {cafe}. Karena berasal dari pemilik, pasangannya adalah Modal Disetor."
     },
     {
       "type": "journalTable",
       "caption": "Contoh bentuk jurnal: setoran modal Rp 100.000",
       "note": "(Setoran modal awal pemilik)",
       "lines": [
-        { "code": "110000", "account": "Kas dan Bank", "debit": 100000, "credit": null },
+        { "code": "110000", "account": "Kas", "debit": 100000, "credit": null },
         { "code": "310000", "account": "Modal Disetor", "debit": null, "credit": 100000 }
       ]
     },
@@ -31,7 +31,7 @@
     "prompt": "Catat setoran modal awal {cafe} sebesar Rp 150.000 pada tanggal 1 Januari 2027.",
     "notePlaceholder": "(Contoh: Setoran modal awal {cafe} dari tabungan pribadi)",
     "lines": [
-      { "code": "110000", "account": "Kas dan Bank", "debit": 150000 },
+      { "code": "110000", "account": "Kas", "debit": 150000 },
       { "code": "310000", "account": "Modal Disetor", "credit": 150000 }
     ]
   },
@@ -42,7 +42,7 @@
         "caption": "Akun yang terlibat",
         "note": "(Setoran modal awal pemilik)",
         "lines": [
-          { "code": "110000", "account": "Kas dan Bank", "debit": "xxx", "credit": null },
+          { "code": "110000", "account": "Kas", "debit": "xxx", "credit": null },
           { "code": "310000", "account": "Modal Disetor", "debit": null, "credit": "xxx" }
         ]
       }
@@ -51,7 +51,7 @@
       "text": "Nominalnya Rp 150.000 di kedua sisi (Debit dan Kredit). Pastikan tanggal transaksi berada di 2027-01-01."
     }
   ],
-  "revealNote": "Kas dan Bank bertambah di debit Rp 150.000, dan Modal Disetor bertambah di kredit Rp 150.000.",
+  "revealNote": "Kas bertambah di debit Rp 150.000, dan Modal Disetor bertambah di kredit Rp 150.000.",
   "after": [
     "Jurnal pertamamu beres! Sekarang kaleng kas {cafe} berisi Rp 150.000 dan modal tercatat Rp 150.000.",
     "Di materi berikutnya, kita akan mulai belanja kopi sachet, gula, dan gelas cup untuk jualan pertama."

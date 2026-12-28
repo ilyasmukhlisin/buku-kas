@@ -18,7 +18,7 @@
       "caption": "Contoh: membayar gaji Rp 1.000.000",
       "lines": [
         { "code": "520000", "account": "Beban Gaji", "debit": 1000000, "credit": null },
-        { "code": "110000", "account": "Kas dan Bank", "debit": null, "credit": 1000000 }
+        { "code": "110000", "account": "Kas", "debit": null, "credit": 1000000 }
       ]
     }
   ],
@@ -26,7 +26,7 @@
     "prompt": "Catat pembayaran gaji barista Rp 2.000.000 pada 25 Januari 2027.",
     "lines": [
       { "code": "520000", "account": "Beban Gaji", "debit": 2000000 },
-      { "code": "110000", "account": "Kas dan Bank", "credit": 2000000 }
+      { "code": "110000", "account": "Kas", "credit": 2000000 }
     ]
   },
   "hints": [
@@ -36,7 +36,7 @@
         "caption": "Akun yang terlibat",
         "lines": [
           { "code": "520000", "account": "Beban Gaji", "debit": "xxx", "credit": null },
-          { "code": "110000", "account": "Kas dan Bank", "debit": null, "credit": "xxx" }
+          { "code": "110000", "account": "Kas", "debit": null, "credit": "xxx" }
         ]
       }
     },
@@ -44,7 +44,7 @@
       "text": "Nominalnya Rp 2.000.000 di kedua sisi. Tanggal transaksi 25 Januari 2027, jadi tanggal di input harus 2027-01-25."
     }
   ],
-  "revealNote": "Beban Gaji bertambah di debit Rp 2.000.000, Kas dan Bank berkurang di kredit Rp 2.000.000.",
+  "revealNote": "Beban Gaji bertambah di debit Rp 2.000.000, Kas berkurang di kredit Rp 2.000.000.",
   "after": [
     "Beban gaji tercatat Rp 2.000.000. Sekarang kafe perlu penyesuaian akhir bulan untuk asuransi dan penyusutan.",
     "Akhir bulan adalah saat memeriksa biaya yang dibayar di muka dan aset yang menyusut."

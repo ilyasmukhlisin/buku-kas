@@ -17,7 +17,7 @@
       "type": "journalTable",
       "caption": "Contoh: penjualan tunai Rp 2.000.000 dengan HPP Rp 700.000",
       "lines": [
-        { "code": "110000", "account": "Kas dan Bank", "debit": 2000000, "credit": null },
+        { "code": "110000", "account": "Kas", "debit": 2000000, "credit": null },
         { "code": "411000", "account": "Penjualan Kafe", "debit": null, "credit": 2000000 },
         { "code": "510000", "account": "Harga Pokok Penjualan", "debit": 700000, "credit": null },
         { "code": "131000", "account": "Perlengkapan Kafe", "debit": null, "credit": 700000 }
@@ -27,7 +27,7 @@
   "exercise": {
     "prompt": "Catat penjualan tunai Rp 3.500.000 dan HPP Rp 1.400.000 pada 14 Februari 2027. Jurnal ini punya empat baris.",
     "lines": [
-      { "code": "110000", "account": "Kas dan Bank", "debit": 3500000 },
+      { "code": "110000", "account": "Kas", "debit": 3500000 },
       { "code": "411000", "account": "Penjualan Kafe", "credit": 3500000 },
       { "code": "510000", "account": "Harga Pokok Penjualan", "debit": 1400000 },
       { "code": "131000", "account": "Perlengkapan Kafe", "credit": 1400000 }
@@ -39,7 +39,7 @@
       "table": {
         "caption": "Empat akun yang terlibat",
         "lines": [
-          { "code": "110000", "account": "Kas dan Bank", "debit": "xxx", "credit": null },
+          { "code": "110000", "account": "Kas", "debit": "xxx", "credit": null },
           { "code": "411000", "account": "Penjualan Kafe", "debit": null, "credit": "xxx" },
           { "code": "510000", "account": "Harga Pokok Penjualan", "debit": "xxx", "credit": null },
           { "code": "131000", "account": "Perlengkapan Kafe", "debit": null, "credit": "xxx" }
