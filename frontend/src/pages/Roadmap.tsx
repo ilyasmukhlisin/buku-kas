@@ -13,7 +13,10 @@ export function RoadmapPage() {
   const total = ALL_LESSONS.length
   const done = ALL_LESSONS.filter((item) => completed.has(item.lesson.slug)).length
   const percent = total > 0 ? Math.round((done / total) * 100) : 0
-  const nextItem = ALL_LESSONS.find((item) => !completed.has(item.lesson.slug)) ?? ALL_LESSONS[0]
+  const nextItem =
+    ALL_LESSONS.find((item) => !completed.has(item.lesson.slug) && isLessonUnlocked(item.lesson.slug, completed, cafeName)) ??
+    ALL_LESSONS.find((item) => !completed.has(item.lesson.slug)) ??
+    ALL_LESSONS[0]
   const totalMinutes = ALL_LESSONS.reduce((sum, item) => sum + estimateReadingMinutes(item.lesson), 0)
 
   return (
@@ -110,7 +113,7 @@ export function RoadmapPage() {
               <div className="space-y-2.5 sm:ml-11">
                 {stage.lessons.map((lesson, lessonIndex) => {
                   const isDone = completed.has(lesson.slug)
-                  const unlocked = isLessonUnlocked(lesson.slug, completed)
+                  const unlocked = isLessonUnlocked(lesson.slug, completed, cafeName)
                   const isNext = nextItem?.lesson.slug === lesson.slug && done < total
                   const minutes = estimateReadingMinutes(lesson)
                   const title = interpolateCafe(lesson.title, cafeName)

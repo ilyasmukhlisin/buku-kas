@@ -50,6 +50,7 @@ export function LessonPage() {
     toggleLesson,
     markLocalCompleted,
     cafeName,
+    cafeLoading,
     cafeSaving,
     startCase,
     celebrate,
@@ -91,8 +92,15 @@ export function LessonPage() {
   }
 
   const { lesson, stage } = item
-  const unlocked = progressLoading || isLessonUnlocked(lesson.slug, completed)
-  const nextUnlocked = ALL_LESSONS.find((entry) => !completed.has(entry.lesson.slug)) ?? ALL_LESSONS[0]
+  const nameStepIndex = ALL_LESSONS.findIndex((entry) => Boolean(entry.lesson.setup?.nameStep))
+  const currentIndex = ALL_LESSONS.findIndex((entry) => entry.lesson.slug === lesson.slug)
+  const blockedByCafeName =
+    !cafeLoading && nameStepIndex !== -1 && currentIndex > nameStepIndex && !cafeName?.trim()
+  const unlocked = progressLoading || cafeLoading || isLessonUnlocked(lesson.slug, completed, cafeName)
+  const nextUnlocked =
+    (blockedByCafeName ? ALL_LESSONS[nameStepIndex] : undefined) ??
+    ALL_LESSONS.find((entry) => !completed.has(entry.lesson.slug)) ??
+    ALL_LESSONS[0]
 
   if (!unlocked) {
     return (
@@ -100,15 +108,21 @@ export function LessonPage() {
         <div className="flex size-11 items-center justify-center rounded-full bg-muted text-foreground/70">
           <Lock className="size-5" aria-hidden="true" />
         </div>
-        <h1 className="mt-4 text-xl font-semibold tracking-tight sm:text-2xl">Materi ini masih terkunci</h1>
+        <h1 className="mt-4 text-xl font-semibold tracking-tight sm:text-2xl">
+          {blockedByCafeName ? "Beri nama warkopmu dulu" : "Materi ini masih terkunci"}
+        </h1>
         <p className="mt-2 text-sm leading-relaxed text-foreground/75">
-          Selesaikan materi sebelumnya terlebih dahulu agar alur cerita dan pencatatan akun warkopmu tetap runtut.
+          {blockedByCafeName
+            ? "Kamu belum mengisi nama warkop di materi pertama. Isi dulu agar nama warkopmu tersimpan dan muncul otomatis di seluruh cerita."
+            : "Selesaikan materi sebelumnya terlebih dahulu agar alur cerita dan pencatatan akun warkopmu tetap runtut."}
         </p>
         <div className="mt-6 flex flex-wrap gap-3">
           {nextUnlocked ? (
             <Button className="min-h-11" asChild>
               <Link to={`/learn/${nextUnlocked.lesson.slug}`}>
-                Lanjut ke: {interpolateCafe(nextUnlocked.lesson.title, cafeName)}
+                {blockedByCafeName
+                  ? "Kembali ke materi pertama"
+                  : `Lanjut ke: ${interpolateCafe(nextUnlocked.lesson.title, cafeName)}`}
               </Link>
             </Button>
           ) : null}
@@ -141,7 +155,7 @@ export function LessonPage() {
   async function markCompleteAndGoNext() {
     if (!next) return
 
-    if (lesson.setup?.nameStep && !cafeName) {
+    if (lesson.setup?.nameStep && !cafeName?.trim()) {
       setCafeError(null)
       setCafeModalOpen(true)
       return
@@ -232,7 +246,14 @@ export function LessonPage() {
             id="lesson-completed"
             checked={isCompleted}
             disabled={progressLoading || savingSlug === lesson.slug}
-            onCheckedChange={(checked) => toggleLesson(lesson.slug, checked)}
+            onCheckedChange={(checked) => {
+              if (checked && lesson.setup?.nameStep && !cafeName?.trim()) {
+                setCafeError(null)
+                setCafeModalOpen(true)
+                return
+              }
+              void toggleLesson(lesson.slug, checked)
+            }}
           />
         </div>
       ) : null}

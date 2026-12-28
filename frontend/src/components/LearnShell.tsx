@@ -129,7 +129,7 @@ function CurriculumSidebar({ onNavigate }: { onNavigate?: () => void }) {
                   {stage.lessons.map((lesson) => {
                     const isDone = completed.has(lesson.slug)
                     const isActive = slug === lesson.slug
-                    const unlocked = isLessonUnlocked(lesson.slug, completed)
+                    const unlocked = isLessonUnlocked(lesson.slug, completed, cafeName)
                     const title = interpolateCafe(lesson.title, cafeName)
 
                     if (!unlocked) {

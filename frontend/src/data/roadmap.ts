@@ -149,21 +149,36 @@ export function findLesson(slug: string): { stage: Stage; lesson: Lesson } | und
   return ALL_LESSONS.find((entry) => entry.lesson.slug === slug)
 }
 
-export function getMaxUnlockedIndex(completed: Set<string>): number {
+export function getMaxUnlockedIndex(completed: Set<string>, cafeName?: string | null): number {
   const firstIncomplete = ALL_LESSONS.findIndex((entry) => !completed.has(entry.lesson.slug))
-  return firstIncomplete === -1 ? ALL_LESSONS.length - 1 : firstIncomplete
+  const byProgress = firstIncomplete === -1 ? ALL_LESSONS.length - 1 : firstIncomplete
+
+  if (!cafeName?.trim()) {
+    const nameStepIndex = ALL_LESSONS.findIndex((entry) => Boolean(entry.lesson.setup?.nameStep))
+    if (nameStepIndex !== -1) {
+      return Math.min(byProgress, nameStepIndex)
+    }
+  }
+
+  return byProgress
 }
 
-export function isLessonUnlocked(slug: string, completed: Set<string>): boolean {
+export function isLessonUnlocked(slug: string, completed: Set<string>, cafeName?: string | null): boolean {
   const index = ALL_LESSONS.findIndex((entry) => entry.lesson.slug === slug)
   if (index === -1) return false
+
+  const nameStepIndex = ALL_LESSONS.findIndex((entry) => Boolean(entry.lesson.setup?.nameStep))
+  if (nameStepIndex !== -1 && index > nameStepIndex && !cafeName?.trim()) {
+    return false
+  }
+
   if (completed.has(slug)) return true
-  return index <= getMaxUnlockedIndex(completed)
+  return index <= getMaxUnlockedIndex(completed, cafeName)
 }
 
 export function interpolateCafe(text: string, cafeName?: string | null): string {
   const name = cafeName?.trim() || "Warkopmu"
-  return text.replaceAll("{cafe}", name)
+  return text.replaceAll(/\{\{\{\s*roadmap1_nama_warkop\s*\}\}\}/g, name).replaceAll("{cafe}", name)
 }
 
 function countWords(text?: string | null): number {

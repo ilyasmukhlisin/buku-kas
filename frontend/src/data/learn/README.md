@@ -76,5 +76,6 @@ Cukup tambah atau ubah file JSON lalu reload, tidak perlu mengedit file kode apa
 ## Catatan
 
 - Mendukung jurnal multi-akun (2, 3, 4, atau lebih baris di `exercise.lines`).
+- Gunakan `{{{roadmap1_nama_warkop}}}` atau `{cafe}` di teks JSON untuk menampilkan nama warkop yang tersimpan di database (`case_studies.cafe_name`).
 - Gunakan `"debit": "xxx"` atau `"credit": "xxx"` pada `hints[].table.lines` untuk menyembunyikan nominal.
-- Field `setup` bersifat opsional (dipakai di misi pertama untuk memberi nama kafe dan pertanyaan pemanasan).
+- Field `setup` bersifat opsional (dipakai di misi pertama untuk memberi nama warkop dan pertanyaan pemanasan). Semua materi setelah materi yang memiliki `setup.nameStep` akan tetap terkunci sampai pengguna mengisi nama warkop.
