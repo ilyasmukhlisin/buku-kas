@@ -6,6 +6,7 @@ import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
 import { Sheet, SheetContent, SheetTitle } from "@/components/ui/sheet"
 import { SiteFooter } from "@/components/SiteFooter"
+import { OnboardingTutorial } from "@/components/OnboardingTutorial"
 
 const NAV_ITEMS = [
   { to: "/ringkasan", label: "Ringkasan", icon: LayoutDashboard, end: false },
@@ -105,6 +106,8 @@ export function AppShell() {
           <SiteFooter compact />
         </main>
       </div>
+
+      <OnboardingTutorial />
     </div>
   )
 }

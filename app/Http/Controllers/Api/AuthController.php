@@ -26,6 +26,8 @@ class AuthController extends Controller
                 'name' => $data['name'],
                 'email' => $data['email'],
                 'password' => $data['password'],
+                'education_mode' => false,
+                'onboarding_completed' => false,
             ]);
 
             foreach (AccountTypes::defaultChart() as $account) {

@@ -7,6 +7,7 @@ type AuthContextValue = {
   ready: boolean
   signIn: (token: string, user: User) => void
   signOut: () => Promise<void>
+  updateUser: (patch: Partial<User>) => void
 }
 
 const AuthContext = createContext<AuthContextValue | null>(null)
@@ -49,7 +50,14 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     setUser(null)
   }, [])
 
-  const value = useMemo(() => ({ user, ready, signIn, signOut }), [user, ready, signIn, signOut])
+  const updateUser = useCallback((patch: Partial<User>) => {
+    setUser((current) => (current ? { ...current, ...patch } : current))
+  }, [])
+
+  const value = useMemo(
+    () => ({ user, ready, signIn, signOut, updateUser }),
+    [user, ready, signIn, signOut, updateUser]
+  )
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>
 }

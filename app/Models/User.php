@@ -14,7 +14,7 @@ class User extends Authenticatable
     /** @use HasFactory<UserFactory> */
     use HasApiTokens, HasFactory, Notifiable;
 
-    protected $fillable = ['name', 'email', 'password', 'education_mode'];
+    protected $fillable = ['name', 'email', 'password', 'education_mode', 'onboarding_completed'];
 
     protected $hidden = ['password', 'remember_token'];
 
@@ -24,6 +24,7 @@ class User extends Authenticatable
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
             'education_mode' => 'boolean',
+            'onboarding_completed' => 'boolean',
         ];
     }
 
